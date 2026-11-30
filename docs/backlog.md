@@ -1,6 +1,6 @@
 # Fab backlog
 
-Updated 2026-11-21. This is the only active Fab queue. Main owns entries unless
+Updated 2026-11-30. This is the only active Fab queue. Main owns entries unless
 another owner is named. The exact [pre-maintenance record](backlog-history-2026-10-21.md)
 and [earlier frozen record](backlog-history-2026-10-14.md) preserve original failures,
 corrections, proposals and dated authority. They are history, not current tasks.
@@ -8,13 +8,19 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Published, installed and enabled: beta.42**, 102 files / fd74fdba2c5ea4e8.
+**Published, installed and enabled: beta.43**, 102 files / fbd29166eebb827f.
+Four problem-solving methods reach existing Brainstorm, Cowork and Testing
+routes. All 198 regressions, branch/tag CI, public assets and clean/main
+package parity passed. Rollback is beta.42.
+[Distribution](../experiments/releases/problem-solving-beta43-20261130/report.md).
+
+### Previous distribution
+
+**Beta.42**, 102 files / fd74fdba2c5ea4e8.
 The release removes project-tag writes and retains source provenance. All 197
 regressions, branch/tag CI, public assets and clean/main package parity passed.
 Rollback is beta.41.
 [Distribution](../experiments/releases/project-tags-beta42-20261121/report.md).
-
-### Previous distribution
 
 **Beta.41**, 104 files / 48f08a55c9122653.
 Shared guidance preserves decision context in concise responses. All 208
