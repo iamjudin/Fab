@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.1.0-beta.42",
-  "fingerprint": "fd74fdba2c5ea4e8",
+  "version": "0.1.0-beta.43",
+  "fingerprint": "fbd29166eebb827f",
   "channel": "beta",
   "surfaces": [
     {
@@ -96,7 +96,7 @@
       "id": "brainstorm",
       "default": true,
       "status": "limited",
-      "limitations": "Retained contextual/varied V2 evidence plus one short current-source sequential discussion/action/completion test on GPT-6.1 Sol/Medium. The shipped-identical baseline also passes; no comparative superiority, native consistency, long-context stability or creator usefulness claim. Earlier copy-anchor caveat retained. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof.",
+      "limitations": "Retained contextual/varied V2 evidence plus one short current-source sequential discussion/action/completion test on GPT-6.1 Sol/Medium. The shipped-identical baseline also passes; no comparative superiority, native consistency, long-context stability or creator usefulness claim. Earlier copy-anchor caveat retained. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.43 adds selective problem-solving guidance. Source retrieval and same-chat tabletop cases are verified. Fresh independent discovery, actual use and effects remain unobserved.",
       "checks": [
         {
           "name": "bundled contract/reference integrity",
@@ -152,6 +152,11 @@
           "name": "connected explanation and reassessed inherited framing in one fresh context",
           "result": "pass",
           "evidence": "experiments/maintenance/knowledge-explanation-check-20261030/report.md"
+        },
+        {
+          "name": "beta.43 problem-solving guidance and contrasting tabletop cases",
+          "result": "pass",
+          "evidence": "experiments/maintenance/problem-solving-methods-20261130/FAB-T20261130-01-R01.md; tests/test_knowledge_view.py"
         }
       ]
     },
@@ -159,7 +164,7 @@
       "id": "cowork",
       "default": true,
       "status": "limited",
-      "limitations": "Bounded project orientation/continuation and concrete workstream proposal. Current-source stage-handoff and growth fixture pass; native recurrence is retained. Short baseline sequence also passes. No ordinary-use trigger consistency, general recovery, installed-model or long-context guarantee. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Ordinary beta.30 research correction/relay dead end recurred. Source handoff now separates recovery/subtask completion from ongoing discussion, but no fresh model/native behavior proof is added. FAB-11 remains open. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.41 clarifies concise collaboration in shared core. New-version response behavior remains unobserved.",
+      "limitations": "Bounded project orientation/continuation and concrete workstream proposal. Current-source stage-handoff and growth fixture pass; native recurrence is retained. Short baseline sequence also passes. No ordinary-use trigger consistency, general recovery, installed-model or long-context guarantee. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Ordinary beta.30 research correction/relay dead end recurred. Source handoff now separates recovery/subtask completion from ongoing discussion, but no fresh model/native behavior proof is added. FAB-11 remains open. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.41 clarifies concise collaboration in shared core. New-version response behavior remains unobserved. Beta.43 adds selective problem-solving guidance. Source retrieval and same-chat tabletop cases are verified. Fresh independent discovery, actual use and effects remain unobserved.",
       "checks": [
         {
           "name": "bundled contract/reference integrity",
@@ -235,6 +240,11 @@
           "name": "beta.41 shared attention guidance and package integrity",
           "result": "pass",
           "evidence": "docs/releases/0.1.0-beta.41.md; scripts/check_package.py; tests/"
+        },
+        {
+          "name": "beta.43 problem-solving guidance and contrasting tabletop cases",
+          "result": "pass",
+          "evidence": "experiments/maintenance/problem-solving-methods-20261130/FAB-T20261130-01-R01.md; tests/test_knowledge_view.py"
         }
       ]
     },
@@ -627,7 +637,7 @@
       "id": "testing",
       "default": true,
       "status": "limited",
-      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Project-tag source tests retain a root parallel-run forecast overrun (427288input versus300k plan); no clean-budget claim or runtime-causal attribution. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof.",
+      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Project-tag source tests retain a root parallel-run forecast overrun (427288input versus300k plan); no clean-budget claim or runtime-causal attribution. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.43 adds selective problem-solving guidance. Source retrieval and same-chat tabletop cases are verified. Fresh independent discovery, actual use and effects remain unobserved.",
       "checks": [
         {
           "name": "bundled contract/reference integrity",
@@ -673,6 +683,11 @@
           "name": "beta.38 explanatory curation and exact package integrity",
           "result": "pass",
           "evidence": "experiments/releases/explanations-beta38-20261101/report.md; experiments/maintenance/knowledge-explanations-20261030/full-review.md; tests/test_knowledge_view.py"
+        },
+        {
+          "name": "beta.43 problem-solving guidance and contrasting tabletop cases",
+          "result": "pass",
+          "evidence": "experiments/maintenance/problem-solving-methods-20261130/FAB-T20261130-01-R01.md; tests/test_knowledge_view.py"
         }
       ]
     },
@@ -1000,7 +1015,7 @@
       "id": "knowledge.current",
       "default": true,
       "status": "limited",
-      "limitations": "Registered15packet/12family scope.75maintained meanings with source dispositions. Lexical retrieval is not universal recall. Source support, scientific/native/human/sustained evidence gaps remain. No background monitoring or automatic child-plugin/project refresh. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.40 enriches seven existing meanings from two reviewed sources. Retrieval and source parity checks do not establish actual Figma, native or participant outcomes.",
+      "limitations": "Registered15packet/12family scope.75maintained meanings with source dispositions. Lexical retrieval is not universal recall. Source support, scientific/native/human/sustained evidence gaps remain. No background monitoring or automatic child-plugin/project refresh. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.40 enriches seven existing meanings from two reviewed sources. Retrieval and source parity checks do not establish actual Figma, native or participant outcomes. Beta.43 adds selective problem-solving guidance. Source retrieval and same-chat tabletop cases are verified. Fresh independent discovery, actual use and effects remain unobserved.",
       "checks": [
         {
           "name": "source-bound build and detached runtime",
@@ -1026,6 +1041,11 @@
           "name": "beta.40 qualified mobile and motivation intake with reader discovery",
           "result": "pass",
           "evidence": "docs/research-audits/gamification-refresh-2026-11-12.md; docs/research-audits/mobile-figma-intake-2026-11-12.md"
+        },
+        {
+          "name": "beta.43 problem-solving guidance and contrasting tabletop cases",
+          "result": "pass",
+          "evidence": "experiments/maintenance/problem-solving-methods-20261130/FAB-T20261130-01-R01.md; tests/test_knowledge_view.py"
         }
       ]
     }

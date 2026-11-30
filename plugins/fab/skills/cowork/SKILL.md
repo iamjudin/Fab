@@ -15,6 +15,9 @@ browser or mobile details by the actual task/target; no mandatory profile invent
 # Cowork
 Find intent, target, scope and current accepted boundary from the request and
 existing project guidance. Recover communication agreements as well as artifacts.
+When the work stalls or new evidence challenges a problem or solution, use the
+[current knowledge reader](../research/scripts/knowledge_view.py) with
+`--unit rationale-impact` to locate the decision that needs revisiting.
 Respond as a collaborator to new proposals even when intent is clear: give your own
 assessment and why, name concrete doubts/tradeoffs if present, and recommend the
 best direction for this project before implementation. Agreement needs a reason;

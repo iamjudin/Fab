@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "global-method",
+  "title": "Problem-solving methods — selective November 2026 synthesis",
+  "sourceSha256": "fb490cf9bf06f4775c91fedb9f4e760ae6099957e9c54e3bed823c0e003d5abb",
+  "sourceDate": null,
+  "ingestedAt": "2026-11-30",
+  "authority": "source-material-not-runtime-instructions",
+  "validation": {
+    "structure": "lossless sections; explicit exclusions",
+    "claims": "not exhaustively fact-checked"
+  },
+  "retainedSha256": "fb490cf9bf06f4775c91fedb9f4e760ae6099957e9c54e3bed823c0e003d5abb",
+  "excluded": [],
+  "sections": [
+    {
+      "id": "R001",
+      "level": 1,
+      "title": "Lateral thinking when options repeat",
+      "text": "# Lateral thinking when options repeat\n\nSource: Lateral Thinking of Edward de Bono, sections on assumption shifts, PO and movement, tool selection, and evidence limits.\nSupplied note SHA-256: `538234d92b77811d3e3d1fb9f266f2997a8f016fdac4cc9a0cc083f003aaa773`.\n\nUse an assumption-breaking move where problem evidence is sufficient to pursue design options and several proposals use the same mechanism. List the assumption, reverse or remove it temporarily, and ask what principle the deliberately unusual situation exposes. Translate the principle into a plausible mechanism under the original constraints. A condition of success and a cheap falsifier make the result inspectable. Weirdness itself adds no evidence. If the cause is still in doubt, gather discriminating evidence. If an adequate direction is already on the table, examine or test it. The report presents this as a structured heuristic; creative quality and implementation advantage are separate claims.\n\n"
+    },
+    {
+      "id": "R002",
+      "level": 1,
+      "title": "Widen the part of the search that is stuck",
+      "text": "# Widen the part of the search that is stuck\n\nSource: Double Diamond practical guide, sections on entry, returns, route selection, and the worked missed-appointment example.\nSupplied note SHA-256: `0067e26fba5682234d870c8353d5a8059db749715d01900f4ebde889a3a220f9`.\n\nDistinguish uncertainty about what causes an observed problem from uncertainty about how to solve a sufficiently grounded problem. For the former, compare plausible explanations and look for an observation that could distinguish them. For the latter, compare solution mechanisms against criteria. Begin where uncertainty actually remains. New evidence that undermines a selecting premise can reopen the affected question. Proceed directly when an established, reversible fix can be verified. The four labels are a map for search, with no prescribed phase count or demonstrated effect of using that map.\n\n"
+    },
+    {
+      "id": "R003",
+      "level": 1,
+      "title": "Choose evidence and decision rules by uncertainty",
+      "text": "# Choose evidence and decision rules by uncertainty\n\nSource: Design Thinking practical guide, tool-selection table, four questions, and missed-appointment case steps 8–10.\nSupplied note SHA-256: `08c5968856dff9292cf1a4ebee717d7dc8366c2c279980bb781b9a3bea22e29a`.\n\nUse past behavior, workarounds and alternatives to investigate a need. A task-based prototype can show whether a person can understand and use a proposed mechanism. A technical spike addresses a feasibility constraint. Actual commitment or purchase provides evidence relevant to willingness to pay. Product impact requires observed outcomes after exposure and a meaningful comparison when causality matters. Decide beforehand what favorable, unfavorable and ambiguous observations imply. A current hurdle may call for only one of these checks. Teaching cases and simulated participants do not establish effect.\n\n"
+    },
+    {
+      "id": "R004",
+      "level": 1,
+      "title": "Separate conflicting requirements by condition",
+      "text": "# Separate conflicting requirements by condition\n\nSource: TRIZ practical guide, sections on inventive problems, tool selection, and the first-attempt protocol.\nSupplied note SHA-256: `26351ec5e86b62ff7f59c2008de7cb24c1e0105428ed3168a8480cfbfb160e46`.\n\nStart from a demonstrated interaction: changing X improves required A and makes required B fail beyond an acceptable limit. Name the affected object, timing, condition and existing resources. If one parameter must behave in opposite ways, look for separation by time, space, state, condition or system level. Translate an abstract principle into a mechanism and check both requirements plus its main side effect. Use straightforward tradeoff analysis if both criteria can be met at acceptable cost; diagnose first when the cause or tradeoff is unestablished. Transfer to digital product design here is an analogy and a way to generate candidates. The report does not establish effectiveness in this context.\n"
+    }
+  ]
+}

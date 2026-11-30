@@ -21,7 +21,7 @@ class KnowledgeViewTests(unittest.TestCase):
  def test_reproducible_build(self):
   first=BUILD.build(self.root);second=BUILD.build(self.root);self.assertEqual(first,second);self.assertEqual(BUILD.build(self.root,check=True),second)
  def test_meanings_preserved_without_global_fixture(self):
-  authored=json.loads(self.authoring.read_text());active=[u for u in authored['records'] if u['status']=='active'];self.assertEqual(len(active),75)
+  authored=json.loads(self.authoring.read_text());active=[u for u in authored['records'] if u['status']=='active'];self.assertEqual(len(active),76)
   self.assertEqual({u['id']:u['body'] for u in active},{u['id']:u['body'] for u in self.data['records'] if u['status']=='active'});self.assertNotIn('local-naming',self.units);self.assertNotIn('body',self.units['legacy-dimension'])
  def test_component_architecture_queries_reach_existing_owners_without_archive_io(self):
   original=Path.read_text
@@ -34,6 +34,16 @@ class KnowledgeViewTests(unittest.TestCase):
      self.assertIn(key,{u['id'] for u in self.view.read_view(query=query)['units']})
      result=self.view.read_view(unit_id=key)
      self.assertEqual(next(u for u in result['units'] if u['id']==key),self.units[key])
+ def test_problem_solving_queries_reach_their_bound_meanings(self):
+  cases=[('латеральное мышление','alternative-mechanisms','R001'),
+         ('двойной алмаз','rationale-impact','R002'),
+         ('дизайн-мышление','verification-fit','R003'),
+         ('ТРИЗ','alternative-mechanisms','R004')]
+  for query,key,section in cases:
+   with self.subTest(query=query):
+    self.assertIn(key,{unit['id'] for unit in self.view.read_view(query=query)['units']})
+    result=self.view.read_view(unit_id=key)
+    self.assertIn('problem-solving-methods:'+section,result['sourceReceipts'])
  def test_stale_compiled_output_rejected(self):
   self.author(lambda d:d['records'][0].update(title='Edited meaning title'))
   with self.assertRaisesRegex(ValueError,'stale-compiled'):BUILD.build(self.root,check=True)

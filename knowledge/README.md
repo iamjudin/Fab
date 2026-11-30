@@ -4,8 +4,10 @@ The maintained current view covers the fifteen registered source packets and a
 qualified component-architecture supplement retained in
 [sources/component-architecture.full.json](sources/component-architecture.full.json),
 plus the [gamification digest](sources/gamification-digest-refresh.full.json) and
-[mobile design in Figma](sources/mobile-figma.full.json) supplements. These
-supplements enrich existing meanings through their established method entries.
+[mobile design in Figma](sources/mobile-figma.full.json) supplements. The
+[problem-solving synthesis](sources/problem-solving-methods.full.json) adds
+one meaning for changing solution mechanisms and enriches two existing meanings.
+Supplements reach consumers through their existing methods and skills.
 Supporting project research outside that registry is not automatically included.
 Preserved originals remain evidence. The repository source of curated meanings
 is [current.json](current.json); the packaged runtime reads
@@ -32,7 +34,7 @@ clock, cryptographic publisher signature or independent fact check. Full source
 packets still exist for other current method consumers and on-demand history.
 Do not delete them before their owners/references are migrated deliberately.
 
-Seventy-five qualified active meanings are compiled. The obsolete dimension example is
+Seventy-six qualified active meanings are compiled. The obsolete dimension example is
 a body-free tombstone, so its text cannot leak through ordinary reads. Synthetic
 local naming test data remains in historical experiments, outside shared knowledge.
 Explicitly accepted project evidence can be supplied through an optional
@@ -50,7 +52,7 @@ retirement/local authority and stable bindings live in
 
 ## Cross-topic discovery
 
-One editable `current.json` owns each of75active meanings across all twelve source-reconciled families. The method index/briefs
+One editable `current.json` owns all 76 active meanings. The method index/briefs
 route by the actual decision; the migration inventory records source coverage.
 No second operational summary or separate topic store owns the same meaning.
 

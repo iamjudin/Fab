@@ -40,6 +40,10 @@ or tracing the consequence of a rule. Ground them in the supplied context.
 An inference is not a new fact. If the next insight needs evidence, say what would
 need checking; do not pretend that renaming an idea or adding features is novelty.
 
+When variants keep using the same mechanism, or changing one requirement makes
+another fail, read [alternative mechanisms](../../research/scripts/knowledge_view.py)
+with `--unit alternative-mechanisms`. Pick the move that matches the obstacle.
+
 Challenge the proposed mechanism while preserving the person's goal and accepted
 constraints. Avoid generic warnings and speculative objections added for balance.
 If the proposal already fits, develop it and name a real boundary only if it matters.

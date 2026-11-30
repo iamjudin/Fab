@@ -10,6 +10,10 @@ Read [experiment policy](references/experiment-policy.md) before a model or exte
 run. Define claim/target, runtime/environment, distinguishing signal, budget/stop.
 Choose deterministic check, focused behavioral smoke, end-to-end or real use
 according to the question. They are alternatives, not mandatory sequential stages.
+When a product decision depends on choosing between evidence about the need,
+interaction, feasibility or effect, use the
+[current knowledge reader](../research/scripts/knowledge_view.py) with
+`--unit verification-fit`.
 For a plugin/system claim, separate the mechanism under test from fixture business
 completeness. Use a materially different input to test portability after a repair,
 not another decorative pass on the same product. Keep generated test products
