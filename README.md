@@ -13,6 +13,7 @@ prepare a release. Use one skill on its own or connect the steps your project ne
 - **Review what exists.** “Audit this onboarding flow and identify the most useful improvement.”
 - **Use research.** “Turn this study into decisions we can apply to our project.”
 - **Shape and prototype.** “Define this feature's behavior, organize the screens and build a prototype of the critical interaction.”
+- **Design mobile screens in Figma.** “Build this mobile flow with a reusable component library and verify the saved design.”
 - **Build a landing page.** “Use this offer and approved copy to build a responsive landing page, keeping the stack simple.”
 - **Build and ship a plugin.** “Repair this skill, check its installed package and prepare a GitHub release.”
 - **Continue a project.** “Recover our decisions, open questions and next useful action.”
@@ -22,8 +23,9 @@ prepare a release. Use one skill on its own or connect the steps your project ne
 **Brainstorm:** Cowork, Research, Analysis, Brainstorm and Testing help you frame
 questions, gather evidence, compare options and run focused checks.
 
-**Build:** Product, Wireframe, Prototype and Plugin define behavior, organize
-interfaces and create executable candidates or plugin packages.
+**Build:** Product, Wireframe, Design System, Prototype and Plugin define
+behavior, build interfaces and libraries, and create executable candidates or
+plugin packages.
 
 **Ship:** Delivery checks feasibility, prepares handoff and organizes a release
 for the agreed channel. Each skill also works independently.
@@ -33,7 +35,7 @@ for the agreed channel. Each skill also works independently.
 Use a Codex client with plugin marketplace support:
 
 ```sh
-codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.43
+codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.44
 codex plugin add fab@fab-local
 ```
 
@@ -46,16 +48,14 @@ chat and transfers context after your agreement, subject to host support.
 
 ## Beta status
 
-**Current version: 0.1.0-beta.43.** Mobile apps are the current focus, not a
+**Current version: 0.1.0-beta.44.** Mobile apps are the current focus, not a
 product-size ceiling. Skills work independently; websites and landing pages have
 conditional routes.
 
-This release enriches practical component architecture knowledge: construction
-boundaries, configuration, states, documentation and migration. Discovery covers
-previously missed nesting/swap/slot terms. Architecture assessment compares real
-consumers and change cost, while research checks its actual returned source layer.
-Source review and retrieval integrity are verified. General agent behavior, source
-truth and native/human outcomes remain separately bounded.
+This release adds Design System for mobile Figma work. Build scenario pages with
+reusable screens, component states and linked instances, then verify the saved
+design and inspect the rendered screens. Figma access and suitable authoring
+tools are required. Executable interaction testing belongs to Prototype.
 
 A corrected raw-input-to-Canvas candidate is accepted as a working foundation.
 A selected path also runs as a checked browser prototype. Original failures and
@@ -65,10 +65,9 @@ does not establish native or production readiness. Further quality assessment
 comes from actual project work; no automatic model suite is implied.
 
 The registered knowledge migration is included. Test products, private run logs
-and unselected working research are excluded. Library tags remain optional and additive, with one project-level choice;
-source names, content and existing tags are preserved.
+and unselected working research are excluded.
 
-Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.43.md)
+Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.44.md)
 and [validation evidence](experiments/releases/design-knowledge-beta39-20261106/report.md).
 
 ## Development and license

@@ -89,6 +89,13 @@ desktop, watch or other adapters for hypothetical coverage.
 
 ## Evidence and source boundary
 
+When a walkthrough, presentation or handoff explains an interface, start each
+significant decision with the audience's task or problem. Connect the design
+choice to what it helps a person do or understand, or to the product goal it
+serves. Use the screen and its relevant details to show how that benefit is
+intended to arise. Distinguish what the prototype demonstrates from effects that
+still need evidence. A component inventory can support technical handoff.
+
 Check the changed output at the level actually promised. Source/style inventories,
 rendered grouping, platform behavior, user understanding and measured effects are
 different evidence. Reading this file is not proof of application. Ordinary author

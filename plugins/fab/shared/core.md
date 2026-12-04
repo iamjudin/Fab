@@ -67,6 +67,16 @@ Keep the response proportional and conversational. Raise a material unresolved
 choice before dependent work; do not turn every idea into an approval ritual or
 reopen accepted decisions during routine implementation.
 
+When new information changes a deciding assumption, tradeoff or constraint,
+reassess the affected choice before adapting the current proposal. Treat a
+working recommendation as provisional until accepted. During exploration, use
+[Brainstorm](../skills/brainstorm/SKILL.md) if the new information could make a
+different approach viable or expose a problem with the current one. Consult
+the relevant available knowledge for the reopened question, including evidence
+that could challenge the current approach. Explain what changed and compare the
+alternatives that matter. If new information only fills in a detail within an
+accepted choice, continue directly.
+
 Treat the person's time and attention as resources. For a substantial answer,
 lead with the decision or recommendation and group related points so the person
 can scan them. If asked for a concise or bullet-point version, preserve the

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.1.0-beta.43",
-  "fingerprint": "fbd29166eebb827f",
+  "version": "0.1.0-beta.44",
+  "fingerprint": "837ef2bab909f3a9",
   "channel": "beta",
   "surfaces": [
     {
@@ -1046,6 +1046,29 @@
           "name": "beta.43 problem-solving guidance and contrasting tabletop cases",
           "result": "pass",
           "evidence": "experiments/maintenance/problem-solving-methods-20261130/FAB-T20261130-01-R01.md; tests/test_knowledge_view.py"
+        }
+      ]
+    },
+    {
+      "id": "design-system",
+      "default": true,
+      "status": "limited",
+      "limitations": "Static mobile Figma design and scoped saved-file verification require Figma tools and file access. Prior candidates have bounded created-file and rendered evidence. The R27 one-pixel Stretch guide gutter is regression-checked; no fresh visual R27 check. Full unattended authoring, clear live-error field focus, interactive or native behavior, and sustained reliability remain open.",
+      "checks": [
+        {
+          "name": "exact candidate parity except release version and package validation",
+          "result": "pass",
+          "evidence": "scripts/check_package.py; docs/releases/0.1.0-beta.44.md"
+        },
+        {
+          "name": "readback regression coverage for saved layout and scenario contracts",
+          "result": "pass",
+          "evidence": "tests/test_figma_readback.py"
+        },
+        {
+          "name": "bounded saved-file and render evidence from prior isolated builds",
+          "result": "pass",
+          "evidence": "docs/releases/0.1.0-beta.44.md"
         }
       ]
     }
