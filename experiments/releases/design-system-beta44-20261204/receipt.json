@@ -1,0 +1,51 @@
+{
+  "install": {
+    "primaryParity": true,
+    "otherPluginSettingsPreserved": 20,
+    "version": "0.1.0-beta.44",
+    "head": "c7928ef63cea28779e29a86505bbed4e33a1d82e",
+    "files": 107,
+    "enabled": true,
+    "cleanParity": true
+  },
+  "publication": {
+    "assets": [
+      "fab-0.1.0-beta.44.zip",
+      "release-scope.json",
+      "SHA256SUMS.txt"
+    ],
+    "draft": false,
+    "html_url": "https://github.com/iamjudin/Fab/releases/tag/v0.1.0-beta.44",
+    "immutable": false,
+    "prerelease": true,
+    "tag_name": "v0.1.0-beta.44"
+  },
+  "branch-ci": [
+    {
+      "conclusion": "success",
+      "databaseId": 47362487929,
+      "headSha": "c7928ef63cea28779e29a86505bbed4e33a1d82e",
+      "status": "completed",
+      "url": "https://github.com/iamjudin/Fab/actions/runs/47362487929"
+    }
+  ],
+  "tag-ci": [
+    {
+      "conclusion": "success",
+      "databaseId": 47362589191,
+      "headSha": "c7928ef63cea28779e29a86505bbed4e33a1d82e",
+      "status": "completed",
+      "url": "https://github.com/iamjudin/Fab/actions/runs/47362589191"
+    }
+  ],
+  "fingerprint": "837ef2bab909f3a9",
+  "regressions": 205,
+  "anonymousAssets": "byte-identical",
+  "rollback": "v0.1.0-beta.43",
+  "localCandidate": {
+    "revision": "R27",
+    "files": 107,
+    "fingerprint": "ddab5ce12b98f792",
+    "delta": "manifest version only"
+  }
+}
