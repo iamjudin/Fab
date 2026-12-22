@@ -8,10 +8,11 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-[Beta.45](releases/0.1.0-beta.45.md) targets a working prototype with live
-flow review, website references and bounded maintenance fixes. Check a real
-brief and user revision next. The release plan records packaging scope.
-Publication and installation require separate verification.
+**Published, installed and enabled — beta.45**, 111 files / d1f2c94fa2ca9245.
+[Release notes](releases/0.1.0-beta.45.md) · [Verification](../experiments/releases/prototype-beta45-20261222/report.md).
+The primary marketplace tracks the public tag. Rollback is public beta.44.
+Check a real brief, revision and prototype handoff next. Website references
+need live capture and render checks on the next relevant task.
 
 **Previous verified distribution — beta.44**, 107 files / 837ef2bab909f3a9.
 Design System from R27 ships with mobile Figma authoring and scoped readback.

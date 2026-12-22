@@ -16,12 +16,13 @@ Backfill выполнен по текущему чату и проектным �
      предел evidence, ценность для будущего материала и следующий вопрос.
      Не записывать каждый tool call, полный чат или частные детали. -->
 
-## 2026-12-22 — Prepared a prototype-focused beta
+## 2026-12-22 — Shipped the prototype-focused beta
 
 The release isolates a brief-to-prototype route, an optional live view of
 current actions and full-page website reference guidance. Selected Chrome
-paths and package checks passed. The next assessment belongs to real project
-work. See [beta.45 scope](releases/0.1.0-beta.45.md).
+paths and package checks passed. Both installations match the public tag.
+The next assessment belongs to real project work.
+[Verification and limits](../experiments/releases/prototype-beta45-20261222/report.md).
 
 ## 2026-11-06 - Ship component-architecture knowledge beta.39
 
