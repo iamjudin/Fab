@@ -12,6 +12,7 @@ prepare a release. Use one skill on its own or connect the steps your project ne
 - **Explore possibilities.** “Suggest three approaches, explain the tradeoffs and recommend one.”
 - **Review what exists.** “Audit this onboarding flow and identify the most useful improvement.”
 - **Use research.** “Turn this study into decisions we can apply to our project.”
+- **Collect visual references.** “Compare these full pages and flag incomplete captures.”
 - **Shape and prototype.** “Define this feature's behavior, organize the screens and build a prototype of the critical interaction.”
 - **Design mobile screens in Figma.** “Build this mobile flow with a reusable component library and verify the saved design.”
 - **Build a landing page.** “Use this offer and approved copy to build a responsive landing page, keeping the stack simple.”
@@ -20,7 +21,7 @@ prepare a release. Use one skill on its own or connect the steps your project ne
 
 ## How Fab works
 
-**Brainstorm:** Cowork, Research, Analysis, Brainstorm and Testing help you frame
+**Brainstorm:** Cowork, Research, Website Screenshots, Analysis, Brainstorm and Testing help you frame
 questions, gather evidence, compare options and run focused checks.
 
 **Build:** Product, Wireframe, Design System, Prototype and Plugin define
@@ -35,7 +36,7 @@ for the agreed channel. Each skill also works independently.
 Use a Codex client with plugin marketplace support:
 
 ```sh
-codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.44
+codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.45
 codex plugin add fab@fab-local
 ```
 
@@ -48,11 +49,15 @@ chat and transfers context after your agreement, subject to host support.
 
 ## Beta status
 
-**Current version: 0.1.0-beta.44.** Mobile apps are the current focus, not a
+**Current version: 0.1.0-beta.45.** Mobile apps are the current focus, not a
 product-size ceiling. Skills work independently; websites and landing pages have
 conditional routes.
 
-This release adds Design System for mobile Figma work. Build scenario pages with
+This release connects a brief to a working prototype with a live flow view.
+[Follow the route](plugins/fab/skills/prototype/references/brief-to-prototype.md)
+or start with a single interaction. A separate design file is optional.
+
+Design System supports mobile Figma work. Build scenario pages with
 reusable screens, component states and linked instances, then verify the saved
 design and inspect the rendered screens. Figma access and suitable authoring
 tools are required. Executable interaction testing belongs to Prototype.
@@ -67,7 +72,7 @@ comes from actual project work; no automatic model suite is implied.
 The registered knowledge migration is included. Test products, private run logs
 and unselected working research are excluded.
 
-Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.44.md)
+Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.45.md)
 and [validation evidence](experiments/releases/design-knowledge-beta39-20261106/report.md).
 
 ## Development and license

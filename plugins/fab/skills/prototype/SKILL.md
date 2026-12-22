@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build or revise an executable prototype to check selected interactions from sufficient behavior and interface inputs. Use for functional interaction candidates before production, not static diagrams or claims of native platform readiness.
+description: Turn a product idea or brief into a clickable prototype with a live flow, or revise an executable prototype to check selected interactions from sufficient behavior and interface inputs. Use for functional interaction candidates before production, not static diagrams or claims of native platform readiness.
 ---
 Read [shared core](../../shared/core.md), [decision policy](../../shared/decision-policy.md), and [project contract](../../shared/project-contract.md) for existing/durable work. Read only active references.
 For a public promotional/offer landing-page task, read
@@ -14,6 +14,9 @@ For visible interface wording/composition, read
 not the production stack or platform proof of a native-app prototype.
 
 # Prototype
+When the requested endpoint is a working prototype, read the [brief-to-prototype route](references/brief-to-prototype.md).
+Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
+
 For requested creation, evolution or review of reusable interface definitions
 or their Figma/code relationship, read [design-system work](../../shared/design-system-work.md).
 This conditional route does not turn an ordinary interface edit into a library task.

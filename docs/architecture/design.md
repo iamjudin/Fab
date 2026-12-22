@@ -1,7 +1,7 @@
 # Fab architecture: current owners and read boundaries
 
-Fab supplies ten independently usable skills, not a required pipeline or ten
-agents. The runtime package is `plugins/fab`; its methods and instructions are
+Fab supplies independently usable skills. The runtime package is
+`plugins/fab`; its methods and instructions are
 self-contained. Maintainer docs, Brain, archived plugins and test products are
 not normal runtime dependencies. No orchestrator/MCP/queue/hidden swarm.
 
@@ -18,11 +18,13 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | --- | --- | --- |
 | Cowork | Intent, accepted agreements, continuity and routing | Optional orientation; direct requests can skip it |
 | Research | Independent findings, evidence synthesis/intake and qualified application | Research is not creator acceptance or empirical validation |
+| Website screenshots | Direct access to the [Research capture method](../../plugins/fab/skills/research/references/full-page-captures.md) for competitor and website references | Capture only requested public pages. Figma placement requires an authorized target. |
 | Analysis | Grounded assessment of an existing object | Read-only review does not authorize redesign |
 | Brainstorm | Alternatives, critique and consequential choices | No automatic implementation or fixed persona ceremony |
 | Testing | Bounded discriminating evidence | Actual cost/stops and original failures retained |
 | Product | Meaning, rules, ownership and requested behavior | No forced whole-model graph for a bounded edit |
 | Wireframe | Visible organization, access, scenarios and composition | Tables default; Canvas opt-in experimental |
+| Design System | Mobile Figma screens, reusable definitions and scenario pages | Static design and library acceptance; executable behavior belongs to Prototype |
 | Prototype | Executable selected interaction candidate | Browser simulation is not native/production delivery |
 | Plugin | Plugin/source/package/runtime engineering | Checks/installation distinct from public release |
 | Delivery | Actual implementation, handoff and requested distribution | Local update, public channel and real use separately verified |
@@ -37,6 +39,7 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | Common interface expression | [interface principles](../../plugins/fab/shared/interface-principles.md) | Visible wording/composition through six conditional entries |
 | Public-site content/scenario | [landing](../../plugins/fab/shared/landing-pages.md), [web content](../../plugins/fab/shared/web-content.md) | Actual public offer/service/information task |
 | Reusable system construction | [design-system work](../../plugins/fab/shared/design-system-work.md) | Actual shared definitions, concept extraction or Figma/code ownership; target supplements conditional |
+| Mobile Figma composition and library rules | [Design System](../../plugins/fab/skills/design-system/SKILL.md) | Mobile screen and library construction; current native research informs platform choices |
 | Browser adaptation | [web layout](../../plugins/fab/shared/web-layout.md) | Browser presentation, including web apps; viewport is not native identity |
 | Native behavior | [mobile structure](../../plugins/fab/shared/methods/mobile-structure.md) and actual platform guidance | Actual app input/Back/lifecycle/native question; no browser-native equivalence |
 | Website technology | [web implementation](../../plugins/fab/shared/web-implementation.md) | Actual site code/technical review; accepted stack takes precedence |
@@ -48,8 +51,8 @@ and historical examples. Common operational policy is linked once; scenario /
 platform refs hold their actual differences. Existing project records and the
 owning backlog hold local decisions/findings, without another learning registry.
 
-One editable source under `knowledge/` owns75current meanings across twelve
-registered families. The deterministic compiler, `scripts/build_knowledge.py`,
+One editable source under `knowledge/` owns the current meanings across the
+registered families and their supplements. The deterministic compiler, `scripts/build_knowledge.py`,
 validates exact source bindings and emits the package-contained view. The bundled
 reader returns selected meanings with necessary conditions/contradictions and
 compact association leads. Topic entries route there rather than maintaining
@@ -93,6 +96,7 @@ behavior and user value stay distinct. No averaging of partial results into PASS
 
 ## History and current work
 
+[Prototype route](../../plugins/fab/skills/prototype/references/brief-to-prototype.md) ·
 [Organization audit](../research-audits/knowledge-organization-2026-10-21.md) ·
 [Canonical backlog](../backlog.md) · [Current handoff](../handoff.md) ·
 [Verbatim previous architecture](history-2026-10-21.md).

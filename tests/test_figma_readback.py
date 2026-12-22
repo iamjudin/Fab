@@ -13,6 +13,37 @@ SCRIPT = (
 )
 
 
+class FigmaReadbackScopeTests(unittest.TestCase):
+    def test_emitter_rejects_bad_scope_before_printing_javascript(self):
+        cases = (
+            ({"canvasPages": ["page"], "transitionLables": []}, "transitionLables"),
+            ({"canvasPages": "page"}, "canvasPages must be a JSON array"),
+            ({"styleInventory": {"paints": []}}, "Unknown styleInventory key(s): paints"),
+            ({"styleInventory": {"paint": "Surface"}}, "array of style names"),
+            ({"canvasPages": [], "styleInventory": {}}, "at least one supported readback sample"),
+        )
+        for scope, diagnostic in cases:
+            with self.subTest(scope=scope):
+                result = subprocess.run(
+                    [sys.executable, "-B", str(SCRIPT.with_suffix(".py")),
+                     "--scope", json.dumps(scope)],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(diagnostic, result.stderr)
+
+    def test_emitter_accepts_a_single_section_and_an_explicit_empty_inventory(self):
+        for scope in ({"canvasPages": ["page"]}, {"styleInventory": {"paint": []}}):
+            with self.subTest(scope=scope):
+                emitted = subprocess.check_output(
+                    [sys.executable, "-B", str(SCRIPT.with_suffix(".py")),
+                     "--scope", json.dumps(scope)],
+                    text=True,
+                )
+                self.assertIn(f"return await auditFabFigma(figma, {json.dumps(scope)});", emitted)
+
+
 @unittest.skipUnless(NODE, "Node.js is needed for the Figma JavaScript mock")
 class FigmaReadbackTests(unittest.TestCase):
     def test_scenario_transition_label_is_visible_and_in_scope(self):

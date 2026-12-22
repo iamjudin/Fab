@@ -1,4 +1,4 @@
-import importlib.util, json, shutil, tempfile, unittest
+import importlib.util, json, re, shutil, tempfile, unittest
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('guard',Path(__file__).resolve().parents[1]/'scripts/check_package.py')
 guard=importlib.util.module_from_spec(spec);spec.loader.exec_module(guard)
@@ -8,6 +8,12 @@ class GuardTests(unittest.TestCase):
         shutil.copytree(guard.ROOT,self.root)
     def tearDown(self):self.tmp.cleanup()
     def test_valid_package(self):guard.validate(self.root)
+    def test_cowork_capability_map_lists_each_skill_once(self):
+        cowork=(self.root/'skills/cowork/SKILL.md').read_text()
+        self.assertIn('(../../shared/capabilities.md)',cowork)
+        catalog=(self.root/'shared/capabilities.md').read_text()
+        listed=re.findall(r'\(\.\./skills/([^/]+)/SKILL\.md\)',catalog)
+        self.assertCountEqual(listed,[p.parent.name for p in (self.root/'skills').glob('*/SKILL.md')])
     def test_missing_public_icon_is_rejected(self):
         p=self.root/'plugin.json';d=json.loads(p.read_text())
         del d['extensions']['com.openai']['interface']['logo'];p.write_text(json.dumps(d))

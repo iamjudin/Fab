@@ -12,6 +12,9 @@ Public-page offers additionally use [website content](../../shared/web-content.m
 Do not add interface work to a domain-only task.
 
 # Product
+When the requested endpoint is a working prototype, read the [brief-to-prototype route](../prototype/references/brief-to-prototype.md).
+Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
+
 Find new/existing/limited-change and requested stopping outcome. Preserve explicit
 requirements/non-goals/authority; accepted input is usable without full discovery.
 - New/ambiguous input: [intake](references/startup-gates.md).

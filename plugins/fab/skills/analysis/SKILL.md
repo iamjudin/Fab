@@ -5,6 +5,10 @@ description: Assess an existing artifact, project state, document, interface or 
 
 Read [shared core](../../shared/core.md). For existing/durable project work read [project contract](../../shared/project-contract.md). Other skills are conditional dependencies, not obligatory gates.
 
+When the comparison needs new competitor website captures or a visual
+reference board, use [Research](../research/SKILL.md) for collection and
+placement. Review supplied materials directly when no collection is requested.
+
 For a public promotional/offer landing-page task, read
 [landing pages](../../shared/landing-pages.md). Apply this route to the
 active object, not an app entry screen called landing or the whole project.

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import re
 import sys
@@ -175,6 +176,54 @@ def load_json(path: Path, errors: list[str]) -> dict:
     return value
 
 
+WIKI_LINK = re.compile(r"!?\[\[([^\[\]\n]+)\]\]")
+READER_ID = re.compile(r"[A-Z]+-?\d+(?:[-.][A-Za-z0-9]+)*")
+
+
+def check_canvas_text(text, node_id, vault, addresses, errors):
+    """Check explicit Fab map and swatch paths without following a graph recursively."""
+    for match in WIKI_LINK.finditer(text):
+        name, _, alias = match[1].partition("|")
+        name = name.strip()
+        path, fragment, _ = name.partition("#")
+        if not path.lower().endswith((".canvas", ".svg")):
+            continue
+        if fragment or "|" in alias or Path(path).is_absolute():
+            errors.append(f"{node_id}: unsupported Canvas link: {match[0]}")
+            continue
+        try:
+            target = safe_relative_path(vault, path)
+        except (ValueError, RuntimeError, OSError) as exc:
+            errors.append(f"{node_id}: {exc}")
+            continue
+        if not target.is_file():
+            errors.append(f"{node_id}: missing link target: {path}")
+            continue
+        if target.suffix.lower() != ".canvas":
+            continue
+        if target not in addresses:
+            try:
+                linked = load_json(target, errors)
+            except (OSError, UnicodeError) as exc:
+                errors.append(f"{node_id}: cannot read {path}: {exc}")
+                continue
+            if not isinstance(linked.get("nodes"), list) or not isinstance(linked.get("edges"), list):
+                errors.append(f"{node_id}: invalid linked Canvas: {path}")
+                continue
+            addresses[target] = Counter(
+                card["fab"]["displayId"] for card in linked["nodes"]
+                if isinstance(card, dict) and isinstance(card.get("fab"), dict)
+                and isinstance(card["fab"].get("displayId"), str)
+            )
+        for part in alias.split("·"):
+            key = part.strip()
+            if READER_ID.fullmatch(key):
+                count = addresses[target][key]
+                if count != 1:
+                    problem = "missing" if count == 0 else "ambiguous"
+                    errors.append(f"{node_id}: {problem} reader ID {key} in {path}")
+
+
 def validate_canvas(root: Path, canvas_path: Path, vault_root: Path | None = None) -> int:
     root = root.resolve()
     link_root = vault_root.resolve() if vault_root is not None else root
@@ -197,6 +246,7 @@ def validate_canvas(root: Path, canvas_path: Path, vault_root: Path | None = Non
         errors.append("canvas.edges must be an array")
         edges = []
 
+    addresses = {}
     node_ids: set[str] = set()
     for index, node in enumerate(nodes):
         if not isinstance(node, dict):
@@ -209,6 +259,8 @@ def validate_canvas(root: Path, canvas_path: Path, vault_root: Path | None = Non
         if node_id in node_ids:
             errors.append(f"duplicate canvas node ID: {node_id}")
         node_ids.add(node_id)
+        if node.get("type") == "text" and isinstance(node.get("text"), str):
+            check_canvas_text(node["text"], node_id, link_root, addresses, errors)
         if node.get("type") == "file":
             file_path = node.get("file")
             if not isinstance(file_path, str) or not file_path:

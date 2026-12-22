@@ -125,6 +125,45 @@ class ScreenFlowTests(unittest.TestCase):
             for b in canvas['nodes'][i+1:]:
                 self.assertFalse(FLOW.overlap(a,b))
 
+    def test_returns_stay_with_their_callers_in_a_busy_column(self):
+        spec = dict(view='behavior', mapPath='studio.canvas', cards=[
+            dict(id='mix', title='Mix', kind='modal', lane=0),
+            dict(id='export', title='Export', kind='modal', lane=1),
+            dict(id='retry', title='Retry', kind='action', lane=2),
+            dict(id='saved', title='Saved', kind='result', lane=0),
+            dict(id='preview', title='Preview', kind='result', lane=1, minHeight=1500)],
+            edges=[dict(id='save', fromNode='mix', toNode='saved', kind='forward'),
+                   dict(id='show', fromNode='export', toNode='preview', kind='forward')])
+        for origin in ('retry', 'mix', 'mix'):
+            spec['edges'].append(dict(id=str(len(spec['edges'])), fromNode=origin,
+                toNode='export', kind='return', label='Back', retained=['Track']))
+        canvas, audit = FLOW.produce(spec)
+        nodes = FLOW.indexed(canvas['nodes'])
+        self.assertEqual(audit['returnRelations'], spec['edges'][2:])
+        order = ['saved', 'SF-return-3', 'SF-return-4', 'preview', 'SF-return-2']
+        for above, below in zip(order, order[1:]):
+            self.assertLessEqual(nodes[above]['y'] + nodes[above]['height'] + 160, nodes[below]['y'])
+        def centre(key):
+            return nodes[key]['y'] + nodes[key]['height'] / 2
+        self.assertEqual(centre('retry'), centre('SF-return-2'))
+        for i, card in enumerate(canvas['nodes']):
+            self.assertFalse(any(FLOW.overlap(card, other) for other in canvas['nodes'][i+1:]))
+
+    def test_alignment_does_not_displace_a_lower_sibling(self):
+        spec = dict(view='behavior', mapPath='dispatch.canvas', cards=[
+            dict(id='queue', title='Queue', kind='screen', lane=0),
+            dict(id='cancel', title='Cancel', kind='action', lane=1),
+            dict(id='other', title='Other job', kind='screen', lane=2),
+            dict(id='detail', title='Details', kind='screen', lane=0, minHeight=1800)],
+            edges=[dict(id='open', fromNode='queue', toNode='detail', kind='forward')])
+        before, _ = FLOW.produce(spec)
+        spec['edges'].append(dict(id='close', fromNode='cancel', toNode='queue',
+                                  kind='return', label='Back', retained=['Job']))
+        after, _ = FLOW.produce(spec)
+        for key in ('cancel', 'other'):
+            self.assertEqual(FLOW.indexed(before['nodes'])[key]['y'],
+                             FLOW.indexed(after['nodes'])[key]['y'])
+
     def test_reader_ids_are_explicit_stable_and_number_the_return_target(self):
         spec={'mapPath':'demo.canvas','cards':[
             dict(id='raw-entry',displayId='S03',kind='screen',title='Draft',lane=0,
@@ -239,6 +278,40 @@ class ScreenFlowTests(unittest.TestCase):
         spec['cards'][0]['surface']['controls'][0]['target']='result'
         with self.assertRaisesRegex(ValueError,'must be an action'):
             FLOW.produce(spec)
+
+    def test_shared_action_needs_a_control_at_each_origin(self):
+        spec = dict(mapPath='library.canvas', cards=[
+            dict(id='open', kind='action', displayId='A01', title='Import', lane=0),
+            dict(id='ready', kind='result', displayId='R01', title='Imported', lane=0)
+        ], edges=[dict(id='done', fromNode='open', toNode='ready', kind='forward')])
+        for lane, kind in enumerate(('screen', 'empty', 'modal')):
+            spec['cards'].append(dict(id=kind, kind=kind, title='Files', lane=lane,
+                displayId=f'S0{lane+1}', surface=dict(content=['Library'], controls=[
+                    dict(label='Import', target='open')])))
+            spec['edges'].append(dict(id='pick-'+kind, fromNode=kind, toNode='open', kind='forward'))
+        spec['cards'][2]['surface']['controls'].append(dict(label='Add file', target='open'))
+        _, audit = FLOW.produce(spec)
+        self.assertEqual(len(audit['controlBindings']), 4)
+        for card in spec['cards'][2:]:
+            with self.subTest(origin=card['id']):
+                original = card['surface']['controls']
+                card['surface']['controls'] = [dict(kind='input', label='Filter')]
+                with self.assertRaisesRegex(ValueError, 'missing command control.*'+card['id']+' -> open'):
+                    FLOW.produce(spec)
+                FLOW.produce(dict(spec, view='behavior'))
+                card['surface']['controls'] = original
+
+    def test_expanded_trigger_cannot_replace_a_missing_control(self):
+        spec = dict(mapPath='edit.canvas', cards=[
+            dict(id='editor', displayId='S01', kind='modal', title='Edit', lane=0,
+                 surface=dict(content=['Draft'], controls=[])),
+            dict(id='closed', displayId='R01', kind='result', title='Discarded', lane=0)
+        ], edges=[dict(id='exit', fromNode='editor', toNode='closed', kind='forward',
+                       trigger=dict(id='cancel', displayId='A01', title='Cancel'))])
+        with self.assertRaisesRegex(ValueError, 'missing command control.*editor -> cancel'):
+            FLOW.produce(spec)
+        spec['cards'][0]['surface']['controls'].append(dict(label='Cancel', target='cancel'))
+        FLOW.produce(spec)
 
     def test_invoked_interface_module_cannot_end_at_a_documentary_link(self):
         spec={'mapPath':'call.canvas','cards':[

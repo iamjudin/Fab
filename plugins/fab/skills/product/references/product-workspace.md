@@ -96,14 +96,12 @@ and a file link. A file being available does not make it mandatory reading:
 technical specifications can remain agent-owned while the visible review
 contains only consequences and decisions that belong to the person.
 
-Navigation / IA first produces one structure overview `.canvas` with surface
-IDs and control-to-destination relationships in `product/reviews/`, plus a
-compact rationale/access table. After structure acceptance, add only needed
-critical scenario maps using the same S-IDs. Keep full behaviour in sources,
-not overview cards. Track each Canvas and validate JSON and vault-relative
-file links with `product_workspace.py validate-canvas`; inspect visual
-scanability independently. Meaning: `navigation-ia.md`, `critical-scenarios.md` and `block-screens.md`.
-File/render instructions: `canvas-adapter.md`.
+For requested interface work, follow [Wireframe](../../wireframe/SKILL.md)
+for representation and scope. Preserve surface IDs, control ownership,
+destinations and return context across projections. Tables are the default.
+For explicitly requested Canvas, a single scenario may suffice. Track each
+map and follow the [Canvas adapter](../../wireframe/references/canvas-adapter.md)
+for vault validation and visual inspection. Keep behavior in the source model.
 
 Keep product evidence inside the product workspace. A source becomes a
 candidate for a shared Fab knowledge base only when it has been

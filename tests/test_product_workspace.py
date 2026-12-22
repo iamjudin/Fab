@@ -30,6 +30,42 @@ class ProductWorkspaceTests(unittest.TestCase):
             canvas.write_text(json.dumps(document))
             self.assertEqual(MODULE.validate_canvas(product, canvas, vault), 0)
 
+    def test_linked_canvas_reader_addresses_and_embeds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            vault = Path(directory)
+            product = vault / 'Gallery'
+            product.mkdir()
+            canvas = product / 'browse.canvas'
+            target = product / 'Edit photo.canvas'
+            asset = product / 'action.svg'
+            asset.write_text('<svg/>')
+            destination = {'id': 'edit', 'type': 'text', 'fab': {'displayId': 'S01.1'}}
+            target.write_text(json.dumps({'nodes': [destination], 'edges': []}))
+
+            def check(text, error=None):
+                canvas.write_text(json.dumps({'nodes': [
+                    {'id': 'entry', 'type': 'text', 'text': text, 'fab': {'displayId': 'P02'}}
+                ], 'edges': []}))
+                log = io.StringIO()
+                with redirect_stdout(log):
+                    result = MODULE.validate_canvas(product, canvas, vault)
+                self.assertEqual(result, int(error is not None), (text, log.getvalue()))
+                if error:
+                    self.assertIn(error, log.getvalue())
+
+            check('[[Gallery/Edit photo.canvas|S01.1 · Edit]] ![[Gallery/action.svg|12]] '
+                  '[[Gallery/browse.canvas|Return · P02]] [[Gallery/Edit photo.canvas|Overview]]')
+            check('[[missing.canvas|Continue]]', 'missing.canvas')
+            check('![[Gallery/missing.svg|12]]', 'missing.svg')
+            check('[[Gallery/Edit photo.canvas|S01 · Edit]]', 'missing reader ID S01')
+            check('[[Gallery/Edit photo.canvas|Edit · P02]]', 'missing reader ID P02')
+            check('[[../outside.canvas]]', 'escapes workspace')
+            check('[[Gallery/Edit photo.canvas#node]]', 'unsupported')
+            target.write_text(json.dumps({'nodes': [destination, dict(destination, id='other')], 'edges': []}))
+            check('[[Gallery/Edit photo.canvas|S01.1 · Edit]]', 'ambiguous reader ID S01.1')
+            target.write_text('broken')
+            check('[[Gallery/Edit photo.canvas]]', 'invalid JSON')
+
     def test_init_creates_valid_workspace(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

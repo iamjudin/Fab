@@ -13,6 +13,12 @@ For work on visible interface wording/composition, use
 browser or mobile details by the actual task/target; no mandatory profile inventory.
 
 # Cowork
+When the requested endpoint is a working prototype, read the [brief-to-prototype route](../prototype/references/brief-to-prototype.md).
+Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
+
+Route requests to collect competitor website screenshots, visual references
+or full-page comparisons for Figma to [Research](../research/SKILL.md).
+
 Find intent, target, scope and current accepted boundary from the request and
 existing project guidance. Recover communication agreements as well as artifacts.
 When the work stalls or new evidence challenges a problem or solution, use the
@@ -40,13 +46,9 @@ create/locate the actual chat and verify recovery with available host tools.
 Branch creation alone is not a completed chat handoff.
 Offer a clear recommendation when ambiguous; do useful independent work while
 waiting only for genuinely required choices. No repeated briefing for known input.
-Read [capabilities](../../shared/capabilities.md) to route:
-research gathers/synthesizes evidence; analysis evaluates existing material;
-brainstorm explores options; testing runs a bounded experiment; product defines
-behavior, wireframe organizes visible interfaces; prototype checks executable interaction;
-plugin engineers package/runtime; delivery implements/delivers real increments/releases. Direct requests
-can skip cowork. Preserve authorized scope on handoff; unavailable routes must be
-named, not silently sent through old Wireframer/Fabricator/Landlord.
+Use the [capability map](../../shared/capabilities.md) to route by the requested
+outcome. Direct requests can skip Cowork. Preserve authorized scope on handoff
+and name unavailable routes explicitly.
 Stop at agreed orientation/plan/handoff, or continue the authorized result with
 the relevant installed skill. Keep the creator's collaborative role/tempo intact.
 A finished relay or recovery is not by itself completion of an active discussion.

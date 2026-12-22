@@ -1,11 +1,16 @@
 ---
 name: research
-description: Frame a decision-changing research question, synthesize evidence or ingest supplied research into an operational brief and indexed full packet. Use for evidence work, not automatically for every project or ordinary artifact review.
+description: Frame a decision-changing research question, synthesize evidence or ingest supplied research into an operational brief and indexed full packet. Collect full-page website screenshots, competitor visual references and competitive UX comparisons for Figma or local review. Use for evidence work, not ordinary artifact review.
 ---
 
 Read [shared core](../../shared/core.md). For existing/durable project work read [project contract](../../shared/project-contract.md). Other skills are conditional dependencies, not obligatory gates.
 
 # Research
+For full-page website screenshots, visual reference collection or competitor
+analysis with Figma delivery, read [full-page captures](references/full-page-captures.md)
+before collecting or placing images. Use its recovery and render checks.
+Skip capture for text-only comparisons and reviews of supplied artifacts.
+
 Identify the knowledge purpose or decision the evidence can change, sources/method,
 sufficient scope, stop and limits. Consult existing relevant knowledge first.
 Distinguish a reusable domain foundation from a focused high-uncertainty question,

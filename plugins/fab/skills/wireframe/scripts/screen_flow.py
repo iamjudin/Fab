@@ -732,6 +732,15 @@ def produce(spec):
         if PALETTE[card['kind']] is not None:
             node['color'] = PALETTE[card['kind']]
         placed.append(node)
+    if view == 'interface':
+        # The same action may have several callers. Each must expose its own command.
+        commands = {(item['surface'], item['target']) for item in control_bindings
+                    if item['kind'] == 'command'}
+        for origin, destinations in graph.items():
+            if cards[origin]['kind'] in ('screen', 'modal', 'empty'):
+                for target in destinations:
+                    if cards[target]['kind'] == 'action' and (origin, target) not in commands:
+                        raise ValueError(f'Interface missing command control: {origin} -> {target}')
     output_edges, returns = [], []
     next_lane = max(c['lane'] for c in cards.values()) + 1
     for edge in edges.values():
@@ -766,28 +775,66 @@ def produce(spec):
         offset += col_width.get(col, 460) + layout['columnGap']
     by_id = indexed(placed)
     predecessors = {key: [] for key in by_id}
+    successors = {key: [] for key in by_id}
     for edge in output_edges:
         predecessors[edge['toNode']].append(edge['fromNode'])
+        successors[edge['fromNode']].append(edge['toNode'])
+
+    def middle(node):
+        return node['y'] + node['height'] / 2
+
+    def anchor_y(node):
+        sources = [by_id[key] for key in predecessors[node['id']]]
+        same_lane = [n for n in sources if n['fab']['lane'] == node['fab']['lane']]
+        if same_lane:
+            return middle(max(same_lane, key=lambda n: n['fab']['column']))
+        if sources:
+            return sorted(map(middle, sources))[len(sources) // 2]
+        return node['height'] / 2
+
+    columns = []
     for col in sorted(col_width):
         column = sorted((n for n in placed if n['fab']['column'] == col),
                         key=lambda n: n['fab']['lane'])
+        # Synthetic return lane IDs are unique identifiers, not a request to
+        # put all returns below the last authored branch. Keep siblings stable.
+        authored = [n for n in column if n['fab']['kind'] != 'continuation']
+        refs = [n for n in column if n['fab']['kind'] == 'continuation']
+        # Insert after all authored siblings, even when a join has made
+        # their anchor positions differ from the explicit lane order.
+        slots = [[] for _ in range(len(authored) + 1)]
+        anchors = [anchor_y(n) for n in authored]
+        for ref in sorted(refs, key=anchor_y):
+            origin = anchor_y(ref)
+            slot = next((i + 1 for i in reversed(range(len(anchors))) if anchors[i] <= origin), 0)
+            slots[slot].append(ref)
+        column = list(slots[0])
+        for node, following in zip(authored, slots[1:]):
+            column.append(node)
+            column.extend(following)
+        columns.append(column)
         bottom = None
         for node in column:
-            sources = [by_id[key] for key in predecessors[node['id']]]
-            same_lane = [n for n in sources if n['fab']['lane'] == node['fab']['lane']]
-            if same_lane:
-                # Preserve the nearest explicit continuation on this branch.
-                anchor = max(same_lane, key=lambda n: n['fab']['column'])
-                centre = anchor['y'] + anchor['height'] / 2
-            elif sources:
-                centres = sorted(n['y'] + n['height'] / 2 for n in sources)
-                centre = centres[len(centres) // 2]
-            else:
-                centre = node['height'] / 2
+            centre = anchor_y(node)
             preferred = centre - node['height'] / 2
             y = preferred if bottom is None else max(preferred, bottom + layout['laneGap'])
             node.update(x=xs[col], y=y)
             bottom = y + node['height']
+    # A busy target column can still push a return down. Align a dedicated
+    # caller chain only within free space, stopping at forks and other branches.
+    aligned = {n['id'] for n in placed if n['fab']['kind'] == 'continuation'}
+    for column in reversed(columns):
+        ceiling = None
+        for node in reversed(column):
+            children = successors[node['id']]
+            if len(children) == 1 and children[0] in aligned:
+                target = by_id[children[0]]
+                preferred = middle(target) - node['height'] / 2
+                if ceiling is None or preferred + node['height'] <= ceiling:
+                    node['y'] = max(node['y'], preferred)
+                    if len(predecessors[node['id']]) == 1:
+                        aligned.add(node['id'])
+            ceiling = node['y'] - layout['laneGap']
     # One translation preserves all relative positions while keeping Y nonnegative.
     minimum = min(n['y'] for n in placed)
     if minimum < 0:

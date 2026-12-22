@@ -20,8 +20,14 @@ a different vault does not preserve them. Register every Canvas, then run:
 `python3 <product-skill-directory>/scripts/product_workspace.py validate-canvas
 <product-root> <canvas-path> --vault-root <actual-vault-root>`
 
-This checks JSON, node/edge references and source paths, not semantics or
-actual opening in Obsidian. Inspect the rendered map separately. When Obsidian
+Run this for each map after writing all maps and assets. In addition to
+JSON, nodes, edges and file nodes, it checks explicit vault-relative wiki
+links to .canvas and .svg files in text cards. Use the full path and extension.
+A reader ID in its own middle-dot-separated alias segment, such as
+`[[Project/detail.canvas|S02 · Detail]]`, must resolve to exactly one
+`fab.displayId` in that file. Plain aliases check the file only. Fragments
+on these paths are unsupported. Inspect other Markdown, extensionless links,
+the intended caller and actual opening separately. When Obsidian
 is unavailable, use the bundled `scripts/canvas_preview.py <canvas> <preview.svg>`
 and report that the app rendering and links remain unverified. Inspect overview
 scale for scanability and transitions; inspect details at readable scale.
@@ -72,7 +78,7 @@ native jump to that node. Preserve the original relation in projection evidence.
 
 For screen-flow or navigation-relation maps, apply [screen flows](screen-flow.md).
 Use semantic types: purple modules, blue modal tasks, gray empty content and
-neutral conditions/navigation. Put meaningful conditions/results in compact
+yellow conditions with neutral navigation. Put meaningful conditions/results in compact
 documentary frames; arrows carry direction rather than essential text. A frame
 adds no app screen/tap. Keep the source relation and retained context traceable.
 Optional helpers and bounded-edit checks are documented in that reference.

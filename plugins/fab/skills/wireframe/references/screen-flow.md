@@ -484,6 +484,9 @@ list. Each control has a readable `label` and explicit meaning. Default `kind` i
 `command`: it requires `target` pointing to an actual A-node, a forward edge from
 this owning surface to that action, and a represented continuation/outcome from
 the action. A target elsewhere in the graph or a direct module link is insufficient.
+Conversely, every forward edge from a screen, modal or empty state to an
+action needs a command control on that origin, including actions created by
+trigger expansion. Multiple controls can invoke the same action.
 `kind: input` describes local uncommitted editing without a graph target.
 `kind: local` requires an `effect` explaining the local-only change, without a
 graph target. Do not classify remote saves, navigation, provider operations or
@@ -555,7 +558,10 @@ column, preserving explicit lane order. A tall unrelated block never stretches a
 whole global row. The nearest predecessor in the same lane anchors a continuation;
 a join without one uses the middle incoming centre. An action stays centred on its
 origin unless a real local collision requires displacement. Lanes order branches,
-not fixed absolute Y coordinates. Do not pack backward into earlier columns or
+not fixed absolute Y coordinates. Return references follow the vertical order
+of their callers, after sibling outcomes. A dedicated caller chain can move
+down into free space to align with a displaced return. Check crowded forks
+and joins visually, since a clear route may still require manual adjustment. Do not pack backward into earlier columns or
 hide a return/merge to improve geometry.
 Embeds require explicit measured `mediaHeight`; unknown rendering is not a tiny
 placeholder. The native-informed profile remains an estimate: inspect the exact

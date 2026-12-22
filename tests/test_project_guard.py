@@ -58,6 +58,30 @@ class ProjectGuardTests(unittest.TestCase):
         self.put('docs/guide.md', '# Renamed\n')
         self.assertFalse(guard.check(self.root)['eligible'])
 
+    def test_removed_target_is_detected_from_unchanged_report(self):
+        self.put('experiments/current/report.md', '[Evidence](proof%20notes.md#result)\n')
+        self.put('experiments/current/proof notes.md', '# Result\n')
+        self.put('experiments/old/report.md', '[Historical local result](raw/output.md)\n')
+        self.put('docs/backlog-history-2026-10-21.md',
+                 '[Old evidence](../experiments/current/proof%20notes.md#result)\n')
+        self.git('add', '.')
+        self.git('commit', '-qm', 'Retained evidence')
+        base = self.git('rev-parse', 'HEAD').strip()
+
+        self.git('mv', 'experiments/current/proof notes.md', 'experiments/current/proof.md')
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                result = guard.check(self.root, staged=staged)
+                self.assertFalse(result['eligible'])
+                self.assertEqual(len(result['errors']), 1)
+                self.assertIn('experiments/current/report.md', result['errors'][0])
+
+        self.git('commit', '-qm', 'Rename evidence without updating its consumer')
+        self.assertFalse(guard.check(self.root, base_ref=base)['eligible'])
+        self.put('experiments/current/report.md', '[Evidence](proof.md#result)\n')
+        self.git('add', 'experiments/current/report.md')
+        self.assertTrue(guard.check(self.root, staged=True)['eligible'])
+
     def test_committed_check_does_not_use_uncommitted_target_heading(self):
         base = self.git('rev-parse', 'HEAD').strip()
         self.put('README.md', '[Future](docs/guide.md#future)\n--ref v0.1.0-beta.1\n')

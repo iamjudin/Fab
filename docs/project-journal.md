@@ -16,6 +16,13 @@ Backfill выполнен по текущему чату и проектным �
      предел evidence, ценность для будущего материала и следующий вопрос.
      Не записывать каждый tool call, полный чат или частные детали. -->
 
+## 2026-12-22 — Prepared a prototype-focused beta
+
+The release isolates a brief-to-prototype route, an optional live view of
+current actions and full-page website reference guidance. Selected Chrome
+paths and package checks passed. The next assessment belongs to real project
+work. See [beta.45 scope](releases/0.1.0-beta.45.md).
+
 ## 2026-11-06 - Ship component-architecture knowledge beta.39
 
 Creator requests immediate local/public release after source review. Released,

@@ -105,6 +105,9 @@ write attempt produced the wrong node type. For each populated screen, supply
 the actual content instances or frames in `content`, rather than the empty
 placeholder in the template. Omit paint samples only when that phase is out of
 scope and explain why.
+Use the documented section names and types. The emitter rejects unknown
+sections and malformed section containers before printing JavaScript. Correct
+the scope and rerun the emitter before calling Figma.
 For newly authored typography, supply representative text layer IDs and their
 expected semantic style names in `textStyles`. Sample the applicable roles
 from the actual library and screen. Use the underlying text node of a linked

@@ -1,6 +1,6 @@
 # Fab backlog
 
-Updated 2026-12-04. This is the only active Fab queue. Main owns entries unless
+Updated 2026-12-22. This is the only active Fab queue. Main owns entries unless
 another owner is named. The exact [pre-maintenance record](backlog-history-2026-10-21.md)
 and [earlier frozen record](backlog-history-2026-10-14.md) preserve original failures,
 corrections, proposals and dated authority. They are history, not current tasks.
@@ -8,7 +8,12 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Published, installed and enabled: beta.44**, 107 files / 837ef2bab909f3a9.
+[Beta.45](releases/0.1.0-beta.45.md) targets a working prototype with live
+flow review, website references and bounded maintenance fixes. Check a real
+brief and user revision next. The release plan records packaging scope.
+Publication and installation require separate verification.
+
+**Previous verified distribution — beta.44**, 107 files / 837ef2bab909f3a9.
 Design System from R27 ships with mobile Figma authoring and scoped readback.
 All 205 regressions, branch/tag CI, public assets and clean/main package parity
 passed. Rollback is beta.43.

@@ -73,30 +73,43 @@ def check(root, staged=False, base_ref=None, task_dirs=()):
         return (root / path).read_text()
 
     if staged:
-        changed = git(root, 'diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z')
+        diff_refs = ('--cached',)
     elif base_ref and set(base_ref) != {'0'}:
         # Resolve to an object first; a ref is never interpolated into shell code.
         base = git(root, 'rev-parse', '--verify', base_ref + '^{commit}').strip()
-        changed = git(root, 'diff', '--name-only', '--diff-filter=ACMR', '-z', base, 'HEAD')
+        diff_refs = (base, 'HEAD')
     elif committed:
         # A new tag/branch also has an all-zero event base. Inspect the tip's
         # actual changes rather than retroactively validating the entire archive.
         parent = subprocess.run(['git', '-C', str(root), 'rev-parse', '--verify', 'HEAD^'],
                                 capture_output=True, text=True)
-        changed = (git(root, 'diff', '--name-only', '--diff-filter=ACMR', '-z', parent.stdout.strip(), 'HEAD')
-                   if parent.returncode == 0 else '\0'.join(tracked))
+        diff_refs = (parent.stdout.strip(), 'HEAD') if parent.returncode == 0 else None
     else:
-        changed = git(root, 'diff', '--name-only', '--diff-filter=ACMR', '-z', 'HEAD')
-    changed = set(changed.split('\0')) - {''}
+        diff_refs = ('HEAD',)
+
+    changed, removed = set(), set()
+    if diff_refs is None:
+        changed = tracked
+    else:
+        # A rename removes the old link target just as a deletion does.
+        entries = git(root, 'diff', '--name-status', '--no-renames',
+                      '--diff-filter=AMDT', '-z', *diff_refs).split('\0')
+        fields = iter(entries[:-1])
+        for status, path in zip(fields, fields):
+            (removed if status == 'D' else changed).add(path)
     selected = (set(CURRENT_DOCS) & tracked) | {p for p in changed if p.endswith('.md')}
+    scanned = (selected & tracked) - removed
+    if removed:
+        scanned |= {p for p in tracked - removed if p.endswith('.md') and p not in symlinks}
+
     # Frozen dated snapshots preserve original mistakes and pending/private refs.
     # Incoming links to them still resolve; their outbound prose is historical,
     # not a promise made by current docs. Arbitrary reports are not exempted.
-    frozen = {p for p in selected if re.fullmatch(
+    frozen = {p for p in scanned if re.fullmatch(
         r'docs/(?:backlog-history-|architecture/history-)\d{4}-\d{2}-\d{2}\.md', p)}
-    selected -= frozen
+    selected = (selected & scanned) - frozen
 
-    for source in sorted(selected & tracked):
+    for source in sorted(scanned - frozen):
         if source in symlinks:
             errors.append(f'{source}: maintained document must be a regular Git file')
             continue
@@ -113,8 +126,13 @@ def check(root, staged=False, base_ref=None, task_dirs=()):
             if url.scheme or url.netloc:
                 continue
             path = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(url.path))) if url.path else source
+            if source not in selected and path not in removed:
+                continue
             if url.path.startswith('/') or path == '..' or path.startswith('../'):
                 errors.append(f'{source}: link leaves repository: {target}')
+                continue
+            if path in removed:
+                errors.append(f'{source}: link target was removed: {target}')
                 continue
             # Existence on the maintainer's disk is insufficient for publication.
             if path not in tracked:
@@ -160,7 +178,7 @@ def check(root, staged=False, base_ref=None, task_dirs=()):
         task_leftovers.extend(p for p in found.split('\0') if p)
     for path in sorted(set(task_leftovers)):
         errors.append(f'Task file needs a disposition (stage, retain privately or remove): {path}')
-    return {'eligible': not errors, 'documents': len(selected & tracked),
+    return {'eligible': not errors, 'documents': len(scanned - frozen),
             'localLinks': checked, 'frozenSnapshots': sorted(frozen),
             'taskRoots': list(task_dirs), 'errors': errors}
 

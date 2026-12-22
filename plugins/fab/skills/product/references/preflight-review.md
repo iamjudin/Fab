@@ -76,9 +76,13 @@ The candidate expresses the active decision. Consequences and discoveries that
 belong to another layer remain linked open decisions or routed signals until
 their own decision boundary is active.
 
-For structure, apply [ownership/access](../../wireframe/references/navigation-ia.md); after acceptance,
-apply [critical scenarios](../../wireframe/references/critical-scenarios.md) and [block screens](../../wireframe/references/block-screens.md).
-File/render checks use [Canvas adapter](../../wireframe/references/canvas-adapter.md). Keep semantic checks
+For interface work, check [ownership and access](../../wireframe/references/navigation-ia.md).
+Use accepted inputs or explicit candidate assumptions under the
+[decision policy](../../../shared/decision-policy.md). Check
+[critical scenarios](../../wireframe/references/critical-scenarios.md) and
+[block screens](../../wireframe/references/block-screens.md) only as needed
+for the requested outcome. For Canvas, use the
+[adapter](../../wireframe/references/canvas-adapter.md). Keep semantic checks
 and actual application opening distinct. For interaction, apply the
 [prototype contract](../../prototype/references/interaction-prototype.md), preserving scope and simulated
 versus actual outcomes.

@@ -13,6 +13,9 @@ For visible interface composition/wording, read
 existing mobile-structure route; a browser prototype does not change its target.
 
 # Wireframe
+When the requested endpoint is a working prototype, read the [brief-to-prototype route](../prototype/references/brief-to-prototype.md).
+Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
+
 For requested creation, evolution or review of reusable interface definitions
 or their Figma/code relationship, read [design-system work](../../shared/design-system-work.md).
 This conditional route does not turn an ordinary interface edit into a library task.

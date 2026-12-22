@@ -1,5 +1,10 @@
 # Beta limits
 
+- The optional live flow renders supplied commands. Independent behavior checks
+  remain necessary. Website reference collection depends on the available browser,
+  authorized destination and working capture tools. Incomplete pages stay visible
+  in the report. See [beta.45](releases/0.1.0-beta.45.md).
+
 - Mobile apps are the current focus. Browser prototypes have evidence for selected
   interactions; native, device, offline, payment and production claims require
   their own checks.

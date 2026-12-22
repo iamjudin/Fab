@@ -1,12 +1,20 @@
 # Executable capability owners
-Cowork: orientation/agreements/continuity; Research: applicable evidence;
-Analysis: existing artifact assessment; Brainstorm: alternatives/tradeoffs;
-Testing: bounded experiment; Product: meaning/behavior/slice;
-Wireframe: structure/access/scenarios/block composition;
-Prototype: executable selected interactions; Plugin: engineering/package/runtime;
-Delivery: real feasibility/increment/installation/release/use.
-Ten skills are executable contracts, not ten mandatory stages or ten agents.
-Each outcome can start directly. Read only the active skill/references/methods.
+Choose the skill for the requested outcome. Each skill can start directly.
+Read only the active references and methods.
+
+- [Cowork](../skills/cowork/SKILL.md) recovers agreements and routes work.
+- [Research](../skills/research/SKILL.md) gathers and synthesizes evidence.
+- [Website screenshots](../skills/website-screenshots/SKILL.md) opens the Research workflow for full-page competitor and visual references.
+- [Analysis](../skills/analysis/SKILL.md) assesses an existing artifact or state.
+- [Brainstorm](../skills/brainstorm/SKILL.md) explores alternatives and tradeoffs.
+- [Testing](../skills/testing/SKILL.md) runs bounded experiments and checks.
+- [Product](../skills/product/SKILL.md) defines meaning, behavior and scope.
+- [Wireframe](../skills/wireframe/SKILL.md) organizes access, scenarios and low-detail screen structure.
+- [Design System](../skills/design-system/SKILL.md) builds static mobile Figma screens and reusable libraries, including masters and variants.
+- [Prototype](../skills/prototype/SKILL.md) builds executable candidates to check selected interactions.
+- [Plugin](../skills/plugin/SKILL.md) engineers plugins, packages and installed runtimes.
+- [Delivery](../skills/delivery/SKILL.md) checks feasibility and delivers real increments, installations and releases.
+
 Runtime packaging availability is not maturity or universal behavioral evidence.
 Mobile structure knowledge is bundled in shared/methods, with declared citation
 and platform limits. Its presence does not establish current native behavior or
