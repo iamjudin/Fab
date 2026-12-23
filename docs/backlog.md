@@ -8,12 +8,10 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Release candidate — beta.46.** [Text architecture](releases/0.1.0-beta.46.md)
-retires Canvas tooling. Verify public distribution and installation separately.
-
-**Previous verified distribution — beta.45**, 111 files / d1f2c94fa2ca9245.
-[Release notes](releases/0.1.0-beta.45.md) · [Verification](../experiments/releases/prototype-beta45-20261222/report.md).
-The beta.45 rollback target remains available from its public tag.
+**Published, installed and enabled — beta.46**, 106 files / ce2692330eec957d.
+[Release notes](releases/0.1.0-beta.46.md) · [Verification](../experiments/releases/text-architecture-beta46-20261223/report.md).
+The primary marketplace tracks the public tag. Rollback is public
+[beta.45](../experiments/releases/prototype-beta45-20261222/report.md).
 Check a real brief, revision and prototype handoff next. Website references
 need live capture and render checks on the next relevant task.
 
