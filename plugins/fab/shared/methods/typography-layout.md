@@ -66,8 +66,7 @@ owns executable paths and observed adaptation. [Analysis](../../skills/analysis/
 can review an existing artifact within its requested scope. Use this brief for the
 specific layout/text question, not as a compulsory visual redesign or styling
 stage. Product behavior, accepted wording and accessibility obligations retain
-their actual owners. Canvas geometry/readability remains a separate opt-in experimental surface
-owned by Wireframe; source screen-flow integration does not prove native fit.
+their actual owners.
 
 For an actual finding state the visible relation, supporting artifact, impact and
 correction direction. Distinguish a confirmed mismatch, uncertain interpretation,

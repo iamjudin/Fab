@@ -1,6 +1,6 @@
 # Fab backlog
 
-Updated 2026-12-22. This is the only active Fab queue. Main owns entries unless
+Updated 2026-12-23. This is the only active Fab queue. Main owns entries unless
 another owner is named. The exact [pre-maintenance record](backlog-history-2026-10-21.md)
 and [earlier frozen record](backlog-history-2026-10-14.md) preserve original failures,
 corrections, proposals and dated authority. They are history, not current tasks.
@@ -8,9 +8,12 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Published, installed and enabled — beta.45**, 111 files / d1f2c94fa2ca9245.
+**Release candidate — beta.46.** [Text architecture](releases/0.1.0-beta.46.md)
+retires Canvas tooling. Verify public distribution and installation separately.
+
+**Previous verified distribution — beta.45**, 111 files / d1f2c94fa2ca9245.
 [Release notes](releases/0.1.0-beta.45.md) · [Verification](../experiments/releases/prototype-beta45-20261222/report.md).
-The primary marketplace tracks the public tag. Rollback is public beta.44.
+The beta.45 rollback target remains available from its public tag.
 Check a real brief, revision and prototype handoff next. Website references
 need live capture and render checks on the next relevant task.
 
@@ -146,7 +149,7 @@ behavioral gaps below or general experiment reproducibility.
 | FAB-13, growing workstreams | An approved handoff recovered and a growth fixture proposes isolation; spontaneous native initiation is not established. | When work actually becomes independent, assess a concrete separation proposal before creator reminders, then authorized creation/transfer/recovery. Do not split small completed work. [Prior evidence](handoffs/research-readability-2026-10-13.md). |
 | FAB-14, collaboration depth | Grounded critique/initiative fixtures pass; early shallow answers and creator usefulness remain open. | On an actual ambiguous decision, assess new contribution, warranted critique and sufficient depth. A concrete miss may justify a corrective case; no general persona/suite work. [Varied cases](../experiments/workflow-tests/brainstorm-v2-situations-20261013/results.md). |
 | FAB-15, research and learning | Twelve qualified brief/full pairs, interface ownership and correction learning are shipped. One fresh Analysis source case discovers/applies five distinctions; no all-skill, native, scientific or sustained proof. | On real knowledge use/correction, distinguish local preference, discovery/application failure, rule gap and inadequate evidence; inspect the existing owner before changing policy. Check only consequential source bindings. [Audit](research-audits/knowledge-organization-2026-10-21.md). |
-| WF-20, Canvas | Beta.35 ships explicit interface/command/module checks, reader IDs, project legends and column-local layout. Creator accepts corrected R05 as a working foundation; one selected executable handoff is observed. Original failures, timeout/unknown usage and native/general limits remain. | Observe the next actual opted-in project task: screen/action/outcome meaning, caller returns, native readability and transfer to interface work. No generic suite or fixture completion is queued. [Release](../experiments/releases/canvas-beta35-20261026/report.md), [validation](../experiments/maintenance/canvas-system-validation-20261026/report.md), [handoff](../experiments/maintenance/canvas-prototype-transfer-20261026/report.md). |
+| WF-20, text architecture | Canvas support retired in beta.46. Preserve the [previous findings](../experiments/releases/canvas-beta35-20261026/report.md). | Check actual ownership and recovery on the next product revision. |
 
 Confidence is high for recorded artifacts/commands and exact identities, bounded
 for causal explanations and general efficacy. Publication does not close these

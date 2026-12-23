@@ -13,7 +13,7 @@ spec.loader.exec_module(gate)
 
 def coverage(plan):
     expected = {p.parent.name for p in (PACKAGE / 'skills').glob('*/SKILL.md')}
-    expected |= {'wireframe.table-view', 'wireframe.canvas-preview', 'wireframe.native-canvas'}
+    expected |= {'wireframe.table-view'}
     actual = {s['id'] for s in plan['surfaces']}
     return [f'Missing declared outcome: {sid}' for sid in sorted(expected - actual)]
 

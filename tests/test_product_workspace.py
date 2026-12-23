@@ -15,57 +15,6 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ProductWorkspaceTests(unittest.TestCase):
-    def test_canvas_links_use_actual_vault_not_nested_product_root(self):
-        with tempfile.TemporaryDirectory() as directory:
-            vault = Path(directory)
-            product = vault / 'nested-product'
-            (product / 'product').mkdir(parents=True)
-            (product / 'product/note.md').write_text('Source')
-            canvas = product / 'map.canvas'
-            document = {'nodes': [{'id': 'source', 'type': 'file', 'file': 'product/note.md'}], 'edges': []}
-            canvas.write_text(json.dumps(document))
-            self.assertEqual(MODULE.validate_canvas(product, canvas), 0)
-            self.assertEqual(MODULE.validate_canvas(product, canvas, vault), 1)
-            document['nodes'][0]['file'] = 'nested-product/product/note.md'
-            canvas.write_text(json.dumps(document))
-            self.assertEqual(MODULE.validate_canvas(product, canvas, vault), 0)
-
-    def test_linked_canvas_reader_addresses_and_embeds(self):
-        with tempfile.TemporaryDirectory() as directory:
-            vault = Path(directory)
-            product = vault / 'Gallery'
-            product.mkdir()
-            canvas = product / 'browse.canvas'
-            target = product / 'Edit photo.canvas'
-            asset = product / 'action.svg'
-            asset.write_text('<svg/>')
-            destination = {'id': 'edit', 'type': 'text', 'fab': {'displayId': 'S01.1'}}
-            target.write_text(json.dumps({'nodes': [destination], 'edges': []}))
-
-            def check(text, error=None):
-                canvas.write_text(json.dumps({'nodes': [
-                    {'id': 'entry', 'type': 'text', 'text': text, 'fab': {'displayId': 'P02'}}
-                ], 'edges': []}))
-                log = io.StringIO()
-                with redirect_stdout(log):
-                    result = MODULE.validate_canvas(product, canvas, vault)
-                self.assertEqual(result, int(error is not None), (text, log.getvalue()))
-                if error:
-                    self.assertIn(error, log.getvalue())
-
-            check('[[Gallery/Edit photo.canvas|S01.1 · Edit]] ![[Gallery/action.svg|12]] '
-                  '[[Gallery/browse.canvas|Return · P02]] [[Gallery/Edit photo.canvas|Overview]]')
-            check('[[missing.canvas|Continue]]', 'missing.canvas')
-            check('![[Gallery/missing.svg|12]]', 'missing.svg')
-            check('[[Gallery/Edit photo.canvas|S01 · Edit]]', 'missing reader ID S01')
-            check('[[Gallery/Edit photo.canvas|Edit · P02]]', 'missing reader ID P02')
-            check('[[../outside.canvas]]', 'escapes workspace')
-            check('[[Gallery/Edit photo.canvas#node]]', 'unsupported')
-            target.write_text(json.dumps({'nodes': [destination, dict(destination, id='other')], 'edges': []}))
-            check('[[Gallery/Edit photo.canvas|S01.1 · Edit]]', 'ambiguous reader ID S01.1')
-            target.write_text('broken')
-            check('[[Gallery/Edit photo.canvas]]', 'invalid JSON')
-
     def test_init_creates_valid_workspace(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -211,30 +160,6 @@ class ProductWorkspaceTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(MODULE.validate_workspace(root), 1)
-
-    def test_canvas_validator_checks_edges_and_vault_relative_files(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self.assertEqual(MODULE.init_workspace(root, "sample", "ru"), 0)
-            source = root / "product/reviews/navigation-ia.md"
-            source.write_text("# Navigation / IA\n", encoding="utf-8")
-            canvas = root / "product/reviews/navigation-ia.canvas"
-            content = {
-                "nodes": [
-                    {"id": "collection", "type": "text", "text": "Collection"},
-                    {"id": "source", "type": "file", "file": "product/reviews/navigation-ia.md"},
-                ],
-                "edges": [
-                    {"id": "link", "fromNode": "collection", "toNode": "source", "label": "IA"}
-                ],
-            }
-            canvas.write_text(json.dumps(content), encoding="utf-8")
-            self.assertEqual(MODULE.validate_canvas(root, canvas), 0)
-
-            content["nodes"][1]["file"] = "product/reviews/missing.md"
-            content["edges"][0]["toNode"] = "missing-node"
-            canvas.write_text(json.dumps(content), encoding="utf-8")
-            self.assertEqual(MODULE.validate_canvas(root, canvas), 1)
 
     def test_clean_removes_only_tracked_workspace_files(self):
         with tempfile.TemporaryDirectory() as directory:

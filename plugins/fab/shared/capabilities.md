@@ -26,9 +26,9 @@ necessary vanilla JavaScript; explicit/existing stacks remain valid. Landlord is
 not an active route or runtime dependency. Package availability does not prove
 landing discovery, visual quality or conversion effects.
 
-Wireframe bundles an opt-in screen-flow method and reversible presentation helper
-with optional NAV/SC/MOD and actual functional reuse. Tables remain the default.
-Bounded artifact/check/correction evidence is not native Obsidian verification.
+Wireframe describes structure and critical paths in Markdown, including
+reused behavior, action ownership and caller-specific returns. Visible block
+screens and executable behavior require their own checks.
 
 Qualified layout/typography knowledge is bundled for visible grouping, interface
 text and relevant content adaptation. Its read trigger is an actual layout/text

@@ -24,7 +24,7 @@ at its own boundary.
   failure and exit, and which caller resumes. Preserve a shared screen's caller
   and selection. Only unresolved decisions that change the outcome need input.
 - Continue into [Prototype](../SKILL.md) when authorized. Preserve agreed
-  behavior while moving between skills. Neither a separate Canvas nor a Figma
+  behavior while moving between skills. No separate diagram, Figma
   file, library or production implementation is a prerequisite.
 
 ## Review beside the working screen

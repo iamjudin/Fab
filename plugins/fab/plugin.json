@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fab",
-  "version": "0.1.0-beta.45",
+  "version": "0.1.0-beta.46",
   "description": "Fab (Fabricator) — brainstorm, build, ship. Independent skills for indie creators to explore ideas, research decisions, shape products, prototype interactions, build plugins and prepare releases.",
   "author": {
     "name": "iamjudin"
@@ -19,7 +19,7 @@
           "Research",
           "Code"
         ],
-        "longDescription": "Fab is short for Fabricator. Use it to challenge a project idea, explore alternatives, turn research into decisions, review an existing solution, define product behavior, structure an interface, build an executable prototype, create or repair a plugin, and prepare a release.\n\nStart with a single use case or connect skills across thinking, building and shipping. Fab gives grounded recommendations, discusses meaningful tradeoffs and continues authorized work. Mobile apps are the current focus. Canvas is experimental; browser prototypes check selected interactions and do not establish native or production readiness.",
+        "longDescription": "Fab is short for Fabricator. Use it to challenge a project idea, explore alternatives, turn research into decisions, review an existing solution, define product behavior, structure an interface, build an executable prototype, create or repair a plugin, and prepare a release.\n\nStart with a single use case or connect skills across thinking, building and shipping. Fab gives grounded recommendations, discusses meaningful tradeoffs and continues authorized work. Mobile apps are the current focus. Interface architecture uses Markdown. Browser prototypes check selected interactions and do not establish native or production readiness.",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
         "websiteURL": "https://github.com/iamjudin/Fab"

@@ -8,13 +8,12 @@
 - Mobile apps are the current focus. Browser prototypes have evidence for selected
   interactions; native, device, offline, payment and production claims require
   their own checks.
-- Structure and scenarios default to Markdown tables. Canvas previews are opt-in
-  with retained label-overlap/overflow failures. The updated screen-flow method
-  passes one bounded file/check/correction workflow, not universal fit; native
-  Obsidian rendering is unverified.
+- [Beta.46](releases/0.1.0-beta.46.md) retires Canvas tooling. Historical
+  validation records below refer to older releases. Text review cannot prove
+  visual usability or executable behavior.
 - Fresh-context tests support bounded tasks and partial routes, not every input
   or every changed instruction in the current version.
-- Sustained continuity and the last queued Canvas-chat recovery remain open.
+- Sustained continuity remains open.
 - Research citation coverage is partial. Recheck changing platform, legal and
   economic claims against current primary sources.
 - Research refusal/additive/revision writes pass bounded source cases; the later

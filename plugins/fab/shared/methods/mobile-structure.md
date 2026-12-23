@@ -39,7 +39,7 @@ This closes source reconciliation, not citation verification or native proof.
 [table view](../../skills/wireframe/references/table-view.md) and
 [prototype](../../skills/prototype/references/interaction-prototype.md) own current
 outputs. Mobile focus supplies depth, not a ban on web or a new mandatory stage.
-Canvas remains optional. Source-local Canvas or briefing prescriptions in marked
+Source-local diagram or briefing prescriptions in marked
 mixed sections and R043 do not override those contracts.
 
 ## Deeper reading and freshness

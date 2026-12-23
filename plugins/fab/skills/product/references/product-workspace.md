@@ -99,9 +99,7 @@ contains only consequences and decisions that belong to the person.
 For requested interface work, follow [Wireframe](../../wireframe/SKILL.md)
 for representation and scope. Preserve surface IDs, control ownership,
 destinations and return context across projections. Tables are the default.
-For explicitly requested Canvas, a single scenario may suffice. Track each
-map and follow the [Canvas adapter](../../wireframe/references/canvas-adapter.md)
-for vault validation and visual inspection. Keep behavior in the source model.
+Keep behavior in the source model.
 
 Keep product evidence inside the product workspace. A source becomes a
 candidate for a shared Fab knowledge base only when it has been

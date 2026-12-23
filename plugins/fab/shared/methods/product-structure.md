@@ -34,7 +34,7 @@ replace their working summaries without importing a new pipeline.
 
 [Navigation and IA](../../skills/wireframe/references/navigation-ia.md) owns the
 current Wireframe contract. [Table view](../../skills/wireframe/references/table-view.md)
-is the default presentation. Historical two-map and Canvas proposals do not
+is the default presentation. Historical diagram proposals do not
 require a map, creator approval after every artifact or a full pipeline.
 Use current accepted behavior and IDs. A missing domain rule belongs with its
 behavior owner rather than being invented by the layout step.

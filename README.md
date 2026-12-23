@@ -36,7 +36,7 @@ for the agreed channel. Each skill also works independently.
 Use a Codex client with plugin marketplace support:
 
 ```sh
-codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.45
+codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.46
 codex plugin add fab@fab-local
 ```
 
@@ -49,7 +49,7 @@ chat and transfers context after your agreement, subject to host support.
 
 ## Beta status
 
-**Current version: 0.1.0-beta.45.** Mobile apps are the current focus, not a
+**Current version: 0.1.0-beta.46.** Mobile apps are the current focus, not a
 product-size ceiling. Skills work independently; websites and landing pages have
 conditional routes.
 
@@ -62,18 +62,17 @@ reusable screens, component states and linked instances, then verify the saved
 design and inspect the rendered screens. Figma access and suitable authoring
 tools are required. Executable interaction testing belongs to Prototype.
 
-A corrected raw-input-to-Canvas candidate is accepted as a working foundation.
-A selected path also runs as a checked browser prototype. Original failures and
-corrections remain recorded; this is not a clean-first-pass or general reliability
-claim. Canvas remains experimental and tables remain the default. Browser evidence
-does not establish native or production readiness. Further quality assessment
-comes from actual project work; no automatic model suite is implied.
+Review interface architecture in Markdown. Trace actions to their owners,
+follow success and recovery paths, and check where each caller resumes.
+Fab no longer creates or validates Obsidian Canvas files. Deep Research
+prompts still request readable Markdown for Obsidian. Browser prototypes
+can check selected interactions without a diagram or a vault.
 
 The registered knowledge migration is included. Test products, private run logs
 and unselected working research are excluded.
 
-Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.45.md)
-and [validation evidence](experiments/releases/design-knowledge-beta39-20261106/report.md).
+Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.46.md)
+and [release scope](docs/release-plan.json).
 
 ## Development and license
 

@@ -3,8 +3,7 @@
 Read after selecting a Product Slice and before composing screen layouts.
 Review structure first. Detailed paths belong to
 [critical scenarios](critical-scenarios.md); layout belongs to
-[block screens](block-screens.md). Presentation/file QA uses the
-[Canvas adapter](canvas-adapter.md).
+[block screens](block-screens.md).
 
 For a research basis or unresolved surface/access choice, read the bundled
 [structure brief](../../../shared/methods/product-structure.md) selectively. Historical
@@ -55,46 +54,14 @@ be repaired by arranging rectangles. New creator signals remain visible with
 scope status: accepted, proposed addition or unresolved. Do not silently
 invent subscription policy, accounts or technical guarantees from their labels.
 
-## Overview notation
+## Structure overview
 
-First choose the representation: the following notation is for a physical
-composition/control overview. A screen-flow or optional NAV relation map follows
-[screen flows](screen-flow.md), including its distinct palette and framed
-transition meanings. NAV does not imply physical containment or mandatory tabs.
-
-Default to [structure/access tables](table-view.md) with stable surface IDs,
-explicit parent/item owners and a short rationale. The following graphical
-notation applies only to an explicitly requested experimental Canvas overview. Start with top-level areas and screens, then show
-compact lists of their content. A repeated collection shows one representative
-item and its nested fields/actions. Use grey for noninteractive information,
-light blue for input and selection within the current surface, green for
-controls that submit a persistent change (Create, Save, add/remove a fact),
-and blue for navigation that opens another screen, sheet, scenario
-context or modality, including Back/Close returning to another surface.
-A saving or error state drawn separately on a scenario map is not navigation
-by itself: colour follows the actual interaction, not the diagram arrow.
-Green denotes the requested mutation, not confirmed success. An automatic
-return after successful saving is the result, not the colour of the Save
-control. A check that immediately saves a fact is green; a draft checkbox is
-light blue. Retry of a mutation is green; checking its uncertain outcome is
-local interaction. Split them if their effects differ.
-Apply this notation to composition/control overviews, not screen-flow cards. Do not prefix
-rows with I/A/N letters.
-Distinguish on-the-spot actions from navigation through wording and edges.
-Keep a short legend. Split mixed information/action or local/navigation rows
-so their interaction types are unambiguous; a read-only status is not a control.
-
-Use a compact surface container with short rows, indentation and smaller
-containers only for genuine semantic composition. Avoid turning each control
-or explanatory sentence into a large equal-sized card. Connect transitions
-from the initiating row/action, not from a paragraph or anonymous screen edge.
-Global navigation has one visible owner in an overview. Draw each tab and
-its destination from that single tab bar. Do not duplicate a tab bar or detach
-a control below a screen merely to shorten an edge; adjust layout instead.
-Canvas action nodes may be used as row anchors inside their actual owner;
-matching S-ID text does not replace ownership. Composition uses indentation
-or containers, not transition arrows. Linked detailed functional/scenario maps
-are documentation references, distinct from runtime navigation.
+Use [structure/access tables](table-view.md) with stable surface IDs, explicit
+parent and item owners and a short rationale. Include one representative item
+for repeated collections and nest its own actions beneath it. Keep global
+navigation under one owner per actor context. Show navigation from the control
+that triggers it. Preserve the difference between containment, documentation
+links and runtime transitions. See [screen flows](screen-flow.md) for returns.
 
 Retain familiar presentation terms: tab bar, navigation stack, modal sheet,
 modal presentation, embedded section. Name purpose and presentation separately.
@@ -141,11 +108,3 @@ operator's choices as simulated assumptions, never as creator approval.
 [монетизацию](../../../shared/methods/monetization.md). Структура показывает владельца,
 применимый вход и возврат; сама не добавляет обязательные welcome slides,
 аккаунт, синхронизацию или paywall. Детальные ветки остаются в сценариях.
-
-## Physical projection check
-For physical composition/control overviews, when controls are separate coloured Canvas nodes, their surface must be a real
-group, with collections/items nested where meaningful. S-ID text and a written
-access table cannot substitute for this physical ownership. Run the structure
-guard for included surfaces; it's a narrow projection check, not semantic proof.
-Critical flow-only diagrams don't need fake screen containers. Fix ownership
-before declaring structure sufficient for downstream candidate work.

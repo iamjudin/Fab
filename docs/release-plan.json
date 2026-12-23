@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.1.0-beta.45",
-  "fingerprint": "d1f2c94fa2ca9245",
+  "version": "0.1.0-beta.46",
+  "fingerprint": "ce2692330eec957d",
   "channel": "beta",
   "surfaces": [
     {
@@ -373,11 +373,6 @@
           "evidence": "experiments/maintenance/knowledge-learning-20261021/report.md"
         },
         {
-          "name": "beta.35 scoped Canvas integrity and retained corrective transfer",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-system-validation-20261026/report.md; experiments/maintenance/canvas-prototype-transfer-20261026/report.md; tests/test_screen_flow.py"
-        },
-        {
           "name": "beta.37 current knowledge integrity and qualified application",
           "result": "pass",
           "evidence": "tests/test_knowledge_view.py; experiments/maintenance/knowledge-final-application-20261029/report.md; experiments/maintenance/knowledge-intake-seam-20261029/report.md"
@@ -459,6 +454,11 @@
           "name": "beta.45 bundled entry points and scope regressions",
           "result": "pass",
           "evidence": "scripts/check_package.py and tests/"
+        },
+        {
+          "name": "Text architecture and research output boundaries",
+          "result": "pass",
+          "evidence": "tests/test_text_architecture.py"
         }
       ]
     },
@@ -512,11 +512,6 @@
           "name": "shared interface versus public-site browser and implementation ownership",
           "result": "pass",
           "evidence": "experiments/maintenance/interface-foundation-integration-20261021/report.md; experiments/maintenance/knowledge-learning-20261021/report.md"
-        },
-        {
-          "name": "beta.35 scoped Canvas integrity and retained corrective transfer",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-system-validation-20261026/report.md; experiments/maintenance/canvas-prototype-transfer-20261026/report.md; tests/test_screen_flow.py"
         },
         {
           "name": "scoped revision instruction integrity and supplied-guidance contrast",
@@ -655,6 +650,11 @@
           "name": "beta.45 bundled entry points and scope regressions",
           "result": "pass",
           "evidence": "scripts/check_package.py and tests/"
+        },
+        {
+          "name": "Text architecture and research output boundaries",
+          "result": "pass",
+          "evidence": "tests/test_text_architecture.py"
         }
       ]
     },
@@ -695,11 +695,6 @@
           "evidence": "experiments/maintenance/knowledge-learning-20261021/report.md"
         },
         {
-          "name": "beta.35 scoped Canvas integrity and retained corrective transfer",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-system-validation-20261026/report.md; experiments/maintenance/canvas-prototype-transfer-20261026/report.md; tests/test_screen_flow.py"
-        },
-        {
           "name": "beta.37 current knowledge integrity and qualified application",
           "result": "pass",
           "evidence": "tests/test_knowledge_view.py; experiments/maintenance/knowledge-final-application-20261029/report.md; experiments/maintenance/knowledge-intake-seam-20261029/report.md"
@@ -720,92 +715,12 @@
       "id": "wireframe",
       "default": true,
       "status": "limited",
-      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Qualified typography source is routed for visible block composition only. No new generated-layout/native behavior verification or fixed spacing threshold is claimed. Beta.30 first-value application learning separates value, demonstration and setup, with conditional Product/Analysis routes. Source/package review only, no new model/native/conversion evidence. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Opt-in screen flows have bounded fresh routing and one completed file/check/correction case on the reviewed pre-release source. Search/timer output misses, prior timeout and unrun scoped edit remain; native/installed behavior is unobserved. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority. Beta.36 changes author/revision preflight. One supplied-guidance context distinguishes explicit local and global source edits; no baseline comparison, ambiguous negotiation, role-consolidation, browser or general improvement proof. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open.",
+      "limitations": "Markdown structure, action ownership and scenario guidance only. No independent new model walkthrough or native rendering evidence.",
       "checks": [
         {
-          "name": "bundled contract/reference integrity",
+          "name": "Text architecture and research output boundaries",
           "result": "pass",
-          "evidence": "scripts/check_package.py; experiments/releases/project-tags-beta29-20261015/report.md"
-        },
-        {
-          "name": "retained bounded baseline evidence",
-          "result": "pass",
-          "evidence": "experiments/workflow-tests/2026-10-12-partial-routes-results.md"
-        },
-        {
-          "name": "qualified typography source and conditional block-composition route integrity",
-          "result": "pass",
-          "evidence": "docs/research-audits/typography-2026-10-16.md; experiments/maintenance/typography-ingestion-20261016/report.md"
-        },
-        {
-          "name": "onboarding learning application and conditional reference integrity",
-          "result": "pass",
-          "evidence": "experiments/maintenance/onboarding-learning-20261016/report.md"
-        },
-        {
-          "name": "product-scale guidance and independent foundation scope correspondence",
-          "result": "pass",
-          "evidence": "experiments/maintenance/product-scale-20261016/report.md"
-        },
-        {
-          "name": "beta.31 exact package regression and reference integrity",
-          "result": "pass",
-          "evidence": "experiments/releases/integrated-beta31-20261021/report.md; scripts/check_package.py; tests/"
-        },
-        {
-          "name": "conditional landing routes and profile correspondence",
-          "result": "pass",
-          "evidence": "experiments/maintenance/landing-local-20261019/report.md"
-        },
-        {
-          "name": "bounded source routing and actual artifact workflow",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-artifact-workflow-20261021/report.md; experiments/maintenance/canvas-entry-transfer-20261021/report.md"
-        },
-        {
-          "name": "beta.32 exact package and current-owner boundary checks",
-          "result": "pass",
-          "evidence": "experiments/releases/learning-beta32-20261021/report.md; tests/test_package_guard.py; scripts/check_package.py"
-        },
-        {
-          "name": "bounded discovery and correction-scope application",
-          "result": "pass",
-          "evidence": "experiments/maintenance/knowledge-learning-20261021/report.md"
-        },
-        {
-          "name": "shared interface versus public-site browser and implementation ownership",
-          "result": "pass",
-          "evidence": "experiments/maintenance/interface-foundation-integration-20261021/report.md; experiments/maintenance/knowledge-learning-20261021/report.md"
-        },
-        {
-          "name": "beta.35 scoped Canvas integrity and retained corrective transfer",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-system-validation-20261026/report.md; experiments/maintenance/canvas-prototype-transfer-20261026/report.md; tests/test_screen_flow.py"
-        },
-        {
-          "name": "scoped revision instruction integrity and supplied-guidance contrast",
-          "result": "pass",
-          "evidence": "experiments/maintenance/interface-revision-20261027/report.md"
-        },
-        {
-          "name": "beta.37 current knowledge integrity and qualified application",
-          "result": "pass",
-          "evidence": "tests/test_knowledge_view.py; experiments/maintenance/knowledge-final-application-20261029/report.md; experiments/maintenance/knowledge-intake-seam-20261029/report.md"
-        },
-        {
-          "name": "beta.38 explanatory curation and exact package integrity",
-          "result": "pass",
-          "evidence": "experiments/releases/explanations-beta38-20261101/report.md; experiments/maintenance/knowledge-explanations-20261030/full-review.md; tests/test_knowledge_view.py"
-        },
-        {
-          "name": "beta.39 source preservation and archive-independent component retrieval",
-          "result": "pass",
-          "evidence": "experiments/releases/design-knowledge-beta39-20261106/report.md; experiments/maintenance/design-knowledge-audit-20261106/full-review.md; tests/test_knowledge_view.py"
-        },
-        {
-          "name": "beta.45 bundled entry points and scope regressions",
-          "result": "pass",
-          "evidence": "scripts/check_package.py and tests/"
+          "evidence": "tests/test_text_architecture.py"
         }
       ]
     },
@@ -813,78 +728,12 @@
       "id": "wireframe.table-view",
       "default": true,
       "status": "limited",
-      "limitations": "Deterministic existing-Canvas inventory preserves fields/IDs/branches; semantic review required. Fresh model generation and native Obsidian table display not independently observed.",
+      "limitations": "Markdown structure, action ownership and scenario guidance only. No independent new model walkthrough or native rendering evidence.",
       "checks": [
         {
-          "name": "conversion preservation and invalid-link rejection",
+          "name": "Text architecture and research output boundaries",
           "result": "pass",
-          "evidence": "tests/test_release_policy.py + experiments/maintenance/release-policy-20261012/verification.json"
-        },
-        {
-          "name": "beta.31 exact package regression and reference integrity",
-          "result": "pass",
-          "evidence": "experiments/releases/integrated-beta31-20261021/report.md; scripts/check_package.py; tests/"
-        },
-        {
-          "name": "beta.32 exact package and current-owner boundary checks",
-          "result": "pass",
-          "evidence": "experiments/releases/learning-beta32-20261021/report.md; tests/test_package_guard.py; scripts/check_package.py"
-        }
-      ]
-    },
-    {
-      "id": "wireframe.canvas-preview",
-      "default": false,
-      "status": "experimental",
-      "limitations": "Opt-in only. Updated Markdown/wiki fallback and one completed artifact workflow have inspected fit evidence. Original label-overlap and timer overflow failures remain; no universal readability or native Obsidian proof. Tables remain default. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority.",
-      "checks": [
-        {
-          "name": "readability",
-          "result": "fail",
-          "evidence": "experiments/analysis/canvas-layout-20261012/reproduction.json"
-        },
-        {
-          "name": "beta.31 exact package regression and reference integrity",
-          "result": "pass",
-          "evidence": "experiments/releases/integrated-beta31-20261021/report.md; scripts/check_package.py; tests/"
-        },
-        {
-          "name": "bounded fallback checks and inspected artifact workflow",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-integration-20261020/report.md; experiments/maintenance/canvas-artifact-workflow-20261021/report.md"
-        },
-        {
-          "name": "beta.32 exact package and current-owner boundary checks",
-          "result": "pass",
-          "evidence": "experiments/releases/learning-beta32-20261021/report.md; tests/test_package_guard.py; scripts/check_package.py"
-        },
-        {
-          "name": "beta.35 scoped Canvas integrity and retained corrective transfer",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-system-validation-20261026/report.md; experiments/maintenance/canvas-prototype-transfer-20261026/report.md; tests/test_screen_flow.py"
-        }
-      ]
-    },
-    {
-      "id": "wireframe.native-canvas",
-      "default": false,
-      "status": "unknown",
-      "limitations": "Creator accepts corrected R05 as a working foundation after reviewing artifacts. Main checks fallback images and one browser-prototype path; exhaustive native fit, actual clicks and general first-pass quality are not certified.",
-      "checks": [
-        {
-          "name": "native host render",
-          "result": "unknown",
-          "evidence": "docs/research/canvas-layout-options-2026-10-12.md"
-        },
-        {
-          "name": "beta.31 exact package regression and reference integrity",
-          "result": "pass",
-          "evidence": "experiments/releases/integrated-beta31-20261021/report.md; scripts/check_package.py; tests/"
-        },
-        {
-          "name": "beta.32 exact package and current-owner boundary checks",
-          "result": "pass",
-          "evidence": "experiments/releases/learning-beta32-20261021/report.md; tests/test_package_guard.py; scripts/check_package.py"
+          "evidence": "tests/test_text_architecture.py"
         }
       ]
     },
@@ -964,34 +813,6 @@
           "name": "shared interface versus public-site browser and implementation ownership",
           "result": "pass",
           "evidence": "experiments/maintenance/interface-foundation-integration-20261021/report.md; experiments/maintenance/knowledge-learning-20261021/report.md"
-        }
-      ]
-    },
-    {
-      "id": "wireframe.screen-flow",
-      "default": false,
-      "status": "experimental",
-      "limitations": "Explicit screen-flow/Canvas request only. Actual functional reuse and child/parent commits passed one source artifact workflow. First-output misses, unknown-cost timeout, unrun scoped edit and native rendering remain open. No universal correctness or scale proof. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority.",
-      "checks": [
-        {
-          "name": "bounded actual artifact creation/check/correction",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-artifact-workflow-20261021/report.md"
-        },
-        {
-          "name": "helper reversibility and Markdown fallback regressions",
-          "result": "pass",
-          "evidence": "tests/test_screen_flow.py; tests/test_canvas_markdown_preview.py"
-        },
-        {
-          "name": "beta.32 exact package and current-owner boundary checks",
-          "result": "pass",
-          "evidence": "experiments/releases/learning-beta32-20261021/report.md; tests/test_package_guard.py; scripts/check_package.py"
-        },
-        {
-          "name": "beta.35 scoped Canvas integrity and retained corrective transfer",
-          "result": "pass",
-          "evidence": "experiments/maintenance/canvas-system-validation-20261026/report.md; experiments/maintenance/canvas-prototype-transfer-20261026/report.md; tests/test_screen_flow.py"
         }
       ]
     },

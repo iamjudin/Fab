@@ -176,130 +176,6 @@ def load_json(path: Path, errors: list[str]) -> dict:
     return value
 
 
-WIKI_LINK = re.compile(r"!?\[\[([^\[\]\n]+)\]\]")
-READER_ID = re.compile(r"[A-Z]+-?\d+(?:[-.][A-Za-z0-9]+)*")
-
-
-def check_canvas_text(text, node_id, vault, addresses, errors):
-    """Check explicit Fab map and swatch paths without following a graph recursively."""
-    for match in WIKI_LINK.finditer(text):
-        name, _, alias = match[1].partition("|")
-        name = name.strip()
-        path, fragment, _ = name.partition("#")
-        if not path.lower().endswith((".canvas", ".svg")):
-            continue
-        if fragment or "|" in alias or Path(path).is_absolute():
-            errors.append(f"{node_id}: unsupported Canvas link: {match[0]}")
-            continue
-        try:
-            target = safe_relative_path(vault, path)
-        except (ValueError, RuntimeError, OSError) as exc:
-            errors.append(f"{node_id}: {exc}")
-            continue
-        if not target.is_file():
-            errors.append(f"{node_id}: missing link target: {path}")
-            continue
-        if target.suffix.lower() != ".canvas":
-            continue
-        if target not in addresses:
-            try:
-                linked = load_json(target, errors)
-            except (OSError, UnicodeError) as exc:
-                errors.append(f"{node_id}: cannot read {path}: {exc}")
-                continue
-            if not isinstance(linked.get("nodes"), list) or not isinstance(linked.get("edges"), list):
-                errors.append(f"{node_id}: invalid linked Canvas: {path}")
-                continue
-            addresses[target] = Counter(
-                card["fab"]["displayId"] for card in linked["nodes"]
-                if isinstance(card, dict) and isinstance(card.get("fab"), dict)
-                and isinstance(card["fab"].get("displayId"), str)
-            )
-        for part in alias.split("·"):
-            key = part.strip()
-            if READER_ID.fullmatch(key):
-                count = addresses[target][key]
-                if count != 1:
-                    problem = "missing" if count == 0 else "ambiguous"
-                    errors.append(f"{node_id}: {problem} reader ID {key} in {path}")
-
-
-def validate_canvas(root: Path, canvas_path: Path, vault_root: Path | None = None) -> int:
-    root = root.resolve()
-    link_root = vault_root.resolve() if vault_root is not None else root
-    if not root.is_relative_to(link_root):
-        print("ERROR: product root must be inside the actual Obsidian vault root")
-        return 1
-    errors: list[str] = []
-    try:
-        path = safe_relative_path(root, str(canvas_path))
-    except ValueError as exc:
-        print(f"ERROR: {exc}")
-        return 1
-    canvas = load_json(path, errors)
-    nodes = canvas.get("nodes")
-    edges = canvas.get("edges")
-    if not isinstance(nodes, list):
-        errors.append("canvas.nodes must be an array")
-        nodes = []
-    if not isinstance(edges, list):
-        errors.append("canvas.edges must be an array")
-        edges = []
-
-    addresses = {}
-    node_ids: set[str] = set()
-    for index, node in enumerate(nodes):
-        if not isinstance(node, dict):
-            errors.append(f"canvas.nodes[{index}] must be an object")
-            continue
-        node_id = node.get("id")
-        if not isinstance(node_id, str) or not node_id:
-            errors.append(f"canvas.nodes[{index}].id is required")
-            continue
-        if node_id in node_ids:
-            errors.append(f"duplicate canvas node ID: {node_id}")
-        node_ids.add(node_id)
-        if node.get("type") == "text" and isinstance(node.get("text"), str):
-            check_canvas_text(node["text"], node_id, link_root, addresses, errors)
-        if node.get("type") == "file":
-            file_path = node.get("file")
-            if not isinstance(file_path, str) or not file_path:
-                errors.append(f"{node_id}.file is required")
-                continue
-            if Path(file_path).is_absolute():
-                errors.append(f"{node_id}.file must be vault-relative")
-                continue
-            try:
-                source = safe_relative_path(link_root, file_path)
-                if not source.is_file():
-                    errors.append(f"{node_id}.file does not exist: {file_path}")
-            except ValueError as exc:
-                errors.append(f"{node_id}.{exc}")
-
-    edge_ids: set[str] = set()
-    for index, edge in enumerate(edges):
-        if not isinstance(edge, dict):
-            errors.append(f"canvas.edges[{index}] must be an object")
-            continue
-        edge_id = edge.get("id")
-        if not isinstance(edge_id, str) or not edge_id:
-            errors.append(f"canvas.edges[{index}].id is required")
-        elif edge_id in edge_ids:
-            errors.append(f"duplicate canvas edge ID: {edge_id}")
-        else:
-            edge_ids.add(edge_id)
-        for field in ("fromNode", "toNode"):
-            if edge.get(field) not in node_ids:
-                errors.append(f"{edge_id or index}.{field} references missing node")
-
-    if errors:
-        for error in errors:
-            print(f"ERROR: {error}")
-        return 1
-    print("Wireframer Canvas structure and file links: OK")
-    return 0
-
-
 def validate_workspace(root: Path, quiet: bool = False) -> int:
     root = root.resolve()
     errors: list[str] = []
@@ -490,10 +366,6 @@ def build_parser() -> argparse.ArgumentParser:
     impact_parser = subparsers.add_parser("impact")
     impact_parser.add_argument("root", type=Path)
     impact_parser.add_argument("changed_id")
-    canvas_parser = subparsers.add_parser("validate-canvas")
-    canvas_parser.add_argument("root", type=Path)
-    canvas_parser.add_argument("canvas", type=Path)
-    canvas_parser.add_argument("--vault-root", type=Path, help="Actual Obsidian vault root; file links resolve from here")
     track_parser = subparsers.add_parser("track")
     track_parser.add_argument("root", type=Path)
     track_parser.add_argument("paths", nargs="+", type=Path)
@@ -511,8 +383,6 @@ def main() -> int:
         return validate_workspace(args.root.resolve())
     if args.command == "impact":
         return impact_report(args.root.resolve(), args.changed_id)
-    if args.command == "validate-canvas":
-        return validate_canvas(args.root.resolve(), args.canvas, args.vault_root)
     if args.command == "track":
         return track_files(args.root.resolve(), args.paths)
     return clean_workspace(args.root.resolve(), args.slug)

@@ -12,8 +12,6 @@ def module(path, name):
     return result
 
 release = module('plugins/fab/skills/delivery/scripts/check_release.py', 'release_gate')
-table = module('plugins/fab/skills/wireframe/scripts/canvas_table.py', 'canvas_table')
-
 class ReleasePolicyTests(unittest.TestCase):
     def plan(self):
         return {'schema': 1, 'version': '1-beta', 'fingerprint': 'abc', 'channel': 'beta',
@@ -56,11 +54,11 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_fab_registry_cannot_omit_a_skill_or_presentation(self):
         wrapper = module('scripts/check_fab_release.py', 'fab_coverage')
         ids = [p.parent.name for p in (ROOT / 'plugins/fab/skills').glob('*/SKILL.md')]
-        ids += ['wireframe.table-view', 'wireframe.canvas-preview', 'wireframe.native-canvas']
+        ids += ['wireframe.table-view']
         plan = {'surfaces': [{'id': sid} for sid in ids]}
         self.assertEqual([], wrapper.coverage(plan))
-        plan['surfaces'] = [s for s in plan['surfaces'] if s['id'] != 'wireframe.canvas-preview']
-        self.assertEqual(['Missing declared outcome: wireframe.canvas-preview'], wrapper.coverage(plan))
+        plan['surfaces'] = [s for s in plan['surfaces'] if s['id'] != 'wireframe.table-view']
+        self.assertEqual(['Missing declared outcome: wireframe.table-view'], wrapper.coverage(plan))
 
     def test_stable_requires_verified_and_beta_limits_disclosed(self):
         p = self.plan(); p['channel'] = 'stable'
@@ -75,35 +73,3 @@ class ReleasePolicyTests(unittest.TestCase):
         self.assertTrue(self.errors(p))
         p = self.plan(); p['surfaces'][1]['limitations'] = ''
         self.assertTrue(self.errors(p))
-
-class TableTests(unittest.TestCase):
-    def data(self):
-        return {'nodes': [{'id': 'S-01', 'type': 'group', 'x': 0, 'y': 0, 'width': 500, 'height': 400, 'label': 'Screen'},
-                          {'id': 'save', 'type': 'text', 'x': 10, 'y': 10, 'width': 100, 'height': 50,
-                           'text': 'Save | Cancel\n``` <tag>', 'custom': {'unknown': True}},
-                          {'id': 'S-02', 'type': 'text', 'x': 600, 'y': 0, 'width': 100, 'height': 50, 'text': 'Other'}],
-                'edges': [{'id': 'saved', 'fromNode': 'save', 'toNode': 'S-02', 'label': 'Success'},
-                          {'id': 'cancelled', 'fromNode': 'save', 'toNode': 'S-01', 'label': 'Cancel', 'toEnd': 'none'}]}
-
-    def test_inventory_preserves_all_data_and_branches(self):
-        import json
-        data = self.data(); rendered = table.render(data)
-        snapshot = rendered.split('```json\n', 1)[1].split('\n```', 1)[0]
-        self.assertEqual(data, json.loads(snapshot))
-        self.assertIn('| save | text | S-01 |', rendered)
-        self.assertIn('| saved | save | S-02 |', rendered)
-        self.assertIn('| cancelled | save | S-01 |', rendered)
-        self.assertIn('Save &#124; Cancel<br>', rendered)
-        self.assertIn('&lt;tag&gt;', rendered)
-        self.assertEqual(2, rendered.count('```'))
-
-    def test_dangling_edge_and_duplicate_ids_reject(self):
-        p = self.data(); p['edges'][0]['toNode'] = 'absent'
-        with self.assertRaises(ValueError): table.render(p)
-        p = self.data(); p['nodes'].append(copy.deepcopy(p['nodes'][1]))
-        with self.assertRaises(ValueError): table.render(p)
-        p = self.data(); p['edges'].append(copy.deepcopy(p['edges'][0]))
-        with self.assertRaises(ValueError): table.render(p)
-
-if __name__ == '__main__':
-    unittest.main()

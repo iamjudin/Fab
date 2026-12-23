@@ -23,7 +23,7 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | Brainstorm | Alternatives, critique and consequential choices | No automatic implementation or fixed persona ceremony |
 | Testing | Bounded discriminating evidence | Actual cost/stops and original failures retained |
 | Product | Meaning, rules, ownership and requested behavior | No forced whole-model graph for a bounded edit |
-| Wireframe | Visible organization, access, scenarios and composition | Tables default; Canvas opt-in experimental |
+| Wireframe | Visible organization, access, scenarios and composition | Markdown structure and scenario tables |
 | Design System | Mobile Figma screens, reusable definitions and scenario pages | Static design and library acceptance; executable behavior belongs to Prototype |
 | Prototype | Executable selected interaction candidate | Browser simulation is not native/production delivery |
 | Plugin | Plugin/source/package/runtime engineering | Checks/installation distinct from public release |
@@ -90,9 +90,8 @@ a stale entry and keeps local preference out of shared authority. These are
 bounded supplied-snapshot checks under normal host context, not organic/native/
 installed-model, all-skill or universal reliability evidence.
 
-Canvas has a bounded actual file/check/correction pass plus retained earlier
-recovery/overflow misses and timeout/unknown usage. Browser prototype, native
-behavior and user value stay distinct. No averaging of partial results into PASS.
+Text architecture connects screen ownership to runtime behavior. Browser
+prototypes, actual native behavior and user value require separate checks.
 
 ## History and current work
 
