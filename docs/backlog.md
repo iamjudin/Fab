@@ -1,6 +1,6 @@
 # Fab backlog
 
-Updated 2026-12-23. This is the only active Fab queue. Main owns entries unless
+Updated 2026-12-27. This is the only active Fab queue. Main owns entries unless
 another owner is named. The exact [pre-maintenance record](backlog-history-2026-10-21.md)
 and [earlier frozen record](backlog-history-2026-10-14.md) preserve original failures,
 corrections, proposals and dated authority. They are history, not current tasks.
@@ -8,7 +8,12 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Published, installed and enabled — beta.46**, 106 files / ce2692330eec957d.
+**Published, installed and enabled — beta.47**, 110 files / a0fbf65585b46401.
+[Release notes](releases/0.1.0-beta.47.md) · [Verification](../experiments/releases/dashboard-beta47-20261227/report.md).
+Rollback is beta.46. Next address project-specific behavior without rewriting
+generated HTML. Check a dependent choice, accumulated values and role visibility.
+
+**Previous verified distribution — beta.46**, 106 files / ce2692330eec957d.
 [Release notes](releases/0.1.0-beta.46.md) · [Verification](../experiments/releases/text-architecture-beta46-20261223/report.md).
 The primary marketplace tracks the public tag. Rollback is public
 [beta.45](../experiments/releases/prototype-beta45-20261222/report.md).

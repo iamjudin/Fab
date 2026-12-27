@@ -16,6 +16,14 @@ Backfill выполнен по текущему чату и проектным �
      предел evidence, ценность для будущего материала и следующий вопрос.
      Не записывать каждый tool call, полный чат или частные детали. -->
 
+## 2026-12-27 — Shipped the portable Dashboard
+
+An unrelated product exposed demo-specific IDs and missing history failures.
+Prototype now builds seven views from project data. The installed release
+passed two-caller and isolated preview checks. A fresh museum brief needed a
+version-specific script for dependent choices and shared route data. Keep
+that boundary visible when revising a model. [Evidence](../experiments/releases/dashboard-beta47-20261227/report.md).
+
 ## 2026-12-22 — Shipped the prototype-focused beta
 
 The release isolates a brief-to-prototype route, an optional live view of
