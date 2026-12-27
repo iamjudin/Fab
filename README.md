@@ -19,6 +19,8 @@ prepare a release. Use one skill on its own or connect the steps your project ne
 - **Build and ship a plugin.** “Repair this skill, check its installed package and prepare a GitHub release.”
 - **Continue a project.** “Recover our decisions, open questions and next useful action.”
 
+- **Review a product in context.** “Build a Fab Dashboard from the current product. Let me follow a story to a screen and inspect the same control in another flow.”
+
 ## How Fab works
 
 **Brainstorm:** Cowork, Research, Website Screenshots, Analysis, Brainstorm and Testing help you frame
@@ -36,7 +38,7 @@ for the agreed channel. Each skill also works independently.
 Use a Codex client with plugin marketplace support:
 
 ```sh
-codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.46
+codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.47
 codex plugin add fab@fab-local
 ```
 
@@ -49,11 +51,15 @@ chat and transfers context after your agreement, subject to host support.
 
 ## Beta status
 
-**Current version: 0.1.0-beta.46.** Mobile apps are the current focus, not a
+**Current version: 0.1.0-beta.47.** Mobile apps are the current focus, not a
 product-size ceiling. Skills work independently; websites and landing pages have
 conditional routes.
 
-This release connects a brief to a working prototype with a live flow view.
+The [optional Dashboard](plugins/fab/skills/prototype/references/dashboard.md)
+builds one local HTML review from a partial or complete project model with
+Node 22. Inspect changes, versions, stories, cases, maps, screens and components.
+
+Fab connects a brief to a working prototype with a live flow view.
 [Follow the route](plugins/fab/skills/prototype/references/brief-to-prototype.md)
 or start with a single interaction. A separate design file is optional.
 
@@ -71,7 +77,7 @@ can check selected interactions without a diagram or a vault.
 The registered knowledge migration is included. Test products, private run logs
 and unselected working research are excluded.
 
-Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.46.md)
+Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.47.md)
 and [release scope](docs/release-plan.json).
 
 ## Development and license

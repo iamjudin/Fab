@@ -6,6 +6,10 @@ platform, scope and explicit review stops. A small interaction check can go
 straight to the relevant behavior. A brief-only or diagram-only request ends
 at its own boundary.
 
+When the creator wants a Dashboard, use the [review route](dashboard.md)
+to project the current model, including incomplete work. Avoid duplicating the
+same transitions in separate review and app implementations.
+
 ## Establish the behavior
 
 - Preserve the original input. For an unclear idea use [Product](../../product/SKILL.md)

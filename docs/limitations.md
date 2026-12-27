@@ -1,5 +1,9 @@
 # Beta limits
 
+- [Dashboard](releases/0.1.0-beta.47.md) uses local project data and browser-tab state.
+  Role simulation is visible to anyone with the file. Restrict data to review-safe
+  examples. Rebuilds can reset drafts. Check map geometry and critical paths.
+
 - The optional live flow renders supplied commands. Independent behavior checks
   remain necessary. Website reference collection depends on the available browser,
   authorized destination and working capture tools. Incomplete pages stay visible

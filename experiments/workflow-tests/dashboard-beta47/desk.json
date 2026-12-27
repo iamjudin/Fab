@@ -1,0 +1,29 @@
+{
+  "name":"Parcel desk", "id":"parcel-desk", "revision":"2", "start":"queue",
+  "roles":[{"id":"clerk","title":"Clerk"},{"id":"guest","title":"Visitor","start":"track"}],
+  "labels":{"note":"Instructions","zone":"Area","bin":"Locker"},
+  "data":{"note":"","zone":"North","bin":"A"},
+  "log":[
+    {"id":"e1","kind":"decision","date":"2026-12-27","title":"Keep the caller on return","status":"Accepted","body":"A locker is selected in two places.","source":"Dispatch review · Queue","reason":"Avoid losing the draft.","screens":["queue","swap"],"docs":["policy"],"cases":["move"],"components":["locker"]},
+    {"id":"e2","kind":"question","date":"2026-12-26","title":"Who handles a jammed door?","status":"review","tag":"Open"}
+  ],
+  "docs":[{"id":"policy","title":"Locker policy","versions":[{"title":"v2","body":"Return to the entry point."},{"title":"v1","body":"Return to the queue."}],"screens":["queue"]}],
+  "stories":[{"id":"customer","kind":"human","title":"Collect a parcel nearby","body":"When the usual desk is closed, I need a reachable locker."},{"id":"carrier","kind":"business","title":"Prevent failed handoffs","body":"Dispatch needs a confirmed locker."}],
+  "cases":[{"id":"move","title":"Redirect a parcel","roles":["clerk"],"stories":["customer","carrier"],"screens":["queue","swap"],"runs":[{"title":"From a dispatch","start":"swap","steps":[{"screen":"swap","action":"Change locker"},{"screen":"area","action":"Continue"},{"screen":"bin","action":"Confirm"}],"result":"Check the new locker on the dispatch."}]}],
+  "components":[
+    {"id":"note","type":"field","title":"Instructions","samples":[{"title":"Empty"},{"title":"Long","value":"Call the desk before leaving a parcel by the side door."},{"title":"Locked","disabled":true}]},
+    {"id":"zone","type":"choice","title":"Choose an area","options":["North","South"]},
+    {"id":"locker","type":"choice","key":"bin","title":"Locker","options":["A","B"]},
+    {"id":"cta","type":"button","title":"Pick a locker"}
+  ],
+  "modules":[{"id":"pick","title":"Locker finder","start":"area","result":"Save the choice or discard edits. Return to the entry point."}],
+  "screens":[
+    {"id":"queue","title":"Incoming parcels","tab":"Queue","roles":["clerk"],"body":"Locker {bin} · {zone}","goal":"Prepare the pickup instructions.","components":["note"],
+     "states":[{"title":"Empty","heading":"No parcels","hideControls":true,"disabled":true},{"title":"Sample","data":{"note":"Sample only"}}],
+     "actions":[{"label":"Pick a locker","component":"cta","call":"pick"},{"label":"Dispatch","required":["note"],"error":"Add instructions","to":"swap"}]},
+    {"id":"swap","title":"Dispatch details","roles":["clerk"],"tab":"Dispatch","body":"Locker {bin} · {zone}","actions":[{"label":"Change locker","component":"cta","call":"pick"}]},
+    {"id":"area","title":"Area","module":"pick","roles":["clerk"],"components":["zone"],"actions":[{"label":"Continue","to":"bin"},{"label":"Discard","return":"cancel","secondary":true}]},
+    {"id":"bin","title":"Select a locker","module":"pick","roles":["clerk"],"components":["locker"],"actions":[{"label":"Confirm","return":"save"},{"label":"Discard","return":"cancel","secondary":true}]},
+    {"id":"track","title":"Track a parcel","roles":["guest"],"body":"Your parcel is at the desk."}
+  ]
+}

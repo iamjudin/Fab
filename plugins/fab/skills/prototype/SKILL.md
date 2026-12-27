@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Turn a product idea or brief into a clickable prototype with a live flow, or revise an executable prototype to check selected interactions from sufficient behavior and interface inputs. Use for functional interaction candidates before production, not static diagrams or claims of native platform readiness.
+description: Build a Fab Dashboard for product review, linked stories, scenarios, maps and a live component library. Turn a product idea or brief into a clickable prototype with a live flow, or revise an executable prototype to check selected interactions from sufficient behavior and interface inputs. Use for functional interaction candidates before production, not static diagrams or claims of native platform readiness.
 ---
 Read [shared core](../../shared/core.md), [decision policy](../../shared/decision-policy.md), and [project contract](../../shared/project-contract.md) for existing/durable work. Read only active references.
 For a public promotional/offer landing-page task, read
@@ -14,6 +14,12 @@ For visible interface wording/composition, read
 not the production stack or platform proof of a native-app prototype.
 
 # Prototype
+For a Fab Dashboard, multi-view prototype review or linked inspection of product
+decisions and live screens, use the [Dashboard builder](references/dashboard.md).
+Use the bundled builder on the current product. Start with partial evidence
+when appropriate. Preserve any existing implementation and separate app behavior
+from review controls. A standalone prototype can stay standalone.
+
 When the requested endpoint is a working prototype, read the [brief-to-prototype route](references/brief-to-prototype.md).
 Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
 
