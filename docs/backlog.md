@@ -1,6 +1,6 @@
 # Fab backlog
 
-Updated 2026-12-27. This is the only active Fab queue. Main owns entries unless
+Updated 2026-12-28. This is the only active Fab queue. Main owns entries unless
 another owner is named. The exact [pre-maintenance record](backlog-history-2026-10-21.md)
 and [earlier frozen record](backlog-history-2026-10-14.md) preserve original failures,
 corrections, proposals and dated authority. They are history, not current tasks.
@@ -8,7 +8,12 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Published, installed and enabled — beta.47**, 110 files / a0fbf65585b46401.
+**Published, installed and enabled — beta.48**, 111 files / 23568c100605bbeb.
+[Release notes](releases/0.1.0-beta.48.md) · [Verification](../experiments/releases/dashboard-beta48-20261228/report.md).
+Rollback is public beta.47. Check the [component inventory](../experiments/workflow-tests/dashboard-shell/inventory.md)
+against the next project with independent system definitions.
+
+**Previous verified distribution — beta.47**, 110 files / a0fbf65585b46401.
 [Release notes](releases/0.1.0-beta.47.md) · [Verification](../experiments/releases/dashboard-beta47-20261227/report.md).
 Rollback is beta.46. Next address project-specific behavior without rewriting
 generated HTML. Check a dependent choice, accumulated values and role visibility.

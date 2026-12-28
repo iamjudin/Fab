@@ -16,6 +16,14 @@ Backfill выполнен по текущему чату и проектным �
      предел evidence, ценность для будущего материала и следующий вопрос.
      Не записывать каждый tool call, полный чат или частные детали. -->
 
+## 2026-12-28 — Shipped the component and Dashboard correction
+
+The inventory exposed a decorative map arrow and a shared stroke selector.
+Separated selection from opening and checked the real glyph, keyboard return
+and visible links. The public tag and two enabled installations match. The
+parcel example exercises the base template. Independent project design systems
+remain open. [Evidence](../experiments/releases/dashboard-beta48-20261228/report.md).
+
 ## 2026-12-27 — Shipped the portable Dashboard
 
 An unrelated product exposed demo-specific IDs and missing history failures.
