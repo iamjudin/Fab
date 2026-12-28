@@ -19,6 +19,49 @@ data. The review shell uses English tab labels and Russian controls.
    Rebuild after edits and keep the previous revision when it matters. Deliver
    the working file and model, explain the first unresolved decision in chat.
 
+## Design ownership and acceptance
+
+Apply the [Fab design system canon](../../../shared/design-system-work.md#fab-design-system-canon).
+Fab owns the review shell (review.css), its behavior and the baseline prototype
+(product.css). Each project owns its model, component contracts and product
+theme. Do not patch generated HTML or translate, restyle or extend the shared
+controls from project code. Report missing evidence outside the interface.
+Preserve the accepted R44 shell inventory, order, hierarchy, visuals and behavior.
+Check for extra, missing and substituted controls. Dashboard spacing omits 6.
+This restriction is local to the shell. Log cards follow content height. The
+other readers fill the available height and scroll. Keep State below the session
+and role. Show internal routes only inside a module and never invent a caller.
+Select a node to review its links. Open it separately with the named arrow
+or double click. Keep the actual location distinct from map selection. Support
+keyboard zoom and return. Keep destination buttons in the cards text-only.
+
+Use the shared index row for all five readers. Its section icon, text and
+optional count have independent slots. Keep zero counts visible and leave
+the trailing slot empty when there is no count. Log entries and guided run
+details use the shared disclosure. Keep row control text, metadata and group
+headings independently adjustable. Verify the actual rendered edges and
+selected item after switching sections. Preserve keyboard focus by stable
+identity, including when a filter has no matches. Closing a run returns to
+the resumed screen. Product validation and actual caller focus take priority.
+
+Library shows the active product styles including inherited template defaults.
+Keep project overrides in the project JSON under theme. For example
+`"theme":{"accent":"#164ED8","edge":"24px","control":"500 14px/20px system-ui"}`.
+Use six-digit hex for surface, choice, secondary, accent, highlight, ink,
+selected, on-accent, border, divider, error and success. Use px for gap, inset
+and edge. For heading, body, control and input supply weight, px size/leading
+and family. These are the supported template bindings, not a complete theme
+import. Check an existing project's rendered defaults before changing them.
+Use the [neutral starting point](interaction-prototype.md#minimal-prototype-system)
+for new projects without a design direction. Keep references and history local.
+
+Assign the component group (Atoms, Molecules, Organisms or Templates), body
+and real usage through screen components and action bindings. Review named
+consumers, example states and reset isolation. The builder derives the input,
+tab bar and screen examples from actual screens. Verify unsupported or custom
+components separately. Change one product token and one shell token in isolation,
+check affected and unaffected consumers, then reverse both changes.
+
 ## Minimal input
 
 ```json
@@ -43,10 +86,13 @@ with unique ASCII id and title. Reference by ID, never by display name.
   comment and location. Review cascading changes in chat before applying them.
   Cosmetic changes alone need no history entry. No event feed or comment sync.
 - docs take body or versions ordered newest first, each with title and body.
-  stories take kind human or business and body. cases take body, stories and
+  stories take kind human or business, body and optional job and how. cases take body, stories and
   screens ID arrays plus runs. Each run has title, start, optional body, data,
   result and ordered steps of {screen, action, body}. Action is the exact button
-  label at that screen. Steps advance on the matching successful action.
+  label at that screen. Supply expect for exact data after an action and
+  target for a destination assertion. For example `"expect":{"size":"L"}`.
+  A step with additional prose needs a nonempty expect binding for completion.
+  Without it the step remains unverified. Never infer a selection from a label.
   Keep a full path from the job to its case, launch and actual control when known.
 - roles can override start and data. A roles ID array on a screen, action or
   case limits access in simulation. Use only public demo values. Every role's

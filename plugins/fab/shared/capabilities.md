@@ -10,7 +10,7 @@ Read only the active references and methods.
 - [Testing](../skills/testing/SKILL.md) runs bounded experiments and checks.
 - [Product](../skills/product/SKILL.md) defines meaning, behavior and scope.
 - [Wireframe](../skills/wireframe/SKILL.md) organizes access, scenarios and low-detail screen structure.
-- [Design System](../skills/design-system/SKILL.md) builds static mobile Figma screens and reusable libraries, including masters and variants.
+- [Design System](../skills/design-system/SKILL.md) builds and checks reusable code components, semantic roles and project libraries. Figma references and explicit concept exports are optional.
 - [Prototype](../skills/prototype/SKILL.md) builds executable candidates to check selected interactions. Its [Dashboard](../skills/prototype/references/dashboard.md) connects a partial product model to seven local review views.
 - [Plugin](../skills/plugin/SKILL.md) engineers plugins, packages and installed runtimes.
 - [Delivery](../skills/delivery/SKILL.md) checks feasibility and delivers real increments, installations and releases.

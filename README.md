@@ -38,7 +38,7 @@ for the agreed channel. Each skill also works independently.
 Use a Codex client with plugin marketplace support:
 
 ```sh
-codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.47
+codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.48
 codex plugin add fab@fab-local
 ```
 
@@ -51,7 +51,7 @@ chat and transfers context after your agreement, subject to host support.
 
 ## Beta status
 
-**Current version: 0.1.0-beta.47.** Mobile apps are the current focus, not a
+**Current version: 0.1.0-beta.48.** Mobile apps are the current focus, not a
 product-size ceiling. Skills work independently; websites and landing pages have
 conditional routes.
 
@@ -63,10 +63,11 @@ Fab connects a brief to a working prototype with a live flow view.
 [Follow the route](plugins/fab/skills/prototype/references/brief-to-prototype.md)
 or start with a single interaction. A separate design file is optional.
 
-Design System supports mobile Figma work. Build scenario pages with
-reusable screens, component states and linked instances, then verify the saved
-design and inspect the rendered screens. Figma access and suitable authoring
-tools are required. Executable interaction testing belongs to Prototype.
+Design System defines reusable components, semantic roles and checks for
+a project. Dashboard has its own styling. Library shows the effective product
+theme and interactive examples. Use a Figma reference or request a concept
+export when useful. Only file operations require Figma access. Prototype owns
+executable interactions.
 
 Review interface architecture in Markdown. Trace actions to their owners,
 follow success and recovery paths, and check where each caller resumes.
@@ -77,7 +78,7 @@ can check selected interactions without a diagram or a vault.
 The registered knowledge migration is included. Test products, private run logs
 and unselected working research are excluded.
 
-Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.47.md)
+Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.48.md)
 and [release scope](docs/release-plan.json).
 
 ## Development and license

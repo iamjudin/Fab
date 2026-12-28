@@ -24,7 +24,7 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | Testing | Bounded discriminating evidence | Actual cost/stops and original failures retained |
 | Product | Meaning, rules, ownership and requested behavior | No forced whole-model graph for a bounded edit |
 | Wireframe | Visible organization, access, scenarios and composition | Markdown structure and scenario tables |
-| Design System | Mobile Figma screens, reusable definitions and scenario pages | Static design and library acceptance; executable behavior belongs to Prototype |
+| Design System | Project-owned components, style roles, optional Figma concept export | System and library acceptance, executable behavior belongs to Prototype |
 | Prototype | Executable selected interaction candidate | Browser simulation is not native/production delivery |
 | Plugin | Plugin/source/package/runtime engineering | Checks/installation distinct from public release |
 | Delivery | Actual implementation, handoff and requested distribution | Local update, public channel and real use separately verified |
@@ -39,7 +39,7 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | Common interface expression | [interface principles](../../plugins/fab/shared/interface-principles.md) | Visible wording/composition through six conditional entries |
 | Public-site content/scenario | [landing](../../plugins/fab/shared/landing-pages.md), [web content](../../plugins/fab/shared/web-content.md) | Actual public offer/service/information task |
 | Reusable system construction | [design-system work](../../plugins/fab/shared/design-system-work.md) | Actual shared definitions, concept extraction or Figma/code ownership; target supplements conditional |
-| Mobile Figma composition and library rules | [Design System](../../plugins/fab/skills/design-system/SKILL.md) | Mobile screen and library construction; current native research informs platform choices |
+| Mobile Figma composition and library rules | [Design System](../../plugins/fab/skills/design-system/SKILL.md) | Explicit concept export only. The project owns its code and design system |
 | Browser adaptation | [web layout](../../plugins/fab/shared/web-layout.md) | Browser presentation, including web apps; viewport is not native identity |
 | Native behavior | [mobile structure](../../plugins/fab/shared/methods/mobile-structure.md) and actual platform guidance | Actual app input/Back/lifecycle/native question; no browser-native equivalence |
 | Website technology | [web implementation](../../plugins/fab/shared/web-implementation.md) | Actual site code/technical review; accepted stack takes precedence |

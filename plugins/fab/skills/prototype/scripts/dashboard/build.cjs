@@ -48,6 +48,14 @@ function validate(raw) {
     }
   }
   string(m.name,'name')
+  fields(m.theme)
+  for(const [key,value] of Object.entries(m.theme||{})){
+    const color=['surface','highlight','selected','secondary','divider','choice','ink','border','accent','on-accent','error','success'].includes(key)
+    const gap=['gap','inset','edge'].includes(key)
+    const type=['body','heading','control','input'].includes(key)
+    assert((color&&/^#[a-f0-9]{6}$/i.test(value))||(gap&&/^\d{1,2}px$/.test(value))||
+      (type&&/^[1-9]00 \d{1,2}px\/\d{1,2}px [a-zA-Z ,"-]+$/.test(value)),'Invalid product style '+key)
+  }
   if(m.id!==undefined) id(m.id)
   if(m.revision!==undefined) string(m.revision,'revision')
   const index={}
@@ -123,6 +131,8 @@ function validate(raw) {
       assert(!m.screens.find(s=>s.id===run.start).module,'Launch from a caller')
       assert(list(run,'steps').length,'Empty run')
       for(const step of run.steps) {
+        fields(step.expect)
+        if(step.target)ref('screens',step.target)
         ref('screens',step.screen);string(step.action,'step action')
         const s=m.screens.find(s=>s.id===step.screen)
         assert(s.actions.some(a=>a.label===step.action),'Missing step action '+step.action)
@@ -137,7 +147,7 @@ function build(raw) {
   const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
   const hash=createHash('sha256').update(json).digest('hex')
   return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fab</title>
-<style>${read('review.css')}</style><div id="root"></div><script type="application/json" id="model">${json}</script>
+<style>${read('review.css')}\n${read('product.css')}</style><div id="root"></div><script type="application/json" id="model">${json}</script>
 <script>(()=>{'use strict';const revision="${hash}";\n${read('review.js')}\n})()</script></html>\n`
 }
 if(require.main===module) {

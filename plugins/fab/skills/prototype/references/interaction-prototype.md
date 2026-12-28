@@ -128,3 +128,23 @@ When revising an already open preview, verify that the browser runs the current
 artifact. A reload can leave cached script modules active. Use an explicit asset
 revision or an appropriate development server cache policy if needed; record
 that environment intervention separately from domain fixes and initial-run proof.
+
+## Minimal prototype system
+
+When no accepted system takes precedence, use this reusable starting point
+and the [Fab design system canon](../../../shared/design-system-work.md#fab-design-system-canon).
+For a neutral prototype use one light surface, dark content, muted supporting
+text and a blue action role. Reserve blue for actionable controls, links and
+focus. Distinguish actions by shape, label or underline as well. Show the
+disabled state distinctly and communicate state and errors in text.
+Use a system font, the few text roles needed, one spacing scale and one
+control family with primary and secondary variants where used. Start with
+no decoration, shadow or brand treatment. Keep semantic roles separate even
+when they share a value. Preserve platform input and accessibility behavior.
+
+A web starting point uses white, #172033 content, #526078 supporting text
+and #164ED8 actions with white labels. Try 24 outer, 16 group, 8 internal,
+48 control height and 8 radius in CSS pixels. Adapt by role for real content
+and platform constraints. Keep task simulation outside the product. Verify
+the action path, alternate states, shared styling, isolation and recovery
+before adding presentation. Stop at prototype review when that is the scope.
