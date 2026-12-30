@@ -16,6 +16,15 @@ Backfill выполнен по текущему чату и проектным �
      предел evidence, ценность для будущего материала и следующий вопрос.
      Не записывать каждый tool call, полный чат или частные детали. -->
 
+## 2026-12-30 — Delivered Board and Blueprint in beta.49
+
+Stepwise review, role maps, live component families and scoped change
+reports shipped together. The public tag matched clean and primary
+installs. Six guided lending paths and the older parcel journey passed
+in Chrome. The builder still depends on explicit evidence. Keep visual
+design for the next Board review.
+[Delivery checks](../experiments/releases/board-beta49-20261230/report.md).
+
 ## 2026-12-28 — Shipped the component and Dashboard correction
 
 The inventory exposed a decorative map arrow and a shared stroke selector.
