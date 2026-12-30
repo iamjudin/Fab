@@ -132,7 +132,7 @@ that environment intervention separately from domain fixes and initial-run proof
 ## Minimal prototype system
 
 When no accepted system takes precedence, use this reusable starting point
-and the [Fab design system canon](../../../shared/design-system-work.md#fab-design-system-canon).
+and [Blueprint](../../../shared/design-system-work.md#blueprint-rules).
 For a neutral prototype use one light surface, dark content, muted supporting
 text and a blue action role. Reserve blue for actionable controls, links and
 focus. Distinguish actions by shape, label or underline as well. Show the

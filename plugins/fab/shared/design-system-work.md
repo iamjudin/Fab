@@ -1,11 +1,18 @@
-# Build and evolve a design system
+# Blueprint — Fab design system
 
 Read when the requested work creates or changes reusable interface definitions,
 their Figma/code relationship or shared component behavior. Ordinary copy/layout
 edits do not require a library project. Product owns domain behavior; the active
 capability still owns its requested artifact and stopping boundary.
 
-## Fab design system canon
+Blueprint is the shared design system of Fabricator (Fab). Keep reusable
+decisions about style naming, composition, component ownership, variants,
+states, examples and verification here. Use the existing Design System skill
+to create, extend or audit it. Board and each product apply Blueprint with
+independent libraries. Keep their actual values, components and exceptions
+in the owning implementation. Platform guides cover the platform details.
+
+## Blueprint rules
 
 Apply to the actual scope, from a single prototype to a maintained product.
 Before building, state the intended roles, components, consumers, relevant
@@ -76,7 +83,7 @@ Keep only the definitions that support real consumers.
 
 ### Ownership boundaries and role grammar
 
-Fab owns this canon and the Dashboard design system. Each product owns
+Fab owns this canon and the Board design system. Each product owns
 its own tokens, components, examples and history in its project directory.
 The shell consumes review data. Keep product implementations and styles
 out of Fab. The same rules apply to both scopes. A placeholder-only product
@@ -88,11 +95,72 @@ Keep three distinct things visible in a review. A rule is binding. A default
 applies to a new system unless an established contract governs. An example
 demonstrates a real need and does not require unused entries.
 
-For new systems use Family/Level names, for example Body/Primary. Use Small,
-Primary or Large where needed. A Semibold modifier changes only weight.
+#### Style tables
+
+For a style inventory, present Typography and Colors separately. Use the
+five columns below, one row per actual role and value. Identify the owner,
+platform and theme. Mark proposed additions separately from observed values.
+When a value is unknown, say so. A reference table describes possible axes.
+Create only the combinations a consumer needs.
+
+For new systems use one slash. Write `Category/SubcategoryStyleMod` with
+the following conventions. Category is the family. Subcategory qualifies
+its purpose. Style is the level or named technical role. Mod is an optional
+modifier. Omit Common and Default in the resulting name. Value lives in
+the definition. Preserve stable identities when modifying an existing system.
+Confirm intended consumers before migrating an ambiguous name.
+
+**Typography** — illustrative Inter settings in px, zero tracking.
+
+| Category | Subcategory | Style | Mod | Value |
+| --- | --- | --- | --- | --- |
+| Title | Common | Primary | Default | Inter 20/24 Medium |
+| Heading | Common | Primary | Default | Inter 16/24 Medium |
+| Body | Common | Primary | Default | Inter 13/18 Regular |
+| Body | Common | Primary | Semibold | Inter 13/18 Semibold |
+| Caption | Common | Primary | Default | Inter 11/16 Regular |
+| Control | Common | Primary | Default | Inter 13/18 Regular |
+
+The two Body rows produce `Body/Primary` and `Body/PrimarySemibold`.
+Medium as a weight produces `Body/PrimaryMedium` or `Control/PrimaryMedium`.
+A weight modifier changes only weight. Keep the base size, line height,
+tracking and adaptation. A different size uses another level. Start with
+Small, Primary and Large as needed. Extend to XSmall or XLarge when useful.
 Preserve family across breakpoints and states. Match metrics when useful
 while keeping Body and Control independently addressable. Verify expected
 roles by consumer and context, including labels, before testing propagation.
+
+**Colors** — illustrative light theme, hex values with explicit opacity
+where relevant. Preserve precise alpha in the implementation.
+
+| Category | Subcategory | Style | Mod | Value |
+| --- | --- | --- | --- | --- |
+| Label | Common | Primary | Default | #101010 |
+| Label | Common | Secondary | Default | #707070 |
+| Label | Common | Primary | Inverse | #FFFFFF |
+| Label | Positive | Primary | Default | #176952 |
+| Label | Negative | Primary | Default | #902317 |
+| Label | Warning | Primary | Default | #674C00 |
+| Label | Neutral | Primary | Default | #555555 |
+| Stroke | Negative | Primary | Default | #F1A39B |
+| Fill | Accent | Primary | Default | #000000 |
+| Fill | Accent | Secondary | Default | #333333 |
+| Surface | Common | Primary | Default | #FFFFFF |
+| Sys | Common | Scrim | Default | #000000 at 40% |
+
+Use Common for the ordinary hierarchy, Accent for emphasis, Positive for
+success, Negative for errors, Warning for caution and Neutral for an
+independently styled informational status. Use Primary and Secondary first,
+then Tertiary or Quaternary for a real further distinction. A specialized
+qualifier such as Bar needs an independent reason to change.
+
+For example, pair `Caption/Primary` with `Label/NegativePrimary` for an
+error and `Stroke/NegativePrimary` for its outline. Use `Label/PositivePrimary`
+for success. Keep Error, Success, Pressed and Disabled on component variants.
+A pressed button may switch from `Fill/AccentPrimary` to
+`Fill/AccentSecondary` while keeping `Control/Primary` and
+`Label/PrimaryInverse`. Shared technical paints such as `Sys/Scrim` can
+use a named purpose directly. Check contrast on the actual surface.
 
 A theme maps the same stable roles to values. Resolve each role in the
 selected theme. PrimaryInverse identifies contrasting content on a designated
@@ -108,11 +176,33 @@ theme. Preserve both bindings and change each separately in a test.
 | Stroke | Dividers, outlines and focus | Stroke/AccentPrimary |
 | Sys | Cross-component technical paint | Sys/Scrim |
 
-Use qualifiers such as Accent, Negative, Positive, Warning and Inverse
-only as needed. States select semantic roles. An error may use
-Label/NegativePrimary and Stroke/NegativePrimary independently. A pressed
-button can use Fill/AccentSecondary. Do not create a palette per state.
 Inventory every role in the library, including technical and derived paints.
+
+### Atomic composition
+
+Classify by responsibility. Use the same boundaries in code, prototypes
+and design files. The Library shows the owning product's foundations and
+reusable definitions. Concrete pages remain in the product flow.
+
+| Level | Owns | Example |
+| --- | --- | --- |
+| Foundations | Semantic values and scales used across components | Typography, colors, spacing |
+| Atom | A primitive element with a defined styling and content contract | Text, icon, input |
+| Molecule | One function composed from primitives, including its states and events | Button, Text Field |
+| Organism | A coherent section with composition, slots and internal layout | A search form with filters |
+| Template | Reusable screen structure and regions for content | A page with navigation and a content slot |
+| Page | A concrete use of that structure with actual content, permissions and decisions | A specific search screen |
+
+Group finished controls by conventional English family in the Library.
+Keep the product language for actual content. One Button family can expose
+several definitions, variants and live examples. A changed label or caller
+is an instance. A new task or lifecycle can justify a distinct definition.
+Keep stable IDs, states, samples and real usage links for each definition.
+Preserve independent behavior under a shared family name. In a review trace
+one example from page to part to role to value, then back to all uses.
+Do not require every level in a small project or promote layout wrappers
+into reusable components. Keep platform-specific composition rules in
+the relevant supplement.
 
 ### Optical geometry of actions
 

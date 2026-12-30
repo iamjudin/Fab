@@ -1,15 +1,15 @@
 ---
 name: design-system
-description: Build, extend or audit a code-based design system and its component library, semantic roles, states, patterns and screen compositions. Product owns product decisions. Prototype owns executable interactions.
+description: Use Blueprint, the Fab design system, to build, extend or audit a code-based design system and its component library, semantic roles, states, patterns and screen compositions. Product owns product decisions. Prototype owns executable interactions.
 ---
 
 # Design System
 
-Read [core](../../shared/core.md) and the [Fab design system canon](../../shared/design-system-work.md) first. Use the actual project and target platform. Figma links and sketches have the same authority as image references. For an explicitly requested Figma concept export only, the [historical mobile presentation guide](references/mobile-figma.md) applies to that export. It never makes a design file a prerequisite or source of truth.
+Read [core](../../shared/core.md) and [Blueprint](../../shared/design-system-work.md) first. Use the actual project and target platform. Figma links and sketches have the same authority as image references. For an explicitly requested Figma concept export only, the [historical mobile presentation guide](references/mobile-figma.md) applies to that export. It never makes a design file a prerequisite or source of truth.
 
 Find the relevant definitions and consumers first. Start from the accepted library or derive the smallest reusable foundation as the first representative screen takes shape. At each new component, check the existing library again. Complete the applicable rules even when a request highlights a single aspect such as file organization. Treat an agreed project exception as scoped. Use the neutral mobile default when visual direction is open.
 
-Use [design-system work](../../shared/design-system-work.md) for reuse, change ownership and current research. Read [native design-system knowledge](../../shared/methods/design-system-native.md) and [mobile structures](../../shared/methods/mobile-structure.md) when platform structure, components or interaction patterns determine the result. Prefer the relevant official UI kit and platform guidance for the target version. Research informs choices within accepted rules. Surface a material conflict before changing an agreement.
+Use Blueprint for [style tables](../../shared/design-system-work.md#style-tables) and [atomic composition](../../shared/design-system-work.md#atomic-composition), including work with no Figma file. Read [native design-system knowledge](../../shared/methods/design-system-native.md) and [mobile structures](../../shared/methods/mobile-structure.md) when platform structure, components or interaction patterns determine the result. Prefer the relevant official UI kit and platform guidance for the target version. Research informs choices within accepted rules. Surface a material conflict before changing an agreement.
 
 ## System acceptance
 

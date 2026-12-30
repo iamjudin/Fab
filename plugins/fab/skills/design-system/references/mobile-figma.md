@@ -1,5 +1,8 @@
 # Mobile Figma rules
 
+Apply [Blueprint](../../../shared/design-system-work.md) for role names,
+style tables and atomic composition. This guide adds mobile Figma details.
+
 ## Starting point
 
 When organizing a project from scratch is requested, establish its project

@@ -12,6 +12,13 @@ Public-page offers additionally use [website content](../../shared/web-content.m
 Do not add interface work to a domain-only task.
 
 # Product
+When Board (formerly Dashboard) is agreed, use the [Board review](../prototype/references/dashboard.md)
+from the first useful analysis, even before screens exist. Respect explicit
+waits. Update the same model and link the current review in chat.
+When work crosses roles, record who produces each result, who needs it,
+whether responsibility changes and what establishes acceptance. Include
+known dependencies in the [Board process](../prototype/references/dashboard.md#process-and-role-maps)
+even before screens exist. Leave unknown bindings open.
 When the requested endpoint is a working prototype, read the [brief-to-prototype route](../prototype/references/brief-to-prototype.md).
 Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
 
@@ -30,6 +37,20 @@ is not proof the axes are identical. If no distinct creator-side transition is
 supported, retain Creator Intent and explicitly record that assessment/limit;
 don't manufacture a Business Job to fill a quota, or claim HJ replaces the axis.
 A bounded feature/UC task needn't manufacture new Jobs or a whole product graph.
+
+Before handing Stories to Board, compare their parent outcomes without the
+product. Keep one stable Job ID for the same actor's same desired transition.
+Derive separate Stories when the context changes the response or obligation.
+For example, picking a time and correcting it before confirmation can share
+one outcome. A waitlist entry still leaves the visit unconfirmed. Compare
+the success test before grouping. Preserving typed text may be an acceptance
+criterion and needs independent evidence to become a Job. Review a run of
+one-to-one pairs for actions promoted to Jobs. One Story can be sufficient.
+Carry each Story's one same-kind parent ID through the handoff.
+For Board, trace a changed statement to the specific Stories it governs.
+Use [section links and impact review](../prototype/references/dashboard.md#stepwise-review).
+Do not distribute every Story across every document by default.
+
 Use existing .wireframer state when available; don't rename it to .fab or lose IDs.
 For new durable domain state retain its compatible schema while .fab remains an
 index. Missing empirical/technical evidence routes conditionally to Research or

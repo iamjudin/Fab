@@ -5,6 +5,13 @@ sections or roles. Link detailed scenarios to the overview by stable IDs.
 Separate incoming paths from the actual arrival and currently available exits.
 At each level, keep the current task and destination easy to locate.
 
+For cross-role work, distinguish a navigation action from data becoming
+available or another person taking responsibility. Link the producer's
+outcome to the consumer's prerequisite by ID. Separate receipt from
+verification even on a shared screen. Carry these bindings into the
+[Board process](../../prototype/references/dashboard.md#process-and-role-maps)
+when using Board. Changing layout must preserve the direction of work.
+
 ## Establish behavior before geometry
 
 Use sufficient existing requirements/artifacts; do not restart discovery for a

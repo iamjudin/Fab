@@ -1,10 +1,11 @@
 const m=JSON.parse(document.querySelector('#model').textContent)
 for(const [key,value] of Object.entries(m.theme||{}))document.documentElement.style.setProperty('--app-'+key,value)
-document.title=m.name+' · Fab'
+document.title=m.name+' · Fab Board'
 const root=document.querySelector('#root')
 const tabs=['Log','Docs','Stories','Use Cases','Map','Screen','Library']
 const groups={screens:'Screen',cases:'Use Cases',stories:'Stories',docs:'Docs',components:'Library'}
 const by=(kind,id)=>m[kind].find(x=>x.id===id)
+if(m.definitions)m.components=m.components.map(c=>resolveControl(by('definitions',c.definition),c))
 const screen=id=>by('screens',id)
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const buttons=[]
@@ -44,13 +45,29 @@ const title=x=>'<h3>'+esc(x)+'</h3>'
 const body=x=>x?'<p>'+esc(x)+'</p>':''
 const blank=x=>'<p class="quiet">'+esc(x)+'</p>'
 const card=x=>'<section class="card">'+x+'</section>'
-const links=(kind,items=[])=>items.filter(id=>allowed(by(kind,id))&&
-  (kind!=='components'||catalog().some(c=>c.id===id))).map(id=>
-    btn(by(kind,id).title,()=>select(kind,id),'chip')).join('')
+const destinations={
+  docs:['DOC','Документ'],human:['HS','Human Story'],business:['BS','Business Story'],
+  cases:['UC','Use Case'],screens:['SCR','Экран'],components:['LIB','Компонент библиотеки']
+}
+function links(kind,items=[]){
+  return items.map(id=>{
+    const libraryLink=m.definitions&&kind==='components'
+    const destination=libraryLink&&libraryDestination(id)
+    if(libraryLink&&!destination)return ''
+    const item=destination?.item||by(kind,id)
+    if(!allowed(item)||(!libraryLink&&kind==='components'&&!catalog().some(c=>c.id===id)))return ''
+    const open=destination?.open||(()=>select(kind,id))
+    if(!m.board)return btn(item.title,open,'chip')
+    const [code,label]=destinations[kind==='stories'?item.kind:kind]
+    const name=esc(label+' · '+item.title)
+    const content='<span class="linkType" aria-hidden="true">'+code+'</span><span>'+esc(item.title)+'</span>'
+    return buttonMarkup(content,open,'chip destinationChip',false,false,'title="'+name+'" aria-label="'+name+'"')
+  }).join('')
+}
 const roleList=m.roles.length?m.roles:[{id:'default',title:'Default'}]
 const init=role=>({screen:role.start||m.start,data:{...m.data,...role.data},stack:[],trail:[]})
 function fresh(role) {
-  return {live:init(role),run:null,preview:null,mode:-1,pick:{},versions:{},samples:{},pan:{},open:{},tab:m.log.length?'Log':m.docs.length?'Docs':m.stories.length?'Stories':m.cases.length?'Use Cases':m.screens.length?'Screen':'Library'}
+  return {live:init(role),run:null,preview:null,mode:-1,pick:{},versions:{},samples:{},pan:{},open:{},tab:!m.board&&m.log.length?'Log':m.docs.length?'Docs':m.stories.length?'Stories':m.cases.length?'Use Cases':m.screens.length?'Screen':'Library'}
 }
 const key='fab.dashboard.2:'+location.pathname+':'+revision
 let stored={},memoryOnly=false
@@ -72,6 +89,7 @@ const can=(a,data)=>Object.entries(a.when||{}).every(([k,x])=>data[k]===x)
 function tab(name){v.tab=name}
 function select(kind,id) {
   if(kind==='screens'){inspect(id);return}
+  if(kind==='docs')v.versions[id]=0
   v.pick[kind]=id;tab(groups[kind])
 }
 function inspect(id) {
@@ -103,11 +121,26 @@ function reset(){
   else v.live=init(role)
 }
 function sample(id,index) {
-  const original=v.preview?.base||v.preview||v.run||v.live
+  const original=m.board&&v.preview&&v.preview.origin!==id?v.preview:(v.preview?.base||v.preview||v.run||v.live)
   const base={...original,base:undefined,screen:id}
   const state=screen(id).states[index]
   v.mode=index
   v.preview={...base,base,origin:id,data:{...base.data,...state.data},stack:structuredClone(base.stack),trail:base.trail.slice(),state}
+  delete v.preview.invalid;delete v.preview.error;delete v.preview.message
+}
+function fillable(s,x){
+  if(x.state?.disabled||x.state?.hideControls)return []
+  return s.components.map(id=>by('components',id)).filter(c=>{
+    const k=c.key||c.id
+    return allowed(c)&&!c.readOnly&&Object.hasOwn(s.fill||{},k)&&!String(x.data[k]??'').trim()
+  })
+}
+function fillScreen(s,x){
+  for(const c of fillable(s,x)){
+    const k=c.key||c.id
+    x.data[k]=s.fill[k]
+    if(x.invalid===k){delete x.error;delete x.invalid}
+  }
 }
 function act(a,x=current()){
   const before=x.screen
@@ -125,13 +158,16 @@ function act(a,x=current()){
   }else if(dest(a)){
     x.trail.push(before);x.screen=dest(a)
   }
+  if(m.board&&before!==x.screen)x.previous=before
   if(a.message)x.message=a.message
   else delete x.message
   if(x===v.run){
     const step=stepInfo().steps[x.step]
     if(step&&step.screen===before&&step.action===a.label&&
       (!step.body||step.body===step.action||Object.keys(step.expect||{}).length)&&
-      can({when:step.expect},x.data)&&(!step.target||step.target===x.screen))x.step++
+      can({when:step.expect},x.data)&&(!step.target||step.target===x.screen)){
+      x.step++;delete x.diverged
+    }else if(step&&m.board)x.diverged=true
   }
   if(!a.return)x.scroll=0
 }
@@ -145,7 +181,7 @@ const menuIcons={
 const focusKey=key=>'data-focus="'+esc(key)+'"'
 function indexRow(kind,id,label,select,current,count){
   const icon='<svg class="menuIcon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="'+menuIcons[kind]+'"/></svg>'
-  const meta=count===undefined?'':'<small class="rowCount">'+esc(count)+'</small>'
+  const meta=m.board&&kind==='docs'?countsFor(by('docs',id)):count===undefined?'':'<small class="rowCount">'+esc(count)+'</small>'
   const attrs=focusKey(kind+':'+id)+' title="'+esc(label)+'"'+(current?' aria-current="page"':'')
   return buttonMarkup(icon+'<span>'+esc(label)+'</span>'+meta,select,'side indexRow',false,false,attrs)
 }
@@ -160,22 +196,29 @@ function pair(label,groups,detail){
 }
 function log(){
   const filters=[['all','Все события'],['change','Изменения'],['feedback','Собранные правки'],['decision','Решения'],['review','На ревью'],['question','Открытые вопросы'],['conflict','Конфликты']]
+  if(m.board)filters.splice(4)
   const key=v.pick.log||'all'
   const matches=k=>m.log.filter(l=>k==='all'||(k==='question'?l.kind==='question'&&!l.closed:l.kind===k||l.status===k))
-  const rows=filters.map(([k,t])=>indexRow('log',k,t,()=>v.pick.log=k,key===k,matches(k).length))
+  const rows=filters.map(([k,t])=>m.board?
+    btn(t+' · '+matches(k).length,()=>v.pick.log=k,'chip',key===k,false,focusKey('filter:'+k)+(key===k?'':' aria-pressed="false"')):
+    indexRow('log',k,t,()=>v.pick.log=k,key===k,matches(k).length))
   const days=new Map()
   for(const l of matches(key).sort((a,b)=>b.date.localeCompare(a.date))){
     if(!days.has(l.date))days.set(l.date,[])
     const sub=Object.keys(groups).map(k=>links(k,l[k])).join('')
     const status=l.tag||({review:'На ревью',conflict:'Конфликт'}[l.status]||l.status)
-    days.get(l.date).push(disclosure(l.title,body(l.body)+body(l.reason)+blank(l.source)+sub,
+    const question=m.board&&l.resolves?resolvedTitle(l):''
+    days.get(l.date).push(disclosure(l.title,question+body(l.body)+body(l.reason)+blank(l.source)+sub,
       {event:l.id,status,open:!!v.open[l.id]}))
   }
   const dated=[...days].map(([day,entries])=>card('<h4>'+new Date(day+'T12:00:00').toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})+'</h4>'+entries.join(''))).join('')
+  if(m.board)return '<div class="historyFilters" role="group" aria-label="Фильтры истории">'+rows.join('')+
+    '</div><div class="historyDays">'+(dated||blank('Здесь пока нет событий'))+'</div>'
   return pair('Здесь пока нет событий',[['Журнал',rows.slice(0,4)],['Требуют внимания',rows.slice(4)]],dated)
 }
 function reader(kind){
   const all=kind==='components'?catalog():m[kind].filter(allowed)
+  if(m.board&&kind==='stories'&&all.length)return storyList(all)
   const item=all.find(x=>x.id===v.pick[kind])||all[0]
   const groups=new Map()
   for(const [i,x] of all.entries()){
@@ -183,7 +226,7 @@ function reader(kind){
     const group=kind==='stories'?(x.kind==='business'?'Business Stories':'Human Stories'):
       kind==='docs'?'Документы':kind==='cases'&&start?screen(start).title:x.group||tabsByKind(kind)
     if(!groups.has(group))groups.set(group,[])
-    const name=kind==='docs'?String(i+1).padStart(2,'0')+'  '+x.title:x.title
+    const name=kind==='docs'?String(m.board?m.topicOrder.indexOf(x.topic):i+1).padStart(2,'0')+'  '+x.title:x.title
     groups.get(group).push(indexRow(kind,x.id,name,()=>v.pick[kind]=x.id,x===item))
   }
   if(!item)return pair('Пока нет данных для этого раздела',[[tabsByKind(kind),[]]],'')
@@ -191,23 +234,43 @@ function reader(kind){
   let text='<h2>'+esc(x.title)+'</h2>'+blank(x.status||'')
   if(kind==='docs'){
     const selected=v.versions[x.id]??0
-    text+=x.versions.length?'<div class="places">'+x.versions.map((a,i)=>btn(a.title+(i?' · Архив':' · Текущая'),()=>v.versions[x.id]=i,'',selected===i,false,focusKey('version:'+x.id+':'+i))).join('')+'</div>'+body(x.versions[selected].body):body(x.body)
+    text+=x.versions.length?'<div class="places">'+x.versions.map((a,i)=>btn(a.title+(i?' · Архив':' · Текущая'),()=>v.versions[x.id]=i,'',selected===i,false,focusKey('version:'+x.id+':'+i))).join('')+'</div>'+(m.board?documentText(x,selected):body(x.versions[selected].body)):body(x.body)
   }
   if(kind==='stories'){
     const uses=m.cases.filter(u=>allowed(u)&&u.stories.includes(x.id))
     const related=all.filter(y=>y.kind!==x.kind&&uses.some(u=>u.stories.includes(y.id)))
-    text+=(x.job?blank((x.kind==='human'?'Human':'Business')+' Job · '+x.job):'')+body(x.body)
+    text+=(x.job?title((x.kind==='human'?'Human':'Business')+' Job · '+x.job):'')+body(x.body)
     if(x.how)text+=title('Как это работает в «'+m.name+'»')+body(x.how)
     if(uses.length)text+=title('Use Cases')+links('cases',uses.map(u=>u.id))
     if(related.length)text+=title(x.kind==='human'?'Business Stories':'Job Stories')+links('stories',related.map(y=>y.id))
   }
-  if(kind==='cases'){
-    text+=body(x.body)+links('stories',x.stories)+x.runs.map((r,i)=>{
+  if(kind==='cases'&&m.board){
+    const related=links('stories',x.stories)
+    text+=body(x.body)+(x.preconditions?title('Условия')+body(x.preconditions):'')+
+      (related?title('Связанные истории')+related:'')+title('Сценарии')
+    if(!x.runs.length&&!x.planned.length)text+=blank('Сценарии пока не описаны')
+    for(const [i,r] of x.runs.entries()){
+      const ok=(!r.role||r.role===role.id)&&visible(screen(r.start))&&r.steps.every(t=>
+        visible(screen(t.screen))&&(!t.target||visible(screen(t.target)))&&
+        screen(t.screen).actions.some(a=>a.label===t.action&&permitted(a)))
+      const resume=v.run?.caseId===x.id&&v.run.i===i
+      const bound=r.steps.every(t=>!t.body||t.body===t.action||Object.keys(t.expect||{}).length)
+      const start=()=>resume?(restore(),tab('Screen')):launch(x,i)
+      text+=disclosure(r.title,blank('Начало · '+screen(r.start).title)+body(r.body)+
+        '<ol>'+r.steps.map(t=>'<li>'+esc(t.body||t.action)+'</li>').join('')+'</ol>'+
+        (r.exceptions?title('Исключения')+body(r.exceptions):'')+(r.result?title('Результат')+body(r.result):'')+
+        (ok&&!bound?blank('Для проверки шага не задано ожидаемое значение.'):ok?forward(resume?'Продолжить':'Начать',start,{attrs:'data-run="'+i+'"'}):blank('Недоступно для текущей роли')),
+        {open:resume||x.runs.length+x.planned.length===1,
+         status:!ok?'Другая роль':!bound?'Нет проверки':resume?'В сессии':'Можно запустить'})
+    }
+    for(const r of x.planned)text+=disclosure(r.title,body(r.body)+blank(r.reason),{open:false,status:'Только описание'})
+  }else if(kind==='cases'){
+    text+=body(x.body)+(x.preconditions?title('Условия')+body(x.preconditions):'')+links('stories',x.stories)+x.runs.map((r,i)=>{
       const ok=visible(screen(r.start))&&r.steps.every(t=>visible(screen(t.screen))&&screen(t.screen).actions.some(a=>a.label===t.action&&permitted(a)))
       const resume=v.run?.caseId===x.id&&v.run.i===i
       return blank('Начало · '+screen(r.start).title)+title('Основной путь')+
         body(r.body||r.steps.map(t=>t.body||t.action).join(' → '))+
-        (r.result?title('Результат')+body(r.result):'')+title('Сценарии')+
+        (r.exceptions?title('Исключения')+body(r.exceptions):'')+(r.result?title('Результат')+body(r.result):'')+title('Сценарии')+
         disclosure(r.title,forward(ok?resume?'Продолжить':'Начать':'Недоступно для роли',()=>resume?(restore(),tab('Screen')):launch(x,i),{disabled:!ok,attrs:'data-run="'+i+'"'}))
     }).join('')
   }
@@ -218,30 +281,37 @@ function reader(kind){
 function tabsByKind(k){return groups[k]}
 const used=s=>[...new Set([...s.components,...s.actions.map(a=>a.component).filter(Boolean)])]
 function substitute(str,data){return String(str||'').replace(/\{([\w.-]+)\}/g,(_,k)=>data[k]??'')}
-function component(c,x,disabled=false){
+function component(c,x,disabled=false,attrs=''){
+  if(m.board)disabled=disabled||c.readOnly||!(x.actor?mapAllows(c,x.actor):allowed(c))
   const k=c.key||c.id, value=x.data[k]??'',label=esc(c.title)
   const update=value=>{x.data[k]=value;delete x.error;delete x.invalid}
-  if(c.type==='text')return body(substitute(c.content||c.title,x.data))
-  if(c.type==='toggle')return btn(c.title,()=>update(!value),'choice',!!value,disabled)
-  if(c.type==='choice')return '<fieldset><legend>'+label+'</legend>'+c.options.map(y=>btn(y,()=>update(y),'choice',value===y,disabled)).join('')+'</fieldset>'
+  if(c.type==='text'){
+    const text=substitute(c.content||c.title,x.data)
+    return attrs?'<p'+attrs+'>'+esc(text)+'</p>':body(text)
+  }
+  if(c.type==='toggle')return btn(c.title,()=>update(!value),'choice',!!value,disabled,attrs)
+  if(c.type==='choice')return '<fieldset'+attrs+'><legend>'+label+'</legend>'+c.options.map(y=>btn(y,()=>update(y),'choice',value===y,disabled)).join('')+'</fieldset>'
   if(c.type==='button')return btn(c.title,()=>update(!value),'primary',!!value,disabled)
   const idx=buttons.push(update)-1
-  return '<label>'+label+'<input data-edit="'+idx+'" data-key="'+esc(k)+'" aria-invalid="'+(x.invalid===k)+'" value="'+esc(value)+'" placeholder="'+esc(c.placeholder)+'" '+(disabled?'disabled':'')+'></label>'
+  return '<label'+attrs+'>'+label+'<input data-edit="'+idx+'" data-key="'+esc(k)+'" aria-invalid="'+(x.invalid===k)+'" value="'+esc(value)+'" placeholder="'+esc(c.placeholder)+'" '+(disabled?'disabled':'')+'></label>'
 }
 const levels=['Foundations','Atoms','Molecules','Organisms','Templates']
 function catalog(){
   const pages=m.screens.filter(visible)
   const rows=!pages.length&&!m.components.length?[]:['Colors','Typography','Spacing'].map(title=>({id:'@'+title,title,group:'Foundations',foundation:true}))
-  for(const c of m.components.filter(allowed)){
-    const places=pages.filter(s=>used(s).includes(c.id))
-    if(!places.length&&m.screens.some(s=>used(s).includes(c.id)))continue
-    rows.push({...c,places,group:c.group||(c.type==='text'?'Atoms':'Molecules')})
+  if(m.definitions)rows.push(...definitionCatalog(pages))
+  else {
+    for(const c of m.components.filter(allowed)){
+      const places=pages.filter(s=>used(s).includes(c.id))
+      if(!places.length&&m.screens.some(s=>used(s).includes(c.id)))continue
+      rows.push({...c,places,group:c.group||(c.type==='text'?'Atoms':'Molecules')})
+    }
+    const inputs=pages.filter(s=>s.components.some(id=>by('components',id).type==='field'))
+    if(inputs.length)rows.push({id:'@input',title:'Поле ввода',group:'Atoms',places:inputs})
   }
-  const inputs=pages.filter(s=>s.components.some(id=>by('components',id).type==='field'))
-  if(inputs.length)rows.push({id:'@input',title:'Поле ввода',group:'Atoms',places:inputs})
   const tabs=pages.filter(s=>s.tab&&!s.module)
-  if(tabs.length)rows.push({id:'@tabs',title:'Нижняя навигация',group:'Organisms',places:tabs})
-  if(pages.length)rows.push({id:'@page',title:'Экран приложения',group:'Templates',places:pages})
+  if(tabs.length)rows.push({id:'@tabs',title:m.definitions?'Tab Bar':'Нижняя навигация',group:'Organisms',places:tabs})
+  if(pages.length)rows.push({id:'@page',title:m.definitions?'Screen':'Экран приложения',group:'Templates',places:pages})
   return levels.flatMap(g=>rows.filter(c=>c.group===g)).concat(rows.filter(c=>!levels.includes(c.group)))
 }
 function foundation(name){
@@ -260,6 +330,7 @@ function foundation(name){
     '<div class="swatch">'+esc(token(k))+'<i style="width:var(--app-'+k+');background:var(--app-accent);height:12px"></i>'+label+'</div>').join('')
 }
 function library(c){
+  if(c.uses)return definitionExample(c)
   if(c.foundation)return blank(c.group)+foundation(c.title)
   const places=c.places,place=places.find(s=>s.id===v.where?.[c.id])||places[0]
   const k=c.id+':'+(place?.id||'')
@@ -292,40 +363,70 @@ function phone(){
   const x=current(),s=screen(x.screen)
   if(!s)return pair('Добавь экран в модель', [['Screen',[]]],'')
   const preview=!!v.preview, run=stepInfo(), frame=x.stack.at(-1),state=x.state
-  const info=title(preview?'Предпросмотр':run?'Steps · '+(v.run.step===run.steps.length?'Готово':(v.run.step+1)+'/'+run.steps.length):'Session')
-  const roles=roleList.length>1?title('Роль')+roleList.map(r=>btn(r.title,()=>switchRole(r),'side',r===role,false,focusKey('role:'+r.id))).join(''):''
-  const facts=Object.entries(x.data).map(([k,val])=>'<dt>'+esc(m.labels?.[k]||k)+'</dt><dd>'+esc(val)+'</dd>').join('')
-  let status=card((frame?blank('↩ '+screen(frame.caller).title):'')+
+  const info=title(preview?'Предпросмотр':run?(m.board?'Шаги · ':'Steps · ')+(v.run.step===run.steps.length?'Готово':(v.run.step+1)+'/'+run.steps.length):'Session')
+  const roles=roleList.length>1?title('Роль')+(m.board?roleChips(role.id,switchRole,'role:'):roleList.map(r=>btn(r.title,()=>switchRole(r),'control side',r===role,false,focusKey('role:'+r.id))).join('')):''
+  const facts=Object.entries(x.data).filter(([k])=>!m.board||(s.facts.length?s.facts.includes(k):Object.hasOwn(m.labels||{},k))).map(([k,val])=>'<dt>'+esc(m.labels?.[k]||k)+'</dt><dd>'+esc(m.board&&val===''?'—':val)+'</dd>').join('')
+  let status=m.board?'':card((frame?blank('↩ '+screen(frame.caller).title):'')+
      (facts?'<dl>'+facts+'</dl>':blank(m.name))+
      (x.trail.length?blank('← '+screen(x.trail.at(-1)).title):''))
   if(run&&!preview)status=card('<div aria-live="polite">'+run.steps.map((t,i)=>
     '<p class="'+(v.run.step===i?'now':'quiet')+'">'+(i<v.run.step?'✓ ':i+1+'. ')+esc(t.body||t.action)+'</p>').join('')+
     (v.run.step===run.steps.length?body(run.result||'Сценарий пройден'):'')+'</div>')
-  const buttonsForState=screen(x.origin||s.id).states.map((a,i)=>btn(a.title,()=>sample(x.origin||s.id,i),'control side',v.mode===i,false,focusKey('state:'+i))).join('')
+  const source=m.board?s:screen(x.origin||s.id)
+  const buttonsForState=source.states.map((a,i)=>m.board&&!allowed(a)?'':
+    btn(a.title,()=>sample(source.id,i),'control side',v.mode===i&&source.id===x.origin&&(!m.board||!!x.state),false,focusKey('state:'+i))).join('')
   const runName=run?'<div class="runName"><span>'+esc(run.title)+'</span>'+
     shellAction('',()=>{restore();v.run=null},{start:'close',name:'Выключить сценарий'})+'</div>':''
   const resetAction=shellAction(preview?'Сбросить пример':run?'Перезапустить':'Сбросить',reset,{start:'reset',attrs:focusKey('reset')})
+  if(m.board){
+    const fill=fillable(s,x).length?shellAction('Заполнить',()=>fillScreen(s,x),{attrs:focusKey('fill')}):''
+    const heading='<div class="sessionHead"><strong>'+esc(s.title)+'</strong>'+fill+'</div>'
+    const session=card(heading+(facts?'<dl>'+facts+'</dl>':''))
+    const previous=x.previous?'<div class="previousScreen">← '+esc(screen(x.previous).title)+'</div>':''
+    const steps=run&&!preview?info+status+(v.run.diverged?blank('Шаг не подтверждён. Проверь действие и выбранные данные.'):''):''
+    const back=preview?btn(run?'Вернуться к сценарию':'Вернуться к сессии',restore,'control side',false,false,focusKey('state:restore')):''
+    const states=buttonsForState||preview?'<section class="statePanel">'+title('Состояние')+
+      (back||btn('Текущее',restore,'control side',true,false,focusKey('state:current')))+buttonsForState+'</section>':''
+    const bindings=m.definitions?screenComponents(s,x):''
+    return '<div class="workspace"><div class="device">'+device(x,v.locate?{key:v.locate}:null)+'</div><aside class="right">'+
+      runName+steps+title(preview?'Предпросмотр':'Сессия')+session+resetAction+previous+roles+bindings+states+'</aside></div>'
+  }
   const session=runName+info+status+resetAction+
     (preview&&!run?btn('Вернуться к сессии',restore,'chip',false,false,focusKey('state:restore')):'')+roles
   return '<div class="workspace"><div class="device">'+device(x)+'</div>'+
     '<aside class="right">'+session+'<section class="statePanel">'+title('State')+
     btn(run?'Сценарий':'Текущее',restore,'control side',!preview,false,focusKey('state:current'))+buttonsForState+'</section></aside></div>'
 }
-function actionButton(a,x,disabled=false){
-  const noCaller=a.return&&!x.stack.length
-  const blocked=noCaller||!permitted(a)||!can(a,x.data)||x.state?.disabled
-  const reason=noCaller?'Открой модуль из вызывающего экрана':!permitted(a)?'Недоступно для роли':a.reason||'Не выполнено условие'
-  return btn(a.label,()=>act(a,x),a.secondary?'secondary':'primary',false,disabled||blocked)+(blocked?blank(reason):'')
+function actionStyle(a){
+  return m.definitions?by('definitions',a.component).variants.find(v=>v.id===a.variant).style:
+    a.secondary?'secondary':'primary'
 }
-function device(x){
+function actionButton(a,x,disabled=false,attrs=''){
+  const noCaller=a.return&&!x.stack.length
+  const access=x.actor?mapAllows(a,x.actor)&&(!dest(a)||mapAllows(screen(dest(a)),x.actor)):permitted(a)
+  const blocked=noCaller||!access||!can(a,x.data)||x.state?.disabled
+  const reason=noCaller?'Открой модуль из вызывающего экрана':!access?'Недоступно для роли':a.reason||'Не выполнено условие'
+  return btn(a.label,()=>act(a,x),actionStyle(a),false,disabled||blocked,attrs)+(blocked?blank(reason):'')
+}
+function device(x,example){
   const s=screen(x.screen),state=x.state
-  const actions=s.actions.map(a=>actionButton(a,x)).join('')
+  const match=key=>example?.key===key
+  const attrs=key=>m.definitions?' data-use="'+esc(key)+'"'+(match(key)?' data-match':''):''
+  const actions=s.actions.map(a=>{
+    const key=s.id+':action:'+a.id
+    return actionButton(a,x,match(key)&&example.disabled,attrs(key))
+  }).join('')
+  const controls=state?.hideControls?'':s.components.map(id=>{
+    const key=s.id+':field:'+id
+    return component(by('components',id),x,state?.disabled||(match(key)&&example.disabled),attrs(key))
+  }).join('')
   const inner='<h1>'+esc(state?.heading||s.title)+'</h1>'+body(substitute(state?.body??s.body,x.data))+
-    (state?.hideControls?'':s.components.map(id=>component(by('components',id),x,state?.disabled)).join(''))+
+    controls+
     (x.error?'<p role="alert">'+esc(x.error)+'</p>':'')+actions+(x.message?'<p role="status">'+esc(x.message)+'</p>':'')
-  const nav=m.screens.filter(t=>visible(t)&&t.tab&&!t.module)
+  const nav=m.screens.filter(t=>(x.actor?mapAllows(t,x.actor):visible(t))&&t.tab&&!t.module)
   const bar=nav.length&&!s.module?'<footer>'+nav.map(t=>btn(t.tab,()=>{
     if(x.screen===t.id)return
+    if(m.board)x.previous=x.screen
     x.trail.push(x.screen);x.screen=t.id;x.scroll=0
     delete x.error;delete x.state;delete x.message
   },'tab',t===s)).join('')+'</footer>':''
@@ -338,22 +439,30 @@ function switchRole(r){
   tab('Screen')
 }
 function graph(){
-  const available=m.screens.filter(visible)
-  if(!available.length)return pair('Добавь экран в модель',[['Map',[]]],'')
+  if(boardProcess&&v.mapProcess!==false)return processMap()
+  const actor=m.board?mapActor():role
+  const access=item=>m.board?mapAllows(item):allowed(item)
+  const showAction=a=>access(a)&&(!dest(a)||access(screen(dest(a))))
+  const top=m.board?mapBar(false):''
+  const focus=m.board?routeFocus():null
+  const overviewPanel=focus?routePanel(focus):''
+  const available=m.screens.filter(access)
+  if(!available.length)return top+'<div class="emptyMap">'+blank('Нет экранов для этой роли')+overviewPanel+'</div>'
   const inside=v.inside
   const id=s=>s.module&&!inside?'module:'+s.module:s.id
   const nodes=available.filter(s=>inside?s.module===inside:!s.module||by('modules',s.module).start===s.id)
   if(!nodes.length){v.inside=null;return graph()}
   const sel=nodes.find(s=>id(s)===v.selected)||nodes.find(s=>id(s)===id(screen(current().screen)))||nodes[0]
-  const all=available.flatMap(s=>s.actions.filter(a=>permitted(a)&&dest(a)).map(a=>({s,a,t:screen(dest(a))})))
-  const shown=all.filter(e=>nodes.some(s=>id(s)===id(e.s))&&nodes.some(s=>id(s)===id(e.t))&&id(e.s)!==id(e.t))
+  const all=available.flatMap(s=>s.actions.filter(a=>showAction(a)&&dest(a)).map(a=>({s,a,t:screen(dest(a))})))
+  const shown=all.concat(focus?.returns||[]).filter(e=>nodes.some(s=>id(s)===id(e.s))&&nodes.some(s=>id(s)===id(e.t))&&id(e.s)!==id(e.t))
   const depth=new Map(),placed=new Map()
+  const tree=shown.filter(e=>!e.a.return)
   function place(s,level){
     if(depth.has(id(s)))return
     depth.set(id(s),level)
-    for(const e of shown.filter(e=>id(e.s)===id(s)))place(nodes.find(x=>id(x)===id(e.t)),level+1)
+    for(const e of tree.filter(e=>id(e.s)===id(s)))place(nodes.find(x=>id(x)===id(e.t)),level+1)
   }
-  for(const s of nodes.filter(s=>!shown.some(e=>id(e.t)===id(s))))place(s,0)
+  for(const s of nodes.filter(s=>!tree.some(e=>id(e.t)===id(s))))place(s,0)
   for(const s of nodes)place(s,0)
   const levels=[...new Set(depth.values())].map(d=>nodes.filter(s=>depth.get(id(s))===d))
   const count=Math.max(...levels.map(l=>l.length))
@@ -382,53 +491,74 @@ function graph(){
       x=p.x+188;y=p.y+p.h/2;u=q.x+188;z=q.y+q.h/2;mx=Math.max(x,u)+35;my=(y+z)/2
       d='M'+x+' '+y+' H'+mx+' V'+z+' H'+u
     }
-    paths+='<path d="'+d+'" marker-end="url(#arrow)"/>'
+    paths+=connector(d,focus?.pairs.has(pair)?'route':'normal')
     labels+='<text x="'+mx+'" y="'+(my-4)+'">'+esc(a.label.length>23?a.label.slice(0,21)+'…':a.label)+'</text>'
   }
-  const graphKey=inside||':overview'
-  const pan=v.pan[graphKey]??={zoom:1,x:0,y:0}
+  const graphKey=(m.board?actor.id+':':'')+(inside||':overview')
   const mod=sel.module&&by('modules',sel.module)
   const overview=mod&&!inside
   const entrances=all.filter(e=>overview?e.a.call===mod.id:e.t.id===sel.id)
   const exits=all.filter(e=>overview?e.s.module===mod.id&&e.t.module!==mod.id:e.s.id===sel.id)
   const drill=id=>{v.inside=id;v.selected=by('modules',id).start}
+  const foreign=actor!==role
+  const preview=m.board&&(foreign||v.mapPoint)&&processPoint(sel)
+  const visit=s=>foreign?roleSnapshot(s,actor):m.board&&v.mapPoint?openMapScreen(s):inspect(s.id)
   const link=(s,label,call)=>card('<small>'+esc(call?by('modules',call).title:s.title)+'</small>'+body(label)+
-    btn(call?'Открыть модуль':'Открыть экран',()=>call?drill(call):inspect(s.id),'chip destinationLink'))
+    btn(call?'Открыть модуль':foreign||s===sel&&preview?.data?'Предпросмотр':'Открыть экран',()=>call?drill(call):visit(s),'chip destinationLink'))
   const goBack=()=>{v.selected='module:'+inside;v.inside=null}
-  const origin=current().stack.at(-1)?.caller
+  const origin=!foreign&&current().stack.at(-1)?.caller
   const actual=mod&&screen(current().screen)?.module===mod.id&&origin
-  const returns=mod&&(overview||sel.actions.some(a=>a.return&&permitted(a)))
-  const cards=title(overview?'Модуль':'Экран')+(overview?card(esc(mod.title)+
-    btn('Открыть модуль',()=>drill(mod.id),'chip destinationLink')):link(sel,substitute(sel.body,current().data)))+
+  const returns=mod&&(overview||sel.actions.some(a=>a.return&&showAction(a)))
+  const cards=overviewPanel+(foreign?blank('Просмотр роли · '+actor.title+'. Сменить роль можно в Screen.'):'')+title(overview?'Модуль':'Экран')+(overview?card(esc(mod.title)+
+    btn('Открыть модуль',()=>drill(mod.id),'chip destinationLink')):link(sel,preview?.text||substitute(sel.body,foreign?{...m.data,...actor.data}:current().data)))+
     (entrances.length?title('Точки входа')+entrances.map(e=>link(e.s,e.a.label)).join(''):'')+
     (returns||exits.length?title('Куда ведёт действие'):'')+
     (returns?(actual?link(screen(actual),mod.result||'Возврат'):card('<small>Возврат к вызвавшему экрану</small>'+body(mod.result))):'')+
     exits.map(e=>link(e.t,e.a.label,e.a.call)).join('')
-  const openNode=s=>!inside&&s.module?drill(s.module):inspect(s.id)
+  const openNode=s=>!inside&&s.module?drill(s.module):visit(s)
   const html=nodes.map(s=>{
     const p=box(s),module=!inside&&s.module
     const name=module?by('modules',s.module).title:s.title
-    const selected=s===sel,active=id(s)===id(screen(current().screen))
+    const selected=s===sel,active=!foreign&&id(s)===id(screen(current().screen))
     const label=(module?'Карта модуля ':'Открыть ')+name
-    const node=buttonMarkup('<small>'+(module?'◇ Модуль':s.tab?'Вкладка':'Экран')+'</small>'+esc(name),
-      ()=>{v.selected=id(s)},'node'+(active?' active':''),false,false,
+    const visit=focus?.marked.get(id(s))
+    const node=buttonMarkup('<small>'+(visit?'Шаги · '+visit.join(', '):module?'◇ Модуль':s.tab?'Вкладка':'Экран')+'</small>'+esc(name),
+      ()=>{v.selected=id(s)},'node'+(active?' active':'')+(focus?.c?(focus.nodes.has(id(s))?' onRoute':' offRoute'):''),false,false,
       'aria-pressed="'+selected+'"'+(active?' aria-current="location"':''))
     const open=selected?shellAction('',()=>openNode(s),{start:'forward',name:label,attrs:'data-open-node'}):''
     return '<div class="nodeSlot" style="left:'+p.x+'px;top:'+p.y+'px;height:'+p.h+'px">'+node+open+'</div>'
   }).join('')
+  const back=inside?shellAction('К карте',goBack,{start:'back',attrs:'data-back-map'}):''
+  return top+mapPlane(graphKey,W,H,html,paths,labels,cards,back)
+}
+function connector(d,kind){
+  return '<path class="edge '+kind+'" d="'+d+'" marker-end="url(#arrow-'+kind+')"/>'
+}
+function mapPlane(graphKey,W,H,html,paths,labels,cards,back,legend=''){
+  const pan=v.pan[graphKey]??={zoom:1,x:0,y:0}
+  const defs=['normal','route','assign','data'].map(kind=>'<marker id="arrow-'+kind+'" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path class="tip '+kind+'" d="M0 0L8 4L0 8Z"/></marker>').join('')
   const zoom=(icon,name,amount)=>shellAction('',()=>{
     pan.zoom=Math.max(.35,Math.min(2,pan.zoom+amount))
   },{start:icon,name,attrs:focusKey('zoom:'+icon)})
-  const controls=(inside?shellAction('К карте',goBack,{start:'back',attrs:'data-back-map'}):'')+
+  const controls=back+
     zoom('minus','Уменьшить',-.15)+zoom('plus','Увеличить',.15)+
     shellAction('1:1',()=>v.pan[graphKey]={zoom:1,x:0,y:0},{name:'Масштаб 1:1',attrs:focusKey('zoom:reset')})
-  return '<div class="map"><div class="plane" style="width:'+W+'px;height:'+H+'px"><svg aria-hidden="true" width="'+(W+80)+'" height="'+H+'"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7"/></marker></defs>'+paths+labels+'</svg>'+html+'</div></div>'+
-    '<aside class="right destinations">'+cards+'</aside><div class="mapControls" role="group" aria-label="Управление картой">'+controls+'</div>'
+  return '<div class="map" data-graph="'+esc(graphKey)+'"><div class="plane" style="width:'+W+'px;height:'+H+'px"><svg aria-hidden="true" width="'+(W+80)+'" height="'+H+'"><defs>'+defs+'</defs>'+paths+labels+'</svg>'+html+'</div></div>'+
+    '<aside class="right destinations">'+cards+'</aside><div class="mapControls" role="group" aria-label="Управление картой">'+controls+legend+'</div>'
 }
 function bindMap(){
   const map=root.querySelector('.map')
   if(!map)return
-  const plane=map.firstChild,pan=v.pan[v.inside||':overview']
+  const plane=map.firstChild,pan=v.pan[map.dataset.graph]
+  if(v.centerMap){
+    const node=plane.querySelector('.node[aria-pressed=true]')?.parentElement
+    if(node){
+      const dx=Math.max(0,(map.clientWidth-plane.offsetWidth*pan.zoom)/2)
+      pan.x=Math.min(0,map.clientWidth/2-dx-(node.offsetLeft+94)*pan.zoom)
+      pan.y=Math.min(0,(map.clientHeight-160)/2-node.offsetTop*pan.zoom)
+    }
+    delete v.centerMap
+  }
   function paint(){
     const dx=Math.max(0,(map.clientWidth-plane.offsetWidth*pan.zoom)/2)
     plane.style.transform='translate('+(pan.x+dx)+'px,'+pan.y+'px) scale('+pan.zoom+')'
@@ -447,13 +577,20 @@ function bindMap(){
 function render(){
   buttons.length=0
   window.onresize=null
-  const navigation=tabs.map(t=>btn(t,()=>{if(t==='Map'&&v.tab==='Screen'){
+  if(m.board&&v.tab==='Log')v.tab=v.back?.tab||fresh(role).tab
+  const history=m.board?shellAction('История',showHistory,{attrs:focusKey('history')+' aria-haspopup="dialog"'}):''
+  const count=m.board&&v.tab==='Docs'?topicsForReview().reduce((n,g)=>n+g.questions.length,0):0
+  const actions=count?shellAction('Выгрузить вопросы · '+count,chooseExport,{attrs:focusKey('export')}):''
+  const navigation=tabs.filter(t=>!m.board||t!=='Log').map(t=>btn(t,()=>{if(t==='Map'&&v.tab==='Screen'){
     const s=screen(current().screen)
-    v.inside=s?.module;v.selected=s?.id
+    if(m.board)scopeMap(role,s,v.run?.caseId,v.run?.i)
+    else {v.inside=s?.module;v.selected=s?.id}
   }tab(t)},'link',t===v.tab,false,focusKey('view:'+t))).join('')
   const content=v.tab==='Screen'?phone():v.tab==='Map'?graph():v.tab==='Log'?log():reader(Object.keys(groups).find(k=>groups[k]===v.tab))
-  root.innerHTML='<header><nav aria-label="Представления">'+navigation+'</nav></header><main>'+content+'</main>'+(memoryOnly?'<small class="warning" role="status">Сессия хранится до перезагрузки</small>':'')
+  root.innerHTML='<header'+(m.board?' class="boardBar"':'')+'>'+history+'<nav aria-label="Представления">'+navigation+'</nav>'+actions+'</header><main>'+content+'</main>'+(memoryOnly?'<small class="warning" role="status">Сессия хранится до перезагрузки</small>':'')
+  if(m.board&&v.tab==='Map')bindMapBar()
   bindMap()
+  if(m.board&&v.tab==='Stories')bindStories()
   const scroll=root.querySelector('.scroll')
   if(scroll&&v.tab==='Screen'){
     const x=current()
@@ -476,15 +613,29 @@ root.onclick=e=>{
   const quickOpen=e.detail===2&&b.matches('.node[aria-pressed=true]')&&b.nextElementSibling
   const navLeft=root.querySelector('nav').scrollLeft
   const reader=root.querySelector('.reading')?.scrollTop,index=root.querySelector('.docIndex')?.scrollTop
+  delete v.locate
   buttons[+(quickOpen||b).dataset.n]()
+  if(key==='export'||key==='history'||document.querySelector('.roleSnapshot[open]'))return
   render()
   root.querySelector('nav').scrollLeft=navLeft
-  if(old===v.tab&&index&&root.querySelector('.docIndex'))root.querySelector('.docIndex').scrollTop=index
+  if(v.locate||key?.startsWith('binding:')||key?.startsWith('use:'))
+    root.querySelector('[data-match]')?.scrollIntoView({block:'nearest'})
+  if(old===v.tab&&index&&!(m.board&&v.tab==='Stories')&&root.querySelector('.docIndex'))root.querySelector('.docIndex').scrollTop=index
   if(old===v.tab&&reader&&b.closest('.example'))root.querySelector('.reading').scrollTop=reader
-  if(old===v.tab&&pos&&root.querySelector('.right'))root.querySelector('.right').scrollTop=pos
+  if(old===v.tab&&v.tab!=='Map'&&pos&&root.querySelector('.right'))root.querySelector('.right').scrollTop=pos
+  if(m.board&&v.tab==='Stories'&&key!=='view:Stories'){
+    document.getElementById('story-'+v.pick.stories)?.focus({preventScroll:true})
+    return
+  }
   // Product validation and module returns take priority over review controls.
   if(root.contains(document.activeElement))return
-  const target=key&&Array.from(root.querySelectorAll('[data-focus]')).find(el=>el.dataset.focus===key)
+  const target=key&&((key.startsWith('use:')&&root.querySelector('.otherUses summary'))||
+    Array.from(root.querySelectorAll('[data-focus]')).find(el=>el.dataset.focus===key))
+  if(keyboard&&!target&&(key==='fill'||key==='state:current')){
+    const heading=root.querySelector('.phone h1')
+    if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+    return
+  }
   if(target){
     target.focus({preventScroll:true})
     if(key.startsWith('view:')||keyboard)target.scrollIntoView({block:'nearest',inline:'nearest'})
@@ -507,6 +658,7 @@ root.oninput=e=>{
   const host=()=>root.querySelector('.reading')||root.querySelector('main')
   const previous=host().scrollTop
   const rail=root.querySelector('.right')?.scrollTop
+  delete v.locate
   buttons[+el.dataset.edit](el.value)
   persist()
   if(e.isComposing)return

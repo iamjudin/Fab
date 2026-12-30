@@ -29,6 +29,39 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | Plugin | Plugin/source/package/runtime engineering | Checks/installation distinct from public release |
 | Delivery | Actual implementation, handoff and requested distribution | Local update, public channel and real use separately verified |
 
+## Dashboard map views
+
+Product defines goals and outcomes,
+Wireframe describes screens, states and transitions, and Prototype presents
+the same model in Use Cases, Map and Screen. Maintain one graph. Shared
+screens and modules keep their identity across routes.
+
+| Map view | What the reviewer sees |
+| --- | --- |
+| Architecture | All modeled screens, modules and transitions, with overview and drill-down. |
+| Use Case | Highlight the paths serving one actor goal, including known alternatives, recovery and safe exits. |
+| Scenario | Highlight one ordered route under specific starting conditions. Show the current step and distinguish repeated visits to a node. |
+
+When declared, the [process overview](../../plugins/fab/skills/prototype/references/dashboard.md#process-and-role-maps)
+connects those views across roles. The builder checks independent prerequisites,
+transfers, role access, action effects and destination criteria before layout.
+The reader projects each role separately from the active session. A result
+preview does not complete an action. External delivery, implicit dependencies
+and guard satisfaction along arbitrary paths remain outside that check.
+
+Use Cases groups local scenarios under their goal. An end-to-end scenario
+can link several goals and roles. At each handoff, connect the outgoing
+result to the next actor's starting condition. Show the role change without
+inventing a direct screen transition between users. Preserve the actual
+caller when returning from a shared module.
+
+Keep view controls local to Map. Opening Map from Screen focuses the active
+screen and retains the role, scenario and step. Inspecting another node or
+changing the highlight leaves the active session and draft intact. Returning
+restores that context unless the reviewer explicitly navigates elsewhere.
+When route bindings are incomplete, identify the gap and keep known portions
+available for review. A textual scenario alone does not establish a runnable path.
+
 ## Information ownership
 
 | Concern | Canonical runtime owner | Read trigger / evidence boundary |
@@ -38,7 +71,7 @@ A packaged/installed identity does not establish all-skill or native behavior.
 | Corrections and reusable-rule scope | [learning](../../plugins/fab/shared/learning.md) | Consequential correction/recurrence/proposal; not every small edit |
 | Common interface expression | [interface principles](../../plugins/fab/shared/interface-principles.md) | Visible wording/composition through six conditional entries |
 | Public-site content/scenario | [landing](../../plugins/fab/shared/landing-pages.md), [web content](../../plugins/fab/shared/web-content.md) | Actual public offer/service/information task |
-| Reusable system construction | [design-system work](../../plugins/fab/shared/design-system-work.md) | Actual shared definitions, concept extraction or Figma/code ownership; target supplements conditional |
+| Reusable system construction | [Blueprint](../../plugins/fab/shared/design-system-work.md) | Actual shared definitions, concept extraction or Figma/code ownership; target supplements conditional |
 | Mobile Figma composition and library rules | [Design System](../../plugins/fab/skills/design-system/SKILL.md) | Explicit concept export only. The project owns its code and design system |
 | Browser adaptation | [web layout](../../plugins/fab/shared/web-layout.md) | Browser presentation, including web apps; viewport is not native identity |
 | Native behavior | [mobile structure](../../plugins/fab/shared/methods/mobile-structure.md) and actual platform guidance | Actual app input/Back/lifecycle/native question; no browser-native equivalence |

@@ -1,6 +1,20 @@
 # Fab: canonical shared principles
 Read for every direct Fab skill. Load only active references afterward.
 
+## Checking against the canon
+
+When the creator asks whether something follows the canon, check it against
+the agreed rules for the subject in context. Resolve abbreviations there.
+For example, JS in a product model means Job Stories. Check the Product
+rules and the actual stories. In a code review JS may mean JavaScript.
+For style and component questions use [Blueprint](design-system-work.md),
+Fab's design system. The term canon applies across topics.
+
+Give a short verdict, the relevant rule and concrete evidence. Point out
+exceptions, gaps and what remains unverified. Distinguish requirements from
+defaults, examples and new suggestions. A question about compliance alone
+calls for assessment. Preserve the artifact unless edits are requested.
+
 ## Useful outcome and proportion
 Deliver the requested result for this person/project. A partial task can finish
 without a product pipeline. Existing accepted material is valid input. Choose
@@ -35,6 +49,13 @@ Keep source, authority, uncertainty and acceptance distinct. An observation,
 hypothesis, creator decision and constraint are different. Preserve explicit
 non-goals. An appealing alternative is not permission to replace the target.
 Changed decisions invalidate affected outputs, not the whole project.
+
+In stepwise product work, the current step sets the topic for discussion.
+When processing new input or a decision, follow its dependencies across the
+product model. Record supported facts wherever they apply, even if review
+of that topic comes later. Update affected artifacts within scope or flag
+them for review. Keep proposals distinct from accepted scope. Respect intake
+waits, explicit edit limits and the creator's chosen stopping point.
 
 ## Research as reusable knowledge
 

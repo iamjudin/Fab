@@ -13,6 +13,9 @@ For work on visible interface wording/composition, use
 browser or mobile details by the actual task/target; no mandatory profile inventory.
 
 # Cowork
+When Board (formerly Dashboard) is agreed, use the [Board review](../prototype/references/dashboard.md)
+from the first useful analysis, even before screens exist. Respect explicit
+waits. Update the same model and link the current review in chat.
 When the requested endpoint is a working prototype, read the [brief-to-prototype route](../prototype/references/brief-to-prototype.md).
 Use it for the scoped handoff and live flow. Keep narrower requests at their own boundary.
 
