@@ -181,7 +181,7 @@ Inventory every role in the library, including technical and derived paints.
 ### Atomic composition
 
 Classify by responsibility. Use the same boundaries in code, prototypes
-and design files. The Library shows the owning product's foundations and
+and design files. The Board's Blueprint tab shows the owning product's foundations and
 reusable definitions. Concrete pages remain in the product flow.
 
 | Level | Owns | Example |
@@ -193,7 +193,11 @@ reusable definitions. Concrete pages remain in the product flow.
 | Template | Reusable screen structure and regions for content | A page with navigation and a content slot |
 | Page | A concrete use of that structure with actual content, permissions and decisions | A specific search screen |
 
-Group finished controls by conventional English family in the Library.
+Group finished controls by conventional English family. For Board review,
+keep neutral Component and States specimens in English (Title, Body, Caption).
+Group Examples by actual screen using the product language and safe sample data.
+Keep each binding addressable separately in Usage, including repeated controls.
+Keep the Board theme independent of both product defaults and overrides.
 Keep the product language for actual content. One Button family can expose
 several definitions, variants and live examples. A changed label or caller
 is an instance. A new task or lifecycle can justify a distinct definition.

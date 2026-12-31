@@ -47,7 +47,7 @@ const blank=x=>'<p class="quiet">'+esc(x)+'</p>'
 const card=x=>'<section class="card">'+x+'</section>'
 const destinations={
   docs:['DOC','Документ'],human:['HS','Human Story'],business:['BS','Business Story'],
-  cases:['UC','Use Case'],screens:['SCR','Экран'],components:['LIB','Компонент библиотеки']
+  cases:['UC','Use Case'],screens:['SCR','Экран'],components:['BP','Компонент Blueprint']
 }
 function links(kind,items=[]){
   return items.map(id=>{
@@ -142,9 +142,13 @@ function fillScreen(s,x){
     if(x.invalid===k){delete x.error;delete x.invalid}
   }
 }
+function hiddenRows(s,x){
+  if(!m.board||!s.filter)return []
+  return s.filter.items.filter(row=>!matchesQuery(x.data[s.filter.field],x.data[row.key]))
+}
 function act(a,x=current()){
   const before=x.screen
-  if(!permitted(a)||!can(a,x.data))return
+  if(!permitted(a)||!can(a,x.data)||hiddenRows(screen(before),x).some(row=>row.action===a.id))return
   const missing=a.required.filter(k=>!String(x.data[k]??'').trim())
   if(missing.length){x.error=a.error||'Заполни обязательные поля';x.invalid=missing[0];return}
   if(a.return&&!x.stack.length)return
@@ -163,9 +167,10 @@ function act(a,x=current()){
   else delete x.message
   if(x===v.run){
     const step=stepInfo().steps[x.step]
+    const outcome=step&&m.board?expected(m,step):step?.expect
     if(step&&step.screen===before&&step.action===a.label&&
-      (!step.body||step.body===step.action||Object.keys(step.expect||{}).length)&&
-      can({when:step.expect},x.data)&&(!step.target||step.target===x.screen)){
+      (!step.body||step.body===step.action||Object.keys(outcome||{}).length)&&
+      can({when:outcome},x.data)&&(!step.target||step.target===x.screen)){
       x.step++;delete x.diverged
     }else if(step&&m.board)x.diverged=true
   }
@@ -216,13 +221,35 @@ function log(){
     '</div><div class="historyDays">'+(dated||blank('Здесь пока нет событий'))+'</div>'
   return pair('Здесь пока нет событий',[['Журнал',rows.slice(0,4)],['Требуют внимания',rows.slice(4)]],dated)
 }
+function routeTrace(c,i,actor){
+  return boardRoutes.find(t=>t.caseId===c.id&&t.i===i&&t.role===actor.id)
+}
+function routeProblem(issue){
+  const messages={role:'Недоступно для текущей роли',sequence:'Предыдущий шаг ведёт на другой экран',
+    ambiguous:'Несколько действий с одной подписью',unbound:'Не задано ожидаемое значение',
+    filter:'Проверь запрос и название записи до перехода',
+    guard:'Невыполнимое условие действия',required:'Нельзя заполнить обязательное поле',
+    caller:'Нет вызывающего экрана',destination:'Действие ведёт на другой экран',
+    result:'Результат не совпадает с ожидаемым'}
+  const destination=['sequence','destination'].includes(issue.code)
+  const detail=destination?screen(issue.key)?.title:m.labels?.[issue.key]||issue.key
+  return 'Шаг '+issue.step+' · '+messages[issue.code]+(detail?' · '+detail:'')
+}
+function runStatus(x,i){
+  const path=routeTrace(x,i,role)
+  const ok=!!path&&path.issue?.code!=='role'
+  const resume=v.run?.caseId===x.id&&v.run.i===i
+  return {ok,resume,problem:path?.issue&&routeProblem(path.issue)}
+}
 function reader(kind){
   const all=kind==='components'?catalog():m[kind].filter(allowed)
   if(m.board&&kind==='stories'&&all.length)return storyList(all)
   const item=all.find(x=>x.id===v.pick[kind])||all[0]
   const groups=new Map()
   for(const [i,x] of all.entries()){
-    const start=x.runs?.[0]?.start||x.screens?.[0]
+    const start=kind==='cases'&&m.board?
+      x.runs.find(r=>(!r.role||r.role===role.id)&&visible(screen(r.start)))?.start||
+        x.screens.find(id=>visible(screen(id))):x.runs?.[0]?.start||x.screens?.[0]
     const group=kind==='stories'?(x.kind==='business'?'Business Stories':'Human Stories'):
       kind==='docs'?'Документы':kind==='cases'&&start?screen(start).title:x.group||tabsByKind(kind)
     if(!groups.has(group))groups.set(group,[])
@@ -247,23 +274,21 @@ function reader(kind){
   if(kind==='cases'&&m.board){
     const related=links('stories',x.stories)
     text+=body(x.body)+(x.preconditions?title('Условия')+body(x.preconditions):'')+
-      (related?title('Связанные истории')+related:'')+title('Сценарии')
+      (related?title('Связанные стори')+related:'')+title('Сценарии')
     if(!x.runs.length&&!x.planned.length)text+=blank('Сценарии пока не описаны')
     for(const [i,r] of x.runs.entries()){
-      const ok=(!r.role||r.role===role.id)&&visible(screen(r.start))&&r.steps.every(t=>
-        visible(screen(t.screen))&&(!t.target||visible(screen(t.target)))&&
-        screen(t.screen).actions.some(a=>a.label===t.action&&permitted(a)))
-      const resume=v.run?.caseId===x.id&&v.run.i===i
-      const bound=r.steps.every(t=>!t.body||t.body===t.action||Object.keys(t.expect||{}).length)
+      const {ok,resume,problem}=runStatus(x,i)
+      const diagram=()=>{scopeMap(role,screen(r.start),x.id,i);tab('Map')}
       const start=()=>resume?(restore(),tab('Screen')):launch(x,i)
       text+=disclosure(r.title,blank('Начало · '+screen(r.start).title)+body(r.body)+
         '<ol>'+r.steps.map(t=>'<li>'+esc(t.body||t.action)+'</li>').join('')+'</ol>'+
         (r.exceptions?title('Исключения')+body(r.exceptions):'')+(r.result?title('Результат')+body(r.result):'')+
-        (ok&&!bound?blank('Для проверки шага не задано ожидаемое значение.'):ok?forward(resume?'Продолжить':'Начать',start,{attrs:'data-run="'+i+'"'}):blank('Недоступно для текущей роли')),
+        (ok?btn('На схеме',diagram,'chip',false,false,focusKey('diagram:'+x.id+':'+i)):'')+
+        (ok&&problem?blank(problem):ok?forward(resume?'Продолжить':'Начать',start,{attrs:'data-run="'+i+'"'}):blank('Недоступно для текущей роли')),
         {open:resume||x.runs.length+x.planned.length===1,
-         status:!ok?'Другая роль':!bound?'Нет проверки':resume?'В сессии':'Можно запустить'})
+         status:!ok?'Другая роль':problem?'Проверь сценарий':resume?'В сессии':'Можно запустить'})
     }
-    for(const r of x.planned)text+=disclosure(r.title,body(r.body)+blank(r.reason),{open:false,status:'Только описание'})
+    for(const r of x.planned)text+=disclosure(r.title,body(r.body)+blank(r.reason),{open:false,status:r.deferred?'Отложено':'Только описание'})
   }else if(kind==='cases'){
     text+=body(x.body)+(x.preconditions?title('Условия')+body(x.preconditions):'')+links('stories',x.stories)+x.runs.map((r,i)=>{
       const ok=visible(screen(r.start))&&r.steps.every(t=>visible(screen(t.screen))&&screen(t.screen).actions.some(a=>a.label===t.action&&permitted(a)))
@@ -281,7 +306,7 @@ function reader(kind){
 function tabsByKind(k){return groups[k]}
 const used=s=>[...new Set([...s.components,...s.actions.map(a=>a.component).filter(Boolean)])]
 function substitute(str,data){return String(str||'').replace(/\{([\w.-]+)\}/g,(_,k)=>data[k]??'')}
-function component(c,x,disabled=false,attrs=''){
+function component(c,x,disabled=false,attrs='',readOnly=false){
   if(m.board)disabled=disabled||c.readOnly||!(x.actor?mapAllows(c,x.actor):allowed(c))
   const k=c.key||c.id, value=x.data[k]??'',label=esc(c.title)
   const update=value=>{x.data[k]=value;delete x.error;delete x.invalid}
@@ -293,7 +318,7 @@ function component(c,x,disabled=false,attrs=''){
   if(c.type==='choice')return '<fieldset'+attrs+'><legend>'+label+'</legend>'+c.options.map(y=>btn(y,()=>update(y),'choice',value===y,disabled)).join('')+'</fieldset>'
   if(c.type==='button')return btn(c.title,()=>update(!value),'primary',!!value,disabled)
   const idx=buttons.push(update)-1
-  return '<label'+attrs+'>'+label+'<input data-edit="'+idx+'" data-key="'+esc(k)+'" aria-invalid="'+(x.invalid===k)+'" value="'+esc(value)+'" placeholder="'+esc(c.placeholder)+'" '+(disabled?'disabled':'')+'></label>'
+  return '<label'+attrs+'>'+label+'<input data-edit="'+idx+'" data-key="'+esc(k)+'" aria-invalid="'+(x.invalid===k)+'" value="'+esc(value)+'" placeholder="'+esc(c.placeholder)+'" '+(readOnly?'readonly ':'')+(disabled?'disabled':'')+'></label>'
 }
 const levels=['Foundations','Atoms','Molecules','Organisms','Templates']
 function catalog(){
@@ -316,22 +341,30 @@ function catalog(){
 }
 function foundation(name){
   const css=getComputedStyle(document.documentElement)
-  const token=k=>css.getPropertyValue('--app-'+k).trim()
-  if(name==='Colors')return body('Цветовые роли продукта.')+[
-    ['Surface/Primary','surface'],['Fill/Primary','choice'],['Fill/Secondary','secondary'],['Fill/AccentPrimary','accent'],
-    ['Fill/Highlight','highlight'],['Label/Primary','ink'],['Label/AccentPrimary','selected'],
-    ['Label/PrimaryInverse','on-accent'],['Stroke/Divider','divider'],['Stroke/Primary','border'],['Label/NegativePrimary','error'],['Label/PositivePrimary','success']
-  ].map(([label,key])=>{
-    const hex=token(key).toUpperCase()
-    return '<div class="swatch"><i class="paint" style="background:var(--app-'+key+')"></i><div>'+label+'<small>'+esc(hex)+'</small></div>'+esc(hex)+'</div>'
-  }).join('')
-  if(name==='Typography')return ['heading','body','control','input'].map(k=>'<div class="typeSample"><small>'+k+' · '+esc(token(k))+'</small><p style="font:var(--app-'+k+')">'+esc(m.name)+'</p></div>').join('')
-  return [['gap','Между элементами'],['inset','Внутри кнопки'],['edge','Поля экрана']].map(([k,label])=>
-    '<div class="swatch">'+esc(token(k))+'<i style="width:var(--app-'+k+');background:var(--app-accent);height:12px"></i>'+label+'</div>').join('')
+  const rows=name==='Colors'?[
+    ['surface','Surface'],['choice','Fill'],['secondary','Fill','Common','Secondary'],
+    ['accent','Fill','Accent'],['highlight','Fill','Common','Highlight'],
+    ['ink','Label'],['selected','Label','Accent'],['on-accent','Label','Common','Primary','Inverse'],
+    ['border','Stroke'],['divider','Stroke','Common','Divider'],
+    ['error','Label','Negative'],['success','Label','Positive']
+  ]:name==='Typography'?[['heading','Heading'],['body','Body'],['control','Control'],['input','Body','Input']]:
+    [['gap','Gap'],['inset','Inset'],['edge','Edge']]
+  const values=rows.map(([key,category,sub='Common',style='Primary',mod='Default'])=>{
+    const raw=css.getPropertyValue('--app-'+key).trim()
+    const value=name==='Colors'?'<i class="paint" style="background:var(--app-'+key+')"></i>'+esc(raw.toUpperCase()):
+      name==='Typography'?'<span style="font:var(--app-'+key+')">'+esc(category)+'</span><small>'+esc(raw)+'</small>':esc(raw)
+    return '<tr>'+[category,sub,style,mod,value].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+  })
+  return '<div class="roleTable"><table aria-label="'+esc(name)+'"><thead><tr>'+
+    ['Category','Subcategory','Style','Mod','Value'].map(k=>'<th scope="col">'+k+'</th>').join('')+
+    '</tr></thead><tbody>'+values.join('')+'</tbody></table></div>'
 }
 function library(c){
-  if(c.uses)return definitionExample(c)
   if(c.foundation)return blank(c.group)+foundation(c.title)
+  if(m.definitions)return blueprintPanel(c)
+  return placeExample(c)
+}
+function placeExample(c){
   const places=c.places,place=places.find(s=>s.id===v.where?.[c.id])||places[0]
   const k=c.id+':'+(place?.id||'')
   const baseline={...init(role),screen:place?.id}
@@ -412,16 +445,20 @@ function device(x,example){
   const s=screen(x.screen),state=x.state
   const match=key=>example?.key===key
   const attrs=key=>m.definitions?' data-use="'+esc(key)+'"'+(match(key)?' data-match':''):''
+  const hidden=hiddenRows(s,x)
+  const noMatch=hidden.length&&hidden.length===s.filter.items.length
   const actions=s.actions.map(a=>{
+    if(hidden.some(row=>row.action===a.id))return ''
     const key=s.id+':action:'+a.id
     return actionButton(a,x,match(key)&&example.disabled,attrs(key))
   }).join('')
   const controls=state?.hideControls?'':s.components.map(id=>{
+    if(hidden.some(row=>row.text===id))return ''
     const key=s.id+':field:'+id
     return component(by('components',id),x,state?.disabled||(match(key)&&example.disabled),attrs(key))
   }).join('')
   const inner='<h1>'+esc(state?.heading||s.title)+'</h1>'+body(substitute(state?.body??s.body,x.data))+
-    controls+
+    controls+(noMatch?'<p role="status">'+esc(s.filter.empty)+'</p>':'')+
     (x.error?'<p role="alert">'+esc(x.error)+'</p>':'')+actions+(x.message?'<p role="status">'+esc(x.message)+'</p>':'')
   const nav=m.screens.filter(t=>(x.actor?mapAllows(t,x.actor):visible(t))&&t.tab&&!t.module)
   const bar=nav.length&&!s.module?'<footer>'+nav.map(t=>btn(t.tab,()=>{
@@ -448,11 +485,14 @@ function graph(){
   const overviewPanel=focus?routePanel(focus):''
   const available=m.screens.filter(access)
   if(!available.length)return top+'<div class="emptyMap">'+blank('Нет экранов для этой роли')+overviewPanel+'</div>'
-  const inside=v.inside
-  const id=s=>s.module&&!inside?'module:'+s.module:s.id
-  const nodes=available.filter(s=>inside?s.module===inside:!s.module||by('modules',s.module).start===s.id)
+  const flat=m.board&&v.allScreens&&available.some(s=>s.module)
+  const inside=!flat&&v.inside
+  const grouped=!inside&&!flat
+  const id=s=>s.module&&grouped?'module:'+s.module:s.id
+  const nodes=available.filter(s=>inside?s.module===inside:flat||!s.module||by('modules',s.module).start===s.id)
   if(!nodes.length){v.inside=null;return graph()}
-  const sel=nodes.find(s=>id(s)===v.selected)||nodes.find(s=>id(s)===id(screen(current().screen)))||nodes[0]
+  const selection=flat&&v.selected?.startsWith('module:')?by('modules',v.selected.slice(7))?.start:v.selected
+  const sel=nodes.find(s=>id(s)===selection)||nodes.find(s=>id(s)===id(screen(current().screen)))||nodes[0]
   const all=available.flatMap(s=>s.actions.filter(a=>showAction(a)&&dest(a)).map(a=>({s,a,t:screen(dest(a))})))
   const shown=all.concat(focus?.returns||[]).filter(e=>nodes.some(s=>id(s)===id(e.s))&&nodes.some(s=>id(s)===id(e.t))&&id(e.s)!==id(e.t))
   const depth=new Map(),placed=new Map()
@@ -466,14 +506,16 @@ function graph(){
   for(const s of nodes)place(s,0)
   const levels=[...new Set(depth.values())].map(d=>nodes.filter(s=>depth.get(id(s))===d))
   const count=Math.max(...levels.map(l=>l.length))
-  const height=s=>Math.max(82,52+Math.ceil((!inside&&s.module?by('modules',s.module):s).title.length/16)*18)
-  const stride=Math.max(...nodes.map(height))+90
+  const height=s=>Math.max(82,52+Math.ceil((grouped&&s.module?by('modules',s.module):s).title.length/16)*18)
+  const stride=Math.max(...nodes.map(height))+(flat?116:90)
+  const column=flat?368:235
+  const inset=flat&&shown.some(e=>depth.get(id(e.s))>depth.get(id(e.t)))?116:26
   for(const row of levels)row.forEach((s,i)=>{
-    const [x,y]=s.position||[26+((count-row.length)/2+i)*235,24+depth.get(id(s))*stride]
+    const [x,y]=(!flat&&s.position)||[inset+((count-row.length)/2+i)*column,24+depth.get(id(s))*stride]
     placed.set(id(s),{x,y,h:height(s)})
   })
   const box=s=>placed.get(id(s))
-  const W=Math.max(...nodes.map(s=>box(s).x))+242,H=Math.max(...nodes.map(s=>box(s).y+height(s)))+70
+  const W=Math.max(...nodes.map(s=>box(s).x))+(flat?354:242),H=Math.max(...nodes.map(s=>box(s).y+height(s)))+70
   let paths='',labels=''
   const seen=new Set()
   for(const {s,t,a} of shown){
@@ -483,20 +525,33 @@ function graph(){
     const p=box(s),q=box(t),down=q.y>p.y
     let x=p.x+94,y=p.y+p.h,u=q.x+94,z=q.y
     let mx=(x+u)/2,my=(y+z)/2,d
-    if(q.y===p.y){
+    if(flat&&q.y===p.y&&Math.abs(q.x-p.x)===column){
+      // Reciprocal links use distinct ports between adjacent cards.
+      const right=q.x>p.x
+      x=p.x+(right?188:0);u=q.x+(right?0:188)
+      my=p.y+Math.min(p.h,q.h)*(right?0.32:0.72)
+      d='M'+x+' '+my+' H'+u
+    }else if(flat&&q.y<p.y&&p.x!==q.x){
+      // Enter a higher caller from below, clear of the intervening row.
+      const right=p.x>q.x
+      x=p.x+(right?188:0);y=p.y+p.h/2
+      mx=x+(right?126:-86);my=(y+q.y+q.h)/2
+      z=q.y+q.h;u=q.x+(right?164:24)
+      d='M'+x+' '+y+' H'+mx+' V'+(z+24)+' H'+u+' V'+z
+    }else if(q.y===p.y){
       x=p.x+94;u=q.x+94;y=p.y+p.h;z=q.y+q.h;my=Math.max(y,z)+37
       d='M'+x+' '+y+' V'+my+' H'+u+' V'+z
     }else if(down)d='M'+x+' '+y+' C'+x+' '+my+' '+u+' '+my+' '+u+' '+z
     else {
-      x=p.x+188;y=p.y+p.h/2;u=q.x+188;z=q.y+q.h/2;mx=Math.max(x,u)+35;my=(y+z)/2
+      x=p.x+188;y=p.y+p.h*(flat ? .32 : .5);u=q.x+188;z=q.y+q.h/2;mx=Math.max(x,u)+(flat?56:35);my=(y+z)/2
       d='M'+x+' '+y+' H'+mx+' V'+z+' H'+u
     }
     paths+=connector(d,focus?.pairs.has(pair)?'route':'normal')
     labels+='<text x="'+mx+'" y="'+(my-4)+'">'+esc(a.label.length>23?a.label.slice(0,21)+'…':a.label)+'</text>'
   }
-  const graphKey=(m.board?actor.id+':':'')+(inside||':overview')
+  const graphKey=(m.board?actor.id+':':'')+(flat?':all':inside||':overview')
   const mod=sel.module&&by('modules',sel.module)
-  const overview=mod&&!inside
+  const overview=mod&&grouped
   const entrances=all.filter(e=>overview?e.a.call===mod.id:e.t.id===sel.id)
   const exits=all.filter(e=>overview?e.s.module===mod.id&&e.t.module!==mod.id:e.s.id===sel.id)
   const drill=id=>{v.inside=id;v.selected=by('modules',id).start}
@@ -514,10 +569,10 @@ function graph(){
     (entrances.length?title('Точки входа')+entrances.map(e=>link(e.s,e.a.label)).join(''):'')+
     (returns||exits.length?title('Куда ведёт действие'):'')+
     (returns?(actual?link(screen(actual),mod.result||'Возврат'):card('<small>Возврат к вызвавшему экрану</small>'+body(mod.result))):'')+
-    exits.map(e=>link(e.t,e.a.label,e.a.call)).join('')
-  const openNode=s=>!inside&&s.module?drill(s.module):visit(s)
+    exits.map(e=>link(e.t,e.a.label,!flat&&e.a.call)).join('')
+  const openNode=s=>grouped&&s.module?drill(s.module):visit(s)
   const html=nodes.map(s=>{
-    const p=box(s),module=!inside&&s.module
+    const p=box(s),module=grouped&&s.module
     const name=module?by('modules',s.module).title:s.title
     const selected=s===sel,active=!foreign&&id(s)===id(screen(current().screen))
     const label=(module?'Карта модуля ':'Открыть ')+name
@@ -535,7 +590,8 @@ function connector(d,kind){
   return '<path class="edge '+kind+'" d="'+d+'" marker-end="url(#arrow-'+kind+')"/>'
 }
 function mapPlane(graphKey,W,H,html,paths,labels,cards,back,legend=''){
-  const pan=v.pan[graphKey]??={zoom:1,x:0,y:0}
+  const fit=graphKey.endsWith(':all')?Math.max(.5,Math.min(1,(innerWidth*.72)/W,(innerHeight*.76)/H)):1
+  const pan=v.pan[graphKey]??={zoom:fit,x:0,y:0}
   const defs=['normal','route','assign','data'].map(kind=>'<marker id="arrow-'+kind+'" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path class="tip '+kind+'" d="M0 0L8 4L0 8Z"/></marker>').join('')
   const zoom=(icon,name,amount)=>shellAction('',()=>{
     pan.zoom=Math.max(.35,Math.min(2,pan.zoom+amount))
@@ -550,12 +606,15 @@ function bindMap(){
   const map=root.querySelector('.map')
   if(!map)return
   const plane=map.firstChild,pan=v.pan[map.dataset.graph]
+  const bar=root.querySelector('.mapBar')
+  const fitBar=()=>{if(bar)map.style.top=(bar.offsetTop+bar.offsetHeight+4)+'px'}
+  fitBar()
   if(v.centerMap){
     const node=plane.querySelector('.node[aria-pressed=true]')?.parentElement
     if(node){
       const dx=Math.max(0,(map.clientWidth-plane.offsetWidth*pan.zoom)/2)
-      pan.x=Math.min(0,map.clientWidth/2-dx-(node.offsetLeft+94)*pan.zoom)
-      pan.y=Math.min(0,(map.clientHeight-160)/2-node.offsetTop*pan.zoom)
+      pan.x=dx>0?0:Math.min(0,map.clientWidth/2-(node.offsetLeft+94)*pan.zoom)
+      pan.y=plane.offsetHeight*pan.zoom<=map.clientHeight?0:Math.min(0,(map.clientHeight-160)/2-node.offsetTop*pan.zoom)
     }
     delete v.centerMap
   }
@@ -572,7 +631,7 @@ function bindMap(){
   }
   map.onpointermove=e=>{if(drag){pan.x=e.clientX-drag[0];pan.y=e.clientY-drag[1];paint()}}
   map.onpointerup=map.onpointercancel=()=>{drag=null;persist()}
-  window.onresize=paint;paint()
+  window.onresize=()=>{fitBar();paint()};paint()
 }
 function render(){
   buttons.length=0
@@ -581,7 +640,8 @@ function render(){
   const history=m.board?shellAction('История',showHistory,{attrs:focusKey('history')+' aria-haspopup="dialog"'}):''
   const count=m.board&&v.tab==='Docs'?topicsForReview().reduce((n,g)=>n+g.questions.length,0):0
   const actions=count?shellAction('Выгрузить вопросы · '+count,chooseExport,{attrs:focusKey('export')}):''
-  const navigation=tabs.filter(t=>!m.board||t!=='Log').map(t=>btn(t,()=>{if(t==='Map'&&v.tab==='Screen'){
+  const menu=m.board?['Docs','Stories','Use Cases','Library','Map','Screen']:tabs
+  const navigation=menu.filter(t=>!m.board||t!=='Log').map(t=>btn(m.board?({Map:'Architecture',Library:'Blueprint'}[t]||t):t,()=>{if(t==='Map'&&v.tab==='Screen'){
     const s=screen(current().screen)
     if(m.board)scopeMap(role,s,v.run?.caseId,v.run?.i)
     else {v.inside=s?.module;v.selected=s?.id}
@@ -606,7 +666,7 @@ function render(){
 }
 root.onclick=e=>{
   const b=e.target.closest('button[data-n]')
-  if(!b||b.disabled)return
+  if(!b||b.disabled||b.closest('[inert]'))return
   const aside=root.querySelector('.right'),pos=aside?.scrollTop,old=v.tab
   const key=b.dataset.focus==='state:restore'?'state:current':b.dataset.focus,keyboard=e.detail===0
   const destination=b.closest('.destinationLink,.nodeSlot,[data-back-map]')
@@ -651,7 +711,7 @@ root.onclick=e=>{
   }
 }
 root.oninput=e=>{
-  if(e.target.dataset.edit===undefined)return
+  if(e.target.dataset.edit===undefined||e.target.closest('[inert]'))return
   const el=e.target
   const idx=Array.from(root.querySelectorAll('input')).indexOf(el)
   const pos=el.selectionStart

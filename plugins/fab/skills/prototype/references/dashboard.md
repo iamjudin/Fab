@@ -20,6 +20,11 @@ data. The review shell uses English tab labels and Russian controls.
    Apply the [design-system contract](../../../shared/design-system-work.md).
 2. Resolve [build.cjs](../scripts/dashboard/build.cjs) from this installed skill.
    With Node 22 run `node <absolute-builder-path> model.json review`.
+   For delivery of a complete linked Board run
+   `node <absolute-builder-path> model.json review --verify`. A failure exits
+   before replacing the previous HTML. Inspect the reported IDs. Fix the
+   underlying evidence or interaction, then rebuild. Use ordinary builds for
+   partial review. Never invent content just to silence an incomplete check.
    Open review/index.html locally. It embeds the model, styles and behavior.
    No install, network, private templates, Figma or vault required.
 3. Review in a browser. Verify the Docs index and affected links against
@@ -28,6 +33,80 @@ data. The review shell uses English tab labels and Russian controls.
    Check the critical path against the original request independently of JSON.
    Rebuild after edits and keep the previous revision when it matters. Deliver
    the working file and model, explain the first unresolved decision in chat.
+
+## Connected delivery
+
+For a complete walkthrough, trace current document evidence to each Story
+and its Job, from the Story to a Use Case, then through an executable run
+to its checked final screen or data. Check real product controls in Blueprint.
+Use the same model for all views. The delivery check flags missing links,
+blocked questions or research, unresolved process issues, missing component
+definitions, cases without runs and runs without a feasible role or final
+assertion. A planned path blocks complete delivery even if another run in
+the same case works. Only set `deferred: true` for an explicitly later path
+with a scope reason. Keep future-only work in Docs until a current case
+needs it. Every submitted case still needs a working run. Use ordinary
+builds for drafts and report outstanding review warnings separately.
+
+When a rule has a concrete observable value, give its current named document
+section a nonempty `expect` object and affected Story IDs. Reference it in
+the relevant step. For example, a section in document `terms` with
+`"id":"ink","stories":["proof"],"expect":{"ink":"Blue"}` pairs with
+`"rule":{"doc":"terms","section":"ink"}` on the approval step. Both the
+checker and Screen use the current value. The case must share a Story with
+the rule. A step may add other expected values. Conflicts and dangling
+references fail assembly. Keep narrative criteria in prose and review them
+manually. Do not synthesize checks from button labels.
+
+Read the first failed step in Use Cases or Architecture. Verify the starting
+role, module caller, action label, conditions, required inputs, destination
+and result. Keep a single visible action per step label. A scenario can
+require deliberate input. Verify the actual values in the browser, including
+cancel and a changed rule. A feasible trace does not establish that the
+brief was interpreted correctly or that every product path was modeled.
+
+When a brief uses examples, try a different valid input before claiming
+coverage. If the flow depends on a stored value, enter a new value, reload
+and use it in the next action. Check that a second record is unaffected.
+Exact matches against fixed examples cannot demonstrate arbitrary lookup.
+For a bounded simulation, state the limit in the current scope document,
+in the affected scenario and at handoff. Keep the unsupported behavior
+explicitly planned with a reason. Preserve a working implementation if one
+exists. Treat a prepared reply in a separate role session the same way.
+
+## Search within a bounded collection
+
+Bind the list and its editors to one session. For title fragment search,
+give the list a Text Field bound to `q`. Give each record its own title
+key in `data` initialized to a string. Use the same key in the editor.
+Add a filter to the list screen, for example
+
+```json
+{
+  "filter": {
+    "field": "q",
+    "empty": "No matches",
+    "items": [
+      {"key": "first", "text": "one", "action": "openOne"},
+      {"key": "second", "text": "two", "action": "openTwo"}
+    ]
+  }
+}
+```
+
+Each item points to an action ID and optionally a text component ID on
+this screen. Use a summary such as `{first}` there. Keep editing on another
+screen. All roles using this screen need the query field and row bindings.
+Other actions such as Clear remain available. A blank query shows every row.
+Matching trims whitespace, normalizes NFC and ignores letter case using
+lowercase substring comparison. This model has a fixed number of records.
+
+Keep the query through navigation. To test a search, give the selected
+step an explicit `expect` such as `{"q":"sage"}` and establish the record
+title in starting data or an earlier checked Save. With no query check or
+guard, the verifier tries the empty query. Test a new title, similar titles,
+zero matches, edits, cancellation and reload. Keep these operations in the
+Board. A separate demo with its own data cannot verify the same journey.
 
 ## Stepwise review
 
@@ -53,7 +132,7 @@ without advancing the discussion or treating a proposal as accepted.
 - Link a Story only where a specific statement supports its context, intent,
   outcome or constraint. Test each link by naming that statement. A shared
   project, person or screen alone is insufficient. Leave unsupported links
-  out. When several documents point to every Story, the CLI warns. Check
+  out. When several documents or just the rules document point to every Story, the CLI warns. Check
   each set individually and retain genuine shared evidence.
 - For independent rules in one document, give each section a stable id
   and its own stories, for example
@@ -62,6 +141,11 @@ without advancing the discussion or treating a proposal as accepted.
   duplicate section links in the body's story list. Keep the same section id
   through rewording and reordering. Never backfill archived snapshots.
   Separately scope questions and studies with their own stories.
+  Do this at intake. If sources disagree, preserve both references in one
+  decision question and identify the dependent work that must wait. The
+  builder cannot infer contradictions from prose. On a working copy vary
+  one rule, then compare the reported runs with one expected change and one
+  unrelated route. A shared screen may need review in both routes.
 - Each current question has a stable project-wide positive integer number,
   title and optional context, source, options (strings), recommend (one-based
   option with reason) and affected stories (IDs). Explain why this option
@@ -103,7 +187,9 @@ without advancing the discussion or treating a proposal as accepted.
   Append one dated decision per
   answer with a new id, resolves (question number), title, body (outcome),
   docs including its source, affected stories and other affected IDs. Keep
-  previous events on reopening. Log only outcomes and completed changes.
+  previous events on reopening. Preserve their order for the same question.
+  History pairs each decision with its last open wording before closure.
+  Log only outcomes and completed changes.
   The legacy question kind below applies only to older projects.
 
 ## Design ownership and acceptance
@@ -131,7 +217,7 @@ Check comparison without opening individual entries.
 
 Prefix Board destination chips by the linked item type. Use HS for Human
 Story, BS for Business Story, UC for Use Case, DOC for document, SCR for
-screen and LIB for a component. Keep the full destination type available
+screen and BP for a Blueprint component. Keep the full destination type available
 on hover and to screen readers. Derive it from the reference, including
 in questions and History. Leave data titles, filters and state chips intact.
 
@@ -144,7 +230,9 @@ selected item after switching sections. Preserve keyboard focus by stable
 identity, including when a filter has no matches. Closing a run returns to
 the resumed screen. Product validation and actual caller focus take priority.
 
-Library shows the active product styles including inherited template defaults.
+The Blueprint tab shows effective product styles, including template defaults.
+Read each table as Category, Subcategory, Style, Mod and Value. Board chrome
+has its own roles. A matching value does not imply shared ownership.
 Keep project overrides in the project JSON under theme. For example
 `"theme":{"accent":"#164ED8","edge":"24px","control":"500 14px/20px system-ui"}`.
 Use six-digit hex for surface, choice, secondary, accent, highlight, ink,
@@ -164,14 +252,14 @@ nonempty samples. Keep screen copy in its caller. A label, different data key
 or option list does not create another component. The product owns these
 definitions and its theme. The Board owns its own controls and annotations.
 
-Use Apple's English terminology for finished controls in Library. Keep Fab
+Use Apple's English terminology for finished controls in Blueprint. Keep Fab
 styles, atomic groups, internal IDs and localized product copy independent.
 Use the [HIG](https://developer.apple.com/design/human-interface-guidelines/)
 for the design name and SwiftUI for control semantics. Check the actual
 Android equivalent by behavior when targeting Material 3. These names do
 not prescribe an implementation or imply native parity.
 
-| Library family | Purpose and Apple reference | Android candidate |
+| Blueprint family | Purpose and Apple reference | Android candidate |
 | --- | --- | --- |
 | [Button](https://developer.apple.com/design/human-interface-guidelines/buttons) | Invoke an action | [Button](https://developer.android.com/develop/ui/compose/components/button) |
 | [Text Field](https://developer.apple.com/design/human-interface-guidelines/text-fields) | Edit one line | [TextField](https://developer.android.com/develop/ui/compose/text/user-input) |
@@ -204,9 +292,14 @@ the action. Keep each binding's states and behavior independent.
   navigation on the caller. History can refer to a definition or an instance.
 - Give every sample a distinct title. Use value for a string field or boolean
   toggle, zero-based option for a choice, and optional disabled and note.
-  The example starts from role defaults. Samples cannot bypass permissions
+  For the neutral Component and States views use English slot labels.
+  In Example, show filled contexts grouped by actual screen. Provide safe
+  screen fill values or role defaults and meaningful sample values. Keep
+  absent examples visible. Never copy a live draft. The Usage view lists
+  individual bindings and provides the interactive example for each one.
+  That example starts from role defaults. Samples cannot bypass permissions
   or create a missing module caller. Exercise returns from the caller.
-- Compare the expected inventory with Screen → Components and Library →
+- Compare the expected inventory with Screen → Components and Blueprint →
   usage → Screen for the actual role. Check the highlighted control, including
   repeated buttons on one screen. Inspect affected and unaffected callers
   after a shared edit and its reversal. Check a label edit, sample reset,
@@ -253,15 +346,30 @@ For example, the following partial model can be reviewed before screens exist.
 }}
 ```
 
-Inspect the Process overview and each role in Map. Use the case selector
+Inspect the Process overview and each role in Architecture. For a role with
+modules, Navigation groups module calls and opens their internal screens.
+All Screens flattens the accessible nodes and uses automatic positions.
+Use the case selector
 for all alternatives and the scenario selector for one ordered route.
-Check actual callers and repeated visits. Return to Screen mid-run to check
+Open a runnable scenario on the diagram from Use Cases. Launch or resume
+from the route panel in the active role. Inspecting another role keeps the
+live session intact. Check actual callers and repeated visits. Return to Screen mid-run to check
 the role, step, caller and draft. Report blockers and unresolved conditions
 in chat, including affected downstream tasks. Keep partial maps reviewable.
 Check missing dependencies, wrong recipients, denied actions and mismatched
 destinations. Coverage is limited to declared dependencies, structural
 reachability and modeled action values. Guards along an entire route,
 external delivery and free-text claims still require independent review.
+When a task has runnable paths, include its bound screen and action in a
+feasible run of the linked Use Case for the receiving role. Sharing a screen
+with another case is insufficient evidence of this handoff.
+A valid run for the same role and case can reach an intermediate screen
+outside free navigation. Do not invent a separate entry just to display it.
+For a handoff, include a state with an explicit conflicting input, such as a
+pending order before dispatch. Try the receiving action in that state. Enforce
+the prerequisite with an action condition. A disabled preview alone cannot
+protect free use. Process flags enabled actions in explicit states that
+contradict every declared input branch for that role and action.
 Expected outcomes are previews. No cross-role live synchronization occurs.
 
 ## Screen review in Board
@@ -272,7 +380,8 @@ Expected outcomes are previews. No cross-role live synchronization occurs.
   Use planned entries with title, optional body and reason for routes that
   cannot run yet. Leave absent coverage visible. Check each start, expected
   choice, actual destination and final outcome in the browser. The launch
-  control checks role and binding availability only.
+  control checks declared transitions and reachable values in the active
+  role. Check the visible result and meaning separately.
 - Supply screen fill as a map from field data key to safe example string.
   Choice examples must match an option. Avoid real personal information.
   Respect readOnly and roles on controls. Fill affects only empty editable
@@ -314,6 +423,11 @@ Expected outcomes are previews. No cross-role live synchronization occurs.
 Use an object with name, optional id, revision string, start screen, initial
 scalar data and labels by data key. Collections are optional arrays of objects
 with unique ASCII id and title. Reference by ID, never by display name.
+Set `start` explicitly when multiple screens exist. Set a role start where
+it differs. An implicit default uses the first screen. Delivery verification
+stops if an implicit start would change the previous Board entry point or
+silently replace a role's distinct entry point with the default.
+State an intentional new start in the model before rebuilding.
 
 - log entries take date YYYY-MM-DD, kind change, decision, question or feedback,
   body, source, reason, status (review, conflict or a label), optional display
@@ -353,8 +467,8 @@ with unique ASCII id and title. Reference by ID, never by display name.
   Link internal screens with to. End with {"label":"Apply","return":"save"} or
   {"label":"Discard","return":"cancel"}. Save retains data, cancel restores the
   snapshot from that caller. Both return to the actual origin. Open a caller
-  from Map to exercise its return. A standalone inspection has no caller.
-  Map derives nodes and labeled routes. Use position [x,y] in pixels on screens
+  from Architecture to exercise its return. A standalone inspection has no caller.
+  Architecture derives nodes and labeled routes. Use position [x,y] in pixels on screens
   for dense layouts. Drag, zoom and inspect the graph for hidden edges.
 - screens can have states with title, heading, body, data overrides, hideControls
   and disabled. A preview uses a copy. Switch back to resume the live draft.

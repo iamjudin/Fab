@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.1.0-beta.49",
-  "fingerprint": "fc7ae5af11a10209",
+  "version": "0.1.0-beta.50",
+  "fingerprint": "ee663b2f6b76c789",
   "channel": "beta",
   "surfaces": [
     {
@@ -393,7 +393,7 @@
       "id": "product",
       "default": true,
       "status": "limited",
-      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Selective attributed For the Win synthesis added 2026-10-16. Packet preserves the authored synthesis, not the full book/private digest. Structural/source checks only, no empirical motivation or longitudinal effect validation. Beta.30 first-value application learning separates value, demonstration and setup, with conditional Product/Analysis routes. Source/package review only, no new model/native/conversion evidence. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open. Board checks cover declared links and selected browser fixtures. Automatic dependency discovery, general review quality and native behavior remain unverified.",
+      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Selective attributed For the Win synthesis added 2026-10-16. Packet preserves the authored synthesis, not the full book/private digest. Structural/source checks only, no empirical motivation or longitudinal effect validation. Beta.30 first-value application learning separates value, demonstration and setup, with conditional Product/Analysis routes. Source/package review only, no new model/native/conversion evidence. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open. Board checks cover declared links and selected browser fixtures. Automatic dependency discovery, general review quality and native behavior remain unverified. Beta.50 has synthetic intakes and bounded browser replays. Prose-level completeness, generalization and dense graph layout remain unverified.",
       "checks": [
         {
           "name": "bundled contract/reference integrity",
@@ -469,6 +469,16 @@
           "name": "Board review handoff, scoped changes, process and Library fixtures",
           "result": "pass",
           "evidence": "experiments/workflow-tests/dashboard-shell/impact.md"
+        },
+        {
+          "name": "Board intake scope guidance and selective declared dependency checks",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/rc50.md"
+        },
+        {
+          "name": "One fresh intake with scoped cancellation and directions update",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/stability.md"
         }
       ]
     },
@@ -476,7 +486,7 @@
       "id": "prototype",
       "default": true,
       "status": "limited",
-      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Qualified typography knowledge source added2026-10-16. Full source/registry/routes are structurally checked; new layout generation, native behavior and general efficacy are unobserved. Exact source numerical claims are not universal standards. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority. Beta.36 changes author/revision preflight. One supplied-guidance context distinguishes explicit local and global source edits; no baseline comparison, ambiguous negotiation, role-consolidation, browser or general improvement proof. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open. Optional Dashboard builds one local declarative review. Browser-tab state only. Limited controls, no production access control, arbitrary app ingestion, sync, automatic history or guaranteed graph layout. One local parcel model checked in Chrome. Full role coverage, custom project components, arbitrary source imports, screen history and accessibility remain unverified. Board checks cover declared links and selected browser fixtures. Automatic dependency discovery, general review quality and native behavior remain unverified.",
+      "limitations": "Independent beta contract and retained bounded evidence only. Historical behavior evidence is not a new-version/full-route validation; changed shared instructions are not independently observed. No universal maturity/native/production guarantee. Qualified typography knowledge source added2026-10-16. Full source/registry/routes are structurally checked; new layout generation, native behavior and general efficacy are unobserved. Exact source numerical claims are not universal standards. Source scope clarification: indie is not a product-size ceiling. Initial scope, foundation extensibility and demonstrated scale remain distinct. No large-product behavior/scalability evidence from this instruction change. Conditional landing profile is bundled; exact final profile has structural/local-install evidence only. Real project discovery, narrow/wide visual quality and conversion remain unverified. Beta.32 conditionally routes correction learning and relevant method discovery. One configured GPT-6.1 Sol/Medium composite source review observes discovery and scope/cause application; not native/installed or general reliability. Root input forecast exceeded by77531; no budget-compliance claim. Common interface foundation and conditional web concerns are integrated; supplied-context native/browser probes are bounded, with no actual site/native rendering or conversion proof. Fresh discovery is observed only through Analysis in one composite source case; other direct/native contexts remain unobserved. Beta.35: explicit interface/control/module continuation checks and creator-accepted corrected R05 foundation. Main observes one selected map-to-browser path; no new business policy. Original authoring failures, one 360-second timeout and unknown token usage remain. General/native reliability stays open. Real-use observation is the next trigger; no generic test suite or automatic monitoring authority. Beta.36 changes author/revision preflight. One supplied-guidance context distinguishes explicit local and global source edits; no baseline comparison, ambiguous negotiation, role-consolidation, browser or general improvement proof. Beta.37 includes contextual knowledge. Fresh discovery/application is observed through two Analysis source contexts, actual intake through one Research copy. Other direct/native/organic contexts, independent source truth and automatic cross-project/generated-plugin propagation are not established. Beta.38 restores explanations after complete retained-source review. One fresh prompted Brainstorm case passes; no all-skill, causal, installed-model, sustained or independent-source-truth proof. Beta.39 adds source-reviewed component comparisons and returned-artifact citation checks. Retrieval regression is not a new model, native, human or sustained-use result. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open. Optional Dashboard builds one local declarative review. Browser-tab state only. Limited controls, no production access control, arbitrary app ingestion, sync, automatic history or guaranteed graph layout. One local parcel model checked in Chrome. Full role coverage, custom project components, arbitrary source imports, screen history and accessibility remain unverified. Board checks cover declared links and selected browser fixtures. Automatic dependency discovery, general review quality and native behavior remain unverified. Beta.50 has synthetic intakes and bounded browser replays. Prose-level completeness, generalization and dense graph layout remain unverified.",
       "checks": [
         {
           "name": "bundled contract/reference integrity",
@@ -562,6 +572,21 @@
           "name": "Board review handoff, scoped changes, process and Library fixtures",
           "result": "pass",
           "evidence": "experiments/workflow-tests/dashboard-shell/impact.md"
+        },
+        {
+          "name": "Board role scope, filtered navigation, module detail, all screens and route resumption",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/rc50.md"
+        },
+        {
+          "name": "Connected run preflight, rejected updates and five browser replays at two widths",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/stability.md"
+        },
+        {
+          "name": "Role-specific intermediate reachability and premature handoff regression checks",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/transfer.md"
         }
       ]
     },
@@ -934,7 +959,7 @@
       "id": "design-system",
       "default": true,
       "status": "limited",
-      "limitations": "Static mobile Figma design and scoped saved-file verification require Figma tools and file access. Prior candidates have bounded created-file and rendered evidence. The R27 one-pixel Stretch guide gutter is regression-checked; no fresh visual R27 check. Full unattended authoring, clear live-error field focus, interactive or native behavior, and sustained reliability remain open. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open. One local parcel model checked in Chrome. Full role coverage, custom project components, arbitrary source imports, screen history and accessibility remain unverified. Board checks cover declared links and selected browser fixtures. Automatic dependency discovery, general review quality and native behavior remain unverified.",
+      "limitations": "Static mobile Figma design and scoped saved-file verification require Figma tools and file access. Prior candidates have bounded created-file and rendered evidence. The R27 one-pixel Stretch guide gutter is regression-checked; no fresh visual R27 check. Full unattended authoring, clear live-error field focus, interactive or native behavior, and sustained reliability remain open. Beta.45 includes local regression evidence. End-to-end behavior in a new real project remains open. One local parcel model checked in Chrome. Full role coverage, custom project components, arbitrary source imports, screen history and accessibility remain unverified. Board checks cover declared links and selected browser fixtures. Automatic dependency discovery, general review quality and native behavior remain unverified. Beta.50 has synthetic intakes and bounded browser replays. Prose-level completeness, generalization and dense graph layout remain unverified.",
       "checks": [
         {
           "name": "exact candidate parity except release version and package validation",
@@ -965,6 +990,16 @@
           "name": "Board review handoff, scoped changes, process and Library fixtures",
           "result": "pass",
           "evidence": "experiments/workflow-tests/dashboard-shell/impact.md"
+        },
+        {
+          "name": "Blueprint specimen and usage separation on explicit models",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/rc50.md"
+        },
+        {
+          "name": "Product button spacing isolation on narrow and wide Boards",
+          "result": "pass",
+          "evidence": "experiments/workflow-tests/dashboard-shell/stability.md"
         }
       ]
     },

@@ -1,12 +1,18 @@
 // Structural errors stop assembly. Broken product joins remain inspectable.
-function inspectProcess(m){
+function inspectProcess(m,traces){
   if(!m.process)return null
   const {steps,transfers=[]}=m.process
+  traces??=require('./routes.cjs').routes(m)
+  const controls=require('./library.cjs').controlIndex(m)
   const check=(ok,message)=>{if(!ok)throw Error('Process: '+message)}
   const key=id=>typeof id==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(id)
   const text=s=>typeof s==='string'&&s.trim()
   const by=(list,id)=>list.find(x=>x.id===id)
   const allowed=(item,role)=>item&&(!item.roles?.length||item.roles.includes(role))
+  const editable=(screen,role,key)=>screen.components.some(id=>{
+    const c=controls.get(id)
+    return (c.key||id)===key&&allowed(c,role)&&!c.readOnly&&['field','choice','toggle'].includes(c.type)
+  })
   // Structural reachability only. An edge does not prove its guard can be satisfied.
   function reachable(role){
     const seen=new Set([role.start])
@@ -47,6 +53,7 @@ function inspectProcess(m){
     edges.push(t)
     needs.get(dst.id).add(src.id)
   }
+  const handoffs=[]
   for(const s of steps){
     const fail=msg=>add(s.id,msg),unknown=msg=>add(s.id,msg,'open')
     const task=by(m.cases,s.caseId),role=by(m.roles,s.role)
@@ -68,7 +75,9 @@ function inspectProcess(m){
     const screen=by(m.screens,s.screen)
     if(!screen){s.screen?fail('Экран не найден'):unknown('Нет привязки к экрану');continue}
     if(!allowed(screen,s.role))fail('Экран недоступен роли')
-    else if(role&&!paths.get(s.role).has(screen.id)&&!task?.runs.some(run=>run.start===screen.id&&(!run.role||run.role===s.role)))
+    else if(role&&!paths.get(s.role).has(screen.id)&&!traces.some(t=>
+      t.caseId===s.caseId&&t.role===s.role&&!t.issue&&
+      (task.runs[t.i].start===screen.id||t.targets.includes(screen.id))))
       fail('Нет пути к экрану у этой роли')
     if(task?.screens.length&&!task.screens.includes(screen.id))fail('Экран вне Use Case')
     if(!s.action){unknown('Действие пока не указано');continue}
@@ -78,17 +87,22 @@ function inspectProcess(m){
     if(!permitted.length){fail('Действие недоступно роли');continue}
     if(permitted.length>1){unknown('Неоднозначное действие');continue}
     const a=permitted[0],r=s.result
+    if(role&&allowed(screen,s.role)&&!a.call&&!a.return)
+      handoffs.push({s,screen,a,input,role})
     const initial={...m.data,...role?.data,...Object.fromEntries(input)}
     for(const [k,val] of Object.entries(a.when||{})){
       if(input.has(k)&&input.get(k)!==val)fail('Вход не выполняет условие · '+k)
       else if(initial[k]!==val)unknown('Нужно подтвердить условие · '+k)
     }
     for(const k of a.required){
-      if(!String(initial[k]??'').trim()&&!screen.components.some(id=>{
-        const c=by(m.components,id)
-        return (c.key||id)===k&&allowed(c,s.role)&&!c.readOnly&&['field','choice'].includes(c.type)
-      }))unknown('Неизвестно, откуда получить · '+k)
+      if(!String(initial[k]??'').trim()&&!editable(screen,s.role,k))unknown('Неизвестно, откуда получить · '+k)
     }
+    // A screen can be shared by unrelated cases. When runs exist, also
+    // verify the action in a feasible run for this exact actor and case.
+    if(task&&(!task.screens.length||task.runs.length)&&!traces.some(t=>
+      t.caseId===task.id&&t.role===s.role&&!t.issue&&task.runs[t.i].steps.some(step=>
+        step.screen===s.screen&&step.action===s.action)))
+      unknown('Действие не связано со сценарием Use Case «'+task.title+'» для этой роли')
     if(!r){unknown('Результат не описан');continue}
     if(a.return||a.call){unknown('Требуется проверка маршрута модуля с вызвавшим экраном');continue}
     const target=by(m.screens,a.to||screen.id)
@@ -113,6 +127,33 @@ function inspectProcess(m){
       else if(expected.some(([k,v])=>state.data?.[k]!==v))fail('Состояние «'+r.state+'» не подтверждает результат «'+r.title+'»')
       else if(expected.some(([k])=>!(state.body??target.body)?.includes('{'+k+'}')))unknown('Проверь видимость результата в состоянии «'+r.state+'»')
     }else if(expected.some(([k])=>!target.body?.includes('{'+k+'}')))unknown('Не указан показ результата на экране')
+  }
+  // Check explicit counterexamples as well as successful transfers. The same
+  // action can accept different inputs on alternative branches of a process.
+  for(const {s,screen,a,input,role} of handoffs){
+    if(!input.size)continue
+    const alternatives=handoffs.filter(h=>h.a===a&&h.role===role)
+    for(const state of screen.states){
+      if(state.disabled||!allowed(state,role.id))continue
+      const conflicts=({input})=>Array.from(input).some(([k,v])=>
+        Object.hasOwn(state.data||{},k)&&state.data[k]!==v)
+      if(!alternatives.every(conflicts))continue
+      const data={...m.data,...role.data,...state.data}
+      if(Object.entries(a.when||{}).some(([k,v])=>data[k]!==v))continue
+      // A person can supply an ordinary blank input. Keep the conflicting
+      // process facts fixed while probing whether the action becomes enabled.
+      if(a.required.some(k=>!String(data[k]??'').trim()&&(
+        state.hideControls||Object.hasOwn(a.when||{},k)||alternatives.some(h=>h.input.has(k))||
+        !editable(screen,role.id,k))))continue
+      const row=screen.filter?.items.find(item=>item.action===a.id)
+      if(row){
+        const k=screen.filter.field
+        const fixed=state.hideControls||Object.hasOwn(a.when||{},k)||alternatives.some(h=>h.input.has(k))
+        if(fixed&&!require('./routes.cjs').matchesQuery(data[k],data[row.key]))continue
+        if(a.required.includes(k)&&!String(data[row.key]??'').trim())continue
+      }
+      add(s.id,'Проверь действие «'+a.label+'» в состоянии «'+state.title+'» · входные условия передачи не выполнены','open')
+    }
   }
   // Dependencies set the order. Repositioning a screen cannot change it.
   const order=[],pending=new Set(steps.map(s=>s.id))

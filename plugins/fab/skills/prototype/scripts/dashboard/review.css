@@ -85,7 +85,7 @@ p:empty{display:none}
 .disclosure>.expanded>p{margin:12px 0}
 .disclosure>.expanded>.reviewAction{margin-top:12px}
 .quiet,small,dt{color:var(--muted)}
-.chip,.control,.secondary{background:var(--soft);margin:4px 4px 0 0}
+.chip,.control{background:var(--soft);margin:4px 4px 0 0}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);min-height:100%;padding-right:16px}
 .device{display:grid;place-items:center;min-width:0;padding:100px 16px 32px}
 .phone{height:clamp(440px,100dvh - 132px,824px);width:min(392px,100%);box-shadow:0 12px 50px #00000016;border-radius:48px;display:flex;flex-direction:column;overflow:hidden;background:white;overflow-wrap:anywhere}
@@ -272,6 +272,9 @@ header{top:12px}.link{padding:4px 8px}main:before{height:72px}
 
 .mapBar{position:absolute;inset:84px var(--rail) auto 16px;z-index:3;display:flex;justify-content:safe center;gap:4px;overflow-x:auto;padding:4px;background:white}
 .mapBar>*{flex:none}
+@media(min-width:761px){
+ .mapBar{flex-wrap:wrap;max-height:112px}
+}
 .mapBar select{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:20px;max-width:180px;padding:4px 8px;cursor:pointer}
 .mapBar select:focus-visible{outline:2px solid var(--shell-focus)}
 .mapBar+.map{top:128px;padding-top:0}
@@ -325,3 +328,22 @@ header{top:12px}.link{padding:4px 8px}main:before{height:72px}
 .variantSamples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
 .variantSamples .product button{margin:0}
 .variantSamples .product button[aria-current]{outline:2px solid var(--shell-focus);outline-offset:3px}
+
+/* Board chrome stops at the specimen boundary. */
+.catalogViews{gap:8px;margin:12px 0 24px}
+.specimenGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr));align-items:start;gap:16px}
+.specimen{border:1px solid var(--panel-stroke);border-radius:16px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.specimen>h3{margin:0 0 16px}
+.specimen>.product{padding:12px;border-radius:12px;min-width:0}
+.specimen>.product>:first-child{margin-top:0}
+.specimen>.product>:last-child{margin-bottom:0}
+.specimen>.chip{margin:16px 0 0}
+.specimen .phone{width:100%;height:340px;max-width:100%}
+.specimen .atomSample label{font-size:0;margin:0}
+.specimen .atomSample input{margin:0}
+.specimen .product :disabled{opacity:.5}
+.roleTable{overflow-x:auto;margin:16px 0}
+.roleTable table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;overflow-wrap:normal}
+.roleTable :is(th,td){padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.roleTable .paint{display:inline-block;width:24px;height:24px;vertical-align:middle;border-radius:8px;margin-right:8px}
+.roleTable td:last-child{white-space:normal;min-width:124px}

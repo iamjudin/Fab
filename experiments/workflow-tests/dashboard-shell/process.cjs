@@ -76,6 +76,55 @@ rejects((s,t,m)=>m.screens.at(-1).actions[0].when={network:true},/подтвер
 rejects((s,t,m)=>m.screens.at(-1).actions[0].set={receipt:pending},/не даёт результат/)
 rejects((s,t)=>{s[0].needs=['proof'];t.push(transfer('accept','order','proof','desk'))},/замкнутой/)
 rejects(s=>delete s[1].screen,/привязки/,'open')
+// A differently scoped case can share the same screen and role.
+for(const withRun of [false,true]){
+ rejects((s,t,m)=>{
+  const other={id:'help',title:'Help',roles:['desk']}
+  if(withRun){
+   other.screens=['summary','sent']
+   m.screens[1].actions.push({label:'Help',to:'sent'})
+   other.runs=[{title:'Find help',start:'summary',steps:[{screen:'summary',action:'Help',target:'sent'}]}]
+  }
+  m.cases.push(other)
+  s[0].caseId=other.id
+ },/не связано со сценарием/,'open')
+}
+// A valid role-specific run can reach a middle screen outside free navigation.
+const isolated=mutation((s,t,m)=>{
+ m.roles[0].start='sent'
+})
+assert.deepEqual(audit(isolated).issues,[])
+isolated.cases[0].runs=[]
+assert.ok(audit(isolated).issues.some(i=>/Нет пути/.test(i.message)))
+// Removing the guard previously allowed verifying the same item twice.
+const unguarded=(s,t,m)=>{delete m.screens.at(-1).actions[0].when}
+rejects(unguarded,/условия передачи/,'open')
+// An editable note must not mask an otherwise unguarded handoff.
+const withNote=(s,t,m)=>{
+ unguarded(s,t,m)
+ const screen=m.screens.at(-1)
+ screen.components=['note']
+ screen.actions[0].required=['note']
+}
+rejects(withNote,/условия передачи/,'open')
+const hiddenNote=mutation(withNote)
+hiddenNote.screens.at(-1).states[1].hideControls=true
+assert.deepEqual(audit(hiddenNote).issues,[])
+for(const state of [{disabled:true},{roles:['stock']}]){
+ const model=mutation(unguarded)
+ delete model.process.steps[3].result.state
+ Object.assign(model.screens.at(-1).states[1],state)
+ assert.deepEqual(audit(model).issues,[])
+}
+// The same action can also accept a second legitimate branch.
+const alternative=mutation((s,t,m)=>{
+ unguarded(s,t,m)
+ s.push(step('other','Alternate entry','supply','stock','ready','Reissue',[],'again','Already checked','issued',{receipt:checked}))
+ m.screens.find(x=>x.id==='ready').actions.push({label:'Reissue',set:{receipt:checked},to:'issued'})
+ s.push({...structuredClone(s[3]),id:'repeat',needs:['again'],result:{...s[3].result,id:'repeated'}})
+ t.push(transfer('other','repeat','again','crew'))
+})
+assert.deepEqual(audit(alternative).issues,[])
 assert.equal(audit(bad).issues.length,1)
 if(process.argv[2]){
  const dir=process.argv[2]

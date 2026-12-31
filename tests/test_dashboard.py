@@ -86,6 +86,17 @@ class Dashboard(unittest.TestCase):
         project['process']['steps'][1]['id'] = 'sign'
         self.assertEqual(self.assemble(project, False), missing)
 
+    def test_board_continuity(self):
+        suite = ROOT / 'experiments/workflow-tests/dashboard-shell'
+        for name in ('continuity', 'process', 'nested', 'session', 'filter'):
+            with self.subTest(scenario=name):
+                args = [self.root] if name == 'continuity' else []
+                run = subprocess.run(['node', str(suite / (name + '.cjs')), *args],
+                                     capture_output=True, text=True, timeout=60)
+                self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
+                if name == 'continuity':
+                    self.assertIn('identical rebuild', run.stdout)
+
     def test_selective_rule_impact(self):
         def run():
             source = self.root / 'input.json'
@@ -125,6 +136,17 @@ class Dashboard(unittest.TestCase):
             doc['versions'].insert(0, dict(title='v5', body='Terms', sections=bad))
             self.assertEqual(self.assemble(model, False), saved)
             doc['versions'].pop(0)
+
+    def test_single_rules_document_with_blanket_links(self):
+        stories = [dict(id=k, kind='human', title=k) for k in ['a', 'b']]
+        doc = dict(id='terms', title='Terms', topic='rules', versions=[
+            dict(title='v1', body='Independent terms', stories=['a', 'b'])])
+        model = dict(board=1, id='work', name='Workshop', docs=[doc], stories=stories)
+        source = self.root / 'input.json'
+        source.write_text(json.dumps(model))
+        run = subprocess.run(['node', str(BUILD), str(source), str(self.root)],
+                             text=True, capture_output=True, check=True)
+        self.assertIn('Check all-story links on terms', run.stderr)
 
     def test_broad_context_is_a_warning(self):
         links = ['a', 'b']

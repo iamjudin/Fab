@@ -10,6 +10,7 @@ function roleChips(selected,onSelect,prefix){
 }
 function scopeMap(r,s,caseId,run){
   delete v.mapPoint
+  if(r!==mapActor())delete v.allScreens
   v.mapRole=r.id
   v.mapProcess=false
   v.inside=s?.module
@@ -63,27 +64,24 @@ function roleSnapshot(s,actor){
 }
 function routeFocus(){
   const c=m.cases.find(x=>x.id===v.mapCase&&mapAllows(x))
-  const visibleRun=r=>!r.role||r.role===mapActor().id
-  const run=c?.runs[v.mapRun]
+  const pathFor=r=>routeTrace(c,c.runs.indexOf(r),mapActor())
+  const visibleRun=r=>!!pathFor(r)&&pathFor(r).issue?.code!=='role'
+  const chosen=c?.runs[v.mapRun]
+  const run=chosen&&visibleRun(chosen)?chosen:null
   const routes=run&&visibleRun(run)?[run]:c?.runs.filter(visibleRun)||[]
   const nodes=new Set(),pairs=new Set(),returns=[],gaps=[]
   if(c&&!run)for(const id of c.screens)nodes.add(id)
-  const key=id=>!v.inside&&screen(id)?.module?'module:'+screen(id).module:id
+  const key=id=>!v.allScreens&&!v.inside&&screen(id)?.module?'module:'+screen(id).module:id
   const marked=new Map()
   for(const route of routes){
-    const stack=[]
-    let expected=route.start
+    const path=pathFor(route)
+    if(path.issue)gaps.push(route.title+' · '+routeProblem(path.issue))
     for(const [i,t] of route.steps.entries()){
       const source=screen(t.screen)
-      const actions=source.actions.filter(a=>a.label===t.action&&mapAllows(a))
-      const a=actions.length===1?actions[0]:null
-      const to=a?.return?stack.pop():a&&(dest(a)||source.id)
-      if(a?.call)stack.push(source.id)
-      const valid=expected===t.screen&&mapAllows(source)&&to&&mapAllows(screen(to))&&(!t.target||t.target===to)
-      if(!valid)gaps.push(route.title+' · Проверь переход на шаге '+(i+1))
-      expected=to
+      const to=path.targets[i]
       nodes.add(t.screen)
-      if(valid){
+      if(to){
+        const a=source.actions.find(a=>a.label===t.action&&mapAllows(a))
         nodes.add(to)
         pairs.add(key(t.screen)+'/'+key(to))
         if(a.return)returns.push({s:source,a,t:screen(to)})
@@ -104,7 +102,16 @@ function mapBar(process){
   let filters=''
   if(!process){
     const {c,visibleRun}=routeFocus(),cases=m.cases.filter(x=>mapAllows(x))
-    if(cases.length)filters='<select aria-label="Задача" data-map-case>'+option('','Архитектура',!c)+
+    if(m.screens.some(s=>s.module&&mapAllows(s))){
+      const change=flat=>{
+        v.allScreens=flat
+        if(!flat)v.inside=screen(v.selected)?.module
+        v.centerMap=true
+      }
+      filters=btn('Навигация',()=>change(false),'control roleChip',!v.allScreens,false,focusKey('diagram:nav'))+
+        btn('Все экраны',()=>change(true),'control roleChip',!!v.allScreens,false,focusKey('diagram:all'))
+    }
+    if(cases.length)filters+='<select aria-label="Задача" data-map-case>'+option('','Архитектура',!c)+
       cases.map(x=>option(x.id,'UC · '+x.title,x===c)).join('')+'</select>'
     if(c?.runs.some(visibleRun))filters+='<select aria-label="Сценарий" data-map-run>'+option('','Все сценарии',v.mapRun==null)+
       c.runs.map((r,i)=>visibleRun(r)?option(i,r.title,i===v.mapRun):'').join('')+'</select>'
@@ -128,6 +135,9 @@ function bindMapBar(){
 function routePanel({c,run,routes,visibleRun,gaps}){
   if(!c)return ''
   const active=run&&role===mapActor()&&v.run?.caseId===c.id&&v.run.i===v.mapRun
+  const status=run&&role===mapActor()&&allowed(c)&&runStatus(c,v.mapRun)
+  const start=status?.ok&&!status.problem&&!gaps.length?
+    forward(active?'Продолжить':'Начать',()=>active?(restore(),tab('Screen')):launch(c,v.mapRun),{attrs:focusKey('diagram:launch')}):''
   const showStep=(t,i)=>{
     const s=screen(t.screen)
     const ok=mapAllows(s)&&s.actions.some(a=>a.label===t.action&&mapAllows(a)&&(!dest(a)||mapAllows(screen(dest(a)))))
@@ -136,9 +146,9 @@ function routePanel({c,run,routes,visibleRun,gaps}){
       active&&v.run.step===i,!ok,focusKey('routeStep:'+i))
   }
   return title(run?'Сценарий':'Use Case')+card('<strong>'+esc(run?.title||c.title)+'</strong>'+gaps.map(blank).join('')+
-    (run?body(run.body||c.preconditions)+run.steps.map(showStep).join('')+body(run.result):
+    (run?body(run.body||c.preconditions)+run.steps.map(showStep).join('')+body(run.result)+start:
       body(c.body)+c.runs.map((r,i)=>visibleRun(r)?btn(r.title,()=>scopeMap(mapActor(),screen(r.start),c.id,i),'chip'):'').join('')+
-      c.planned.map(p=>blank(p.title+' · '+p.reason)).join('')+(!routes.length?blank('Нет маршрута для этой роли'):''))
+      c.planned.map(p=>blank((p.deferred?'Отложено · ':'Только описание · ')+p.title+' · '+p.reason)).join('')+(!routes.length?blank('Нет маршрута для этой роли'):''))
     +(allowed(c)?links('cases',[c.id]):''))
 }
 function processMap(){

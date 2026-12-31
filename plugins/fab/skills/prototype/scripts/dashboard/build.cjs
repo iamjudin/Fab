@@ -94,6 +94,11 @@ function validate(raw) {
   }
   for(const doc of m.docs) {
     for(const v of list(doc,'versions')) {string(v.title,'version');string(v.body,'version body')}
+    if(m.board)for(const part of doc.versions[0]?.sections||[]){
+      if(part.expect===undefined)continue
+      fields(part.expect)
+      assert(part.id&&Object.keys(part.expect).length&&part.stories?.length,'Rule needs id, outcome and Story links')
+    }
     refs(doc,'screens')
   }
   for(const story of m.stories) assert(['human','business'].includes(story.kind),'Unknown story kind')
@@ -147,6 +152,31 @@ function validate(raw) {
       for(const k of list(s,'facts'))id(k)
       if(s.stateNote!==undefined)string(s.stateNote,'stateNote')
     }
+    if(s.filter!==undefined){
+      const f=s.filter
+      assert(m.board&&bindings&&f&&typeof f==='object','Filters need product definitions')
+      id(f.field)
+      const inputs=s.components.map(key=>bindings.get(key))
+      const query=inputs.find(c=>c.type==='field'&&(c.key||c.id)===f.field)
+      const covers=c=>!c.roles?.length||(s.roles?.length?s.roles:m.roles.map(r=>r.id)).every(r=>c.roles.includes(r))
+      assert(query&&!query.readOnly&&covers(query),'Expected editable filter field on '+s.id)
+      string(f.empty,'filter empty message')
+      assert(list(f,'items').length,'Empty filter on '+s.id)
+      const actions=new Set(),texts=new Set()
+      for(const row of f.items){
+        id(row.key);id(row.action)
+        assert(typeof m.data?.[row.key]==='string'&&!inputs.some(c=>c.type!=='text'&&(c.key||c.id)===row.key),
+          'Expected a separate record key '+row.key)
+        const action=s.actions.find(a=>a.id===row.action)
+        assert(action&&covers(action)&&!actions.has(row.action),'Invalid filter action '+row.action)
+        actions.add(row.action)
+        if(row.text!==undefined){
+          const c=inputs.find(c=>c.id===row.text)
+          assert(c?.type==='text'&&covers(c)&&!texts.has(row.text),'Invalid filter text '+row.text)
+          texts.add(row.text)
+        }
+      }
+    }
     for(const sample of list(s,'states')){
       string(sample.title,'state');fields(sample.data)
       if(m.board){
@@ -173,6 +203,7 @@ function validate(raw) {
   for(const u of m.cases) {
     refs(u,'stories');refs(u,'screens');refs(u,'roles')
     if(m.board)for(const route of list(u,'planned')){
+      if(route.deferred!==undefined)assert(typeof route.deferred==='boolean','Invalid deferred flag '+u.id)
       string(route.title,'planned scenario');string(route.reason,'missing scenario dependency')
     }
     for(const run of list(u,'runs')) {
@@ -182,6 +213,15 @@ function validate(raw) {
       assert(list(run,'steps').length,'Empty run')
       for(const step of run.steps) {
         fields(step.expect)
+        if(m.board&&step.rule!==undefined){
+          const link=step.rule
+          const doc=m.docs.find(d=>d.id===link?.doc)
+          const part=doc?.versions[0]?.sections?.find(x=>x.id===link.section)
+          assert(part?.expect,'Unknown current rule for '+u.id)
+          assert(part.stories.some(id=>u.stories.includes(id)),'Rule and case need a common Story '+u.id)
+          for(const [k,value] of Object.entries(part.expect))
+            assert(!Object.hasOwn(step.expect||{},k)||step.expect[k]===value,'Conflicting rule outcome '+u.id+'/'+k)
+        }
         if(step.target)ref('screens',step.target)
         ref('screens',step.screen);string(step.action,'step action')
         const s=m.screens.find(s=>s.id===step.screen)
@@ -193,35 +233,58 @@ function validate(raw) {
   if(m.board!==undefined) require('./review-model.cjs').inspect(m)
   return m
 }
-function build(raw,previous,reportProcess) {
+function build(raw,previous,reportProcess,reportRoutes) {
   const model=validate(raw)
   if(previous?.definitions&&model.definitions===undefined)
     throw Error('Cannot drop the project component definitions on update')
   if(previous?.board===1)require('./review-model.cjs').compare(previous,model)
   const json=JSON.stringify(model).replace(/</g,'\\u003c')
-  const analysis=model.board?require('./process.cjs').inspectProcess(model):null
+  const paths=model.board?require('./routes.cjs').routes(model):[]
+  const analysis=model.board?require('./process.cjs').inspectProcess(model,paths):null
   if(analysis&&reportProcess)reportProcess(analysis)
+  if(model.board&&reportRoutes)reportRoutes(paths,require('./routes.cjs').audit(model,paths,analysis))
+  const traces=JSON.stringify(paths).replace(/</g,'\\u003c')
   const report=JSON.stringify(analysis).replace(/</g,'\\u003c')
   const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
   const hash=createHash('sha256').update(json).digest('hex')
   return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fab</title>
 <style>${read('review.css')}\n${read('product.css')}</style><div id="root"></div><script type="application/json" id="model">${json}</script>
-<script>(()=>{'use strict';const revision="${hash}",boardProcess=${report};\n${model.definitions?require('./library.cjs').resolveControl.toString():''}\n${model.board?read('review-docs.js')+read('review-map.js')+read('review-library.js'):''}\n${read('review.js')}\n})()</script></html>\n`
+<script>(()=>{'use strict';const revision="${hash}",boardProcess=${report},boardRoutes=${traces};\n${model.board?[require('./routes.cjs').expected,require('./routes.cjs').matchesQuery].join('\n'):''}\n${model.definitions?require('./library.cjs').resolveControl.toString():''}\n${model.board?read('review-docs.js')+read('review-map.js')+read('review-library.js'):''}\n${read('review.js')}\n})()</script></html>\n`
 }
 if(require.main===module) {
   try {
-    const [input,output]=process.argv.slice(2)
-    assert(input&&output,'Usage: node build.cjs model.json output-directory')
+    const [input,output,option,...extra]=process.argv.slice(2)
+    assert(!extra.length&&(!option||option==='--verify'),'Expected optional --verify')
+    assert(input&&output,'Usage: node build.cjs model.json output-directory [--verify]')
     const raw=JSON.parse(fs.readFileSync(input,'utf8'))
+    if(option)assert(raw.board===1,'--verify requires board 1')
     fs.mkdirSync(output,{recursive:true})
     const dest=path.join(output,'index.html')
     const existing=fs.existsSync(dest)?fs.readFileSync(dest,'utf8'):null
     const previous=existing?.match(/<script type="application\/json" id="model">([^<]+)<\/script>/)
     if(existing!==null)assert(previous&&existing.startsWith('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fab</title>'),'Refusing to overwrite unrelated HTML')
     const baseline=previous?JSON.parse(previous[1]):undefined
+    // A reordering must not silently move the entry point of a complete Board.
+    const inherited=Array.isArray(raw?.roles)?raw.roles.filter(role=>role.start==null):[]
+    const implicitStart=raw?.board===1&&raw.start==null&&raw.screens?.length>1&&
+      (!raw.roles?.length||inherited.length)
     const html=build(raw,baseline,analysis=>{
       for(const issue of analysis.issues)
         console.warn('Process',issue.level,issue.step||'-',issue.message)
+    },(paths,issues)=>{
+      if(implicitStart){
+        const changed=baseline?.start&&baseline.start!==raw.start
+        console.warn('Implicit Board start:',raw.start,'Set start explicitly to preserve it when reordering screens.')
+        if(changed)issues.push({code:'implicit-start-changed',id:raw.id,from:baseline.start,to:raw.start})
+      }
+      for(const role of inherited){
+        const prior=baseline?.roles?.find(r=>r.id===role.id)
+        if(prior?.start&&prior.start!==baseline.start&&prior.start!==role.start)
+          issues.push({code:'implicit-role-start-changed',id:role.id,from:prior.start,to:role.start})
+      }
+      for(const row of issues)if(option||row.run||row.code==='implicit-role-start-changed')console.warn('Board:',JSON.stringify(row))
+      if(option&&issues.length)throw Error('Board verification failed before write: '+issues.length)
+      if(option)console.log('Verified linked runs:',paths.filter(t=>!t.issue).length)
     })
     if(raw.board===1){
       const {changes,warnings}=require('./review-model.cjs').impact(baseline,raw)
@@ -235,13 +298,10 @@ if(require.main===module) {
       console.log(JSON.stringify(require('./review-model.cjs').counts(raw)))
       if(!raw.definitions&&(raw.components.length||raw.screens.some(s=>s.actions.length)))
         console.warn('Legacy Library: component identity and action coverage are unverified. Supply definitions.')
-      const controls=raw.components.map(c=>{
-        const d=raw.definitions?.find(d=>d.id===c.definition)
-        return d?require('./library.cjs').resolveControl(d,c):c
-      })
+      const controls=require('./library.cjs').controlIndex(raw)
       for(const s of raw.screens){
         if(!s.states.length&&!s.stateNote)console.warn('Review state coverage:',s.id)
-        const missing=s.components.map(id=>controls.find(c=>c.id===id))
+        const missing=s.components.map(id=>controls.get(id))
           .filter(c=>c.type==='field'&&!c.readOnly&&!s.fill?.[c.key||c.id])
         if(missing.length)console.warn('Review missing fill examples:',s.id,missing.map(c=>c.id).join(', '))
       }

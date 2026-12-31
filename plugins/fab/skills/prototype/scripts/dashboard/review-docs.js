@@ -36,7 +36,7 @@ function issue(q,research=false){
     (q.recommend?title('Рекомендация')+body(recommendation(q)):'')
   const stories=links('stories',q.stories)
   const fields=issueLabels(q,research).map(([name,value])=>'<dt>'+name+'</dt><dd>'+esc(value)+'</dd>').join('')+
-    (stories?'<dt>Связанные истории</dt><dd>'+stories+'</dd>':'')
+    (stories?'<dt>Связанные стори</dt><dd>'+stories+'</dd>':'')
   return '<div class="issue '+(done?'done':q.blocked?'stop':'wait')+'">'+disclosure(label,
     (q.blocked?body('Что заблокировано · '+q.blocked):'')+detail+(fields?'<dl>'+fields+'</dl>':''),
     {event:key,status:done?'Применено':q.blocked?'Блокирует':'Открыто',open:!!v.open[key]})+'</div>'
@@ -93,9 +93,21 @@ function chooseExport(){
   dialog.showModal()
 }
 function resolvedTitle(event){
-  const snapshots=event.docs.flatMap(id=>by('docs',id).versions)
-  const q=snapshots.flatMap(a=>a.questions||[]).find(q=>q.number===event.resolves)
-  return body(event.resolves+'. '+(event.question||q.title))
+  const n=event.resolves
+  if(event.question)return body(n+'. '+event.question)
+  // Decisions are appended in answer order. Use the final open snapshot
+  // before each closure, even when the same issue later reopens.
+  const answers=m.log.filter(l=>l.resolves===n)
+  const closed=[]
+  for(const id of event.docs){
+    const versions=by('docs',id).versions
+    for(let i=versions.length-1;i>0;i--){
+      const q=versions[i].questions?.find(q=>q.number===n)
+      if(q&&!versions[i-1].questions?.some(q=>q.number===n))closed.push(q.title)
+    }
+  }
+  const title=closed.length===answers.length&&closed[answers.indexOf(event)]
+  return body(title?n+'. '+title:'Вопрос №'+n)
 }
 
 // Keep the underlying view mounted, including focusable fields and scroll positions.
@@ -166,11 +178,12 @@ function storyList(all){
         const related=all.filter(t=>t.kind!==kind&&cases.some(c=>c.stories.includes(t.id)))
         const docs=m.docs.filter(d=>{
           const current=d.versions[0]
-          return allowed(d)&&(current.stories?.includes(s.id)||current.sections?.some(part=>part.stories?.includes(s.id)))
+          return allowed(d)&&(current.stories?.includes(s.id)||['sections','questions','research'].some(
+            key=>current[key]?.some(part=>part.stories?.includes(s.id))))
         })
         const targets=links('cases',cases.map(c=>c.id))+links('stories',related.map(t=>t.id))+links('docs',docs.map(d=>d.id))
         sections.push('<article class="card story" data-story="'+s.id+'" data-job="'+first+'" aria-labelledby="story-'+s.id+'">'+
-          (targets?'<button class="storyToggle" aria-expanded="false" aria-controls="links-'+s.id+'" aria-label="Связи истории «'+esc(s.title)+'»"></button>':'')+
+          (targets?'<button class="storyToggle" aria-expanded="false" aria-controls="links-'+s.id+'" aria-label="Связи стори «'+esc(s.title)+'»"></button>':'')+
           '<div class="storyJob">'+label+(job?' Job · '+esc(job):' Story')+'</div>'+
           '<h2 id="story-'+s.id+'" tabindex="-1">'+esc(s.title)+'</h2>'+
           blank(s.status)+body(s.review)+body(s.body)+

@@ -70,7 +70,7 @@ next.log=[...next.log,{id:'hours',date:'2026-12-29',kind:'decision',title:'Ср�
   assert.equal(await q('.indexRow').count(),3)
   await q('summary').first().click()
   assert.equal(await q('.issue details[open]').count(),1)
-  assert.deepEqual(await q('.issue dt').allTextContents(),['Почему рекомендуем','Что нужно решить','Источник','Связанные истории'])
+  assert.deepEqual(await q('.issue dt').allTextContents(),['Почему рекомендуем','Что нужно решить','Источник','Связанные стори'])
   const scroll=await q('.reading').evaluate(el=>{el.scrollTop=70;return el.scrollTop})
   await focus('history').click()
   assert.equal(await q('dialog .disclosure').count(),10)

@@ -47,7 +47,9 @@ the success test before grouping. Preserving typed text may be an acceptance
 criterion and needs independent evidence to become a Job. Review a run of
 one-to-one pairs for actions promoted to Jobs. One Story can be sufficient.
 Carry each Story's one same-kind parent ID through the handoff.
-For Board, trace a changed statement to the specific Stories it governs.
+At Board intake, split independently changeable rules before linking Stories.
+Keep conflicting claims with both sources in the affected topic. State what
+they block. Trace a changed rule to its Stories and check one unrelated route.
 Use [section links and impact review](../prototype/references/dashboard.md#stepwise-review).
 Do not distribute every Story across every document by default.
 

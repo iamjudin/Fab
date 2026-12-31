@@ -35,10 +35,10 @@ for the agreed channel. Each skill also works independently.
 
 ## Install
 
-Use a Codex client with plugin marketplace support:
+Use a Codex client with marketplace support.
 
 ```sh
-codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.49
+codex plugin marketplace add iamjudin/Fab --ref v0.1.0-beta.50
 codex plugin add fab@fab-local
 ```
 
@@ -51,7 +51,7 @@ chat and transfers context after your agreement, subject to host support.
 
 ## Beta status
 
-**Current version: 0.1.0-beta.49.** Mobile apps are the current focus, not a
+**Current beta 0.1.0-beta.50.** Mobile apps are the current focus, not a
 product-size ceiling. Skills work independently; websites and landing pages have
 conditional routes.
 
@@ -64,8 +64,8 @@ Fab connects a brief to a working prototype with a live flow view.
 or start with a single interaction. A separate design file is optional.
 
 Use [Blueprint](plugins/fab/shared/design-system-work.md) for reusable components,
-semantic roles and checks. Board has its own styling. Library shows the effective product
-theme and interactive examples. Use a Figma reference or request a concept
+semantic roles and checks. Board has its own styling. The Blueprint tab shows the effective product
+theme, neutral states, filled examples and interactive usage previews. Use a Figma reference or request a concept
 export when useful. Only file operations require Figma access. Prototype owns
 executable interactions.
 
@@ -78,7 +78,7 @@ can check selected interactions without a diagram or a vault.
 The registered knowledge migration is included. Test products, private run logs
 and unselected working research are excluded.
 
-Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.49.md)
+Read [known limits](docs/limitations.md), [release notes](docs/releases/0.1.0-beta.50.md)
 and [release scope](docs/release-plan.json).
 
 ## Development and license

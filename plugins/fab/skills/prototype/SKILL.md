@@ -16,7 +16,10 @@ not the production stack or platform proof of a native-app prototype.
 # Prototype
 For a Fab Board, multi-view prototype review or linked inspection of product
 decisions and live screens, use the [Board builder](references/dashboard.md).
-Use the bundled builder on the current product. Start with partial evidence
+Use the bundled builder on the current product. For a complete linked Board,
+run the builder with `--verify` and exercise the real controls before handoff.
+Use the same session for record entry and lookup. See the Board reference for
+screen filters. Keep partial drafts inspectable and name missing links. Start with partial evidence
 when appropriate. Preserve any existing implementation and separate app behavior
 from review controls. A standalone prototype can stay standalone.
 

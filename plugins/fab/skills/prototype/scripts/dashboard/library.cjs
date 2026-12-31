@@ -3,6 +3,11 @@ function resolveControl(d,c) {
   const variant=d.variants.find(v=>v.id===c.variant)
   return {...c,type:d.type,placeholder:c.placeholder??d.placeholder,readOnly:variant?.readOnly??c.readOnly}
 }
+// Resolve the same product bindings for process, route and fill diagnostics.
+function controlIndex(m){
+  const defs=new Map((m.definitions||[]).map(d=>[d.id,d]))
+  return new Map(m.components.map(c=>[c.id,m.definitions?resolveControl(defs.get(c.definition),c):c]))
+}
 function inspectLibrary(m,{assert,id,ids,list,string}) {
   assert(m.board===1,'Component definitions need board 1')
   ids(list(m,'definitions'))
@@ -90,4 +95,4 @@ function inspectLibrary(m,{assert,id,ids,list,string}) {
   for(const d of defs.values())assert(used.has(d.id),'Unused definition '+d.id)
   return controls
 }
-module.exports={inspectLibrary,resolveControl}
+module.exports={inspectLibrary,resolveControl,controlIndex}

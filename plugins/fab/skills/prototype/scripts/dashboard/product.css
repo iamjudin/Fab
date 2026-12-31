@@ -15,7 +15,7 @@
 .product p{font:var(--app-body)}
 .product p.quiet{font:inherit;color:var(--app-ink);opacity:.7}
 .product button{background:transparent;color:inherit;min-height:32px;padding:7px 12px;border-radius:20px;font:inherit}
-.product :is(.primary,.secondary,.choice){display:block;width:100%;padding:11px var(--app-inset);text-align:center;margin-top:var(--app-gap);font:var(--app-control)}
+.product :is(.primary,.secondary,.choice){display:block;width:100%;padding:11px var(--app-inset);text-align:center;margin:var(--app-gap) 0 0;font:var(--app-control)}
 .product .secondary{background:var(--app-secondary)}
 .product .choice{background:var(--app-choice);text-align:left;border-radius:12px}
 .product :is(.primary,.choice[aria-pressed=true]){background:var(--app-accent);color:var(--app-on-accent)}

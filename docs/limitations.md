@@ -1,8 +1,10 @@
 # Beta limits
 
-- [Board](releases/0.1.0-beta.49.md) uses local project data and browser-tab state.
+- [Board](releases/0.1.0-beta.50.md) uses local project data and browser-tab state.
   Role simulation is visible to anyone with the file. Restrict data to review-safe
-  examples. Rebuilds can reset drafts. Check map geometry and critical paths.
+  examples. List search uses a fixed set of declared records. A successful
+  verification covers modeled paths. Check the original brief for omitted
+  requirements. Rebuilds can reset drafts. Check map geometry and critical paths.
 
 - The optional live flow renders supplied commands. Independent behavior checks
   remain necessary. Website reference collection depends on the available browser,

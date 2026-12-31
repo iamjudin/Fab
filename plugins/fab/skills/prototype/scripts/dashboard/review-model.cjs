@@ -98,6 +98,12 @@ function compare(old,m){
   }
   const added=m.log.filter(l=>!old.log.some(o=>o.id===l.id))
   for(const l of old.log)check(m.log.some(n=>equal(l,n)),'Preserve event '+l.id)
+  // History joins each resolution to a closure of the same numbered question.
+  for(const n of new Set(old.log.map(l=>l.resolves).filter(Boolean))){
+    const ids=model=>model.log.filter(l=>l.resolves===n).map(l=>l.id)
+    const prior=ids(old)
+    check(equal(ids(m).slice(0,prior.length),prior),'Preserve decision order for '+n)
+  }
   const open=current(m,'questions').map(x=>x.item.number)
   const closed=current(old,'questions').filter(x=>!open.includes(x.item.number))
   for(const {item:q} of closed){
@@ -114,8 +120,13 @@ function compare(old,m){
 function impact(old,m){
   const changes=[], warnings=[]
   const all=m.docs.filter(d=>m.stories.length>1&&new Set(d.versions[0].stories||[]).size===m.stories.length)
-  if(all.length>1)warnings.push('Check all-story links on '+all.map(d=>d.id).join(', ')+'. Link specific evidence where possible.')
+  if(all.length>1||all.some(d=>d.topic==='rules'))warnings.push('Check all-story links on '+all.map(d=>d.id).join(', ')+'. Link specific evidence where possible.')
   if(old?.board!==1)return {changes,warnings}
+  const traces=new Map()
+  function paths(model){
+    if(!traces.has(model))traces.set(model,require('./routes.cjs').routes(model))
+    return traces.get(model)
+  }
   function record(doc,part,before,after){
     if(equal(before,after))return
     const stories=[...new Set([...(before?.stories||[]),...(after?.stories||[])])]
@@ -125,13 +136,16 @@ function impact(old,m){
       if(!c.stories.some(id=>stories.includes(id)))continue
       cases.add(c.id)
       for(const id of c.screens)screens.add(id)
-      for(const r of c.runs){
+      for(const [i,r] of c.runs.entries()){
         runs.add(c.id+'/'+r.title)
         screens.add(r.start)
         for(const step of r.steps){
           screens.add(step.screen)
           if(step.target)screens.add(step.target)
         }
+        // A final action can open a screen without an explicit target assertion.
+        for(const path of paths(model))if(path.caseId===c.id&&path.i===i)
+          for(const id of path.targets)screens.add(id)
       }
     }
     changes.push({doc,part,stories,cases:[...cases],runs:[...runs],screens:[...screens]})
