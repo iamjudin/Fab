@@ -1,6 +1,6 @@
 # Fab backlog
 
-Updated 2026-12-30. This is the only active Fab queue. Main owns entries unless
+Updated 2027-01-01. This is the only active Fab queue. Main owns entries unless
 another owner is named. The exact [pre-maintenance record](backlog-history-2026-10-21.md)
 and [earlier frozen record](backlog-history-2026-10-14.md) preserve original failures,
 corrections, proposals and dated authority. They are history, not current tasks.
@@ -8,11 +8,15 @@ Closing implementation or distribution does not establish behavioral maturity.
 
 ## Current distribution
 
-**Published, installed and enabled — beta.49**, 117 files / fc7ae5af11a10209.
+**Published, installed and enabled — beta.50**, 118 files / ee663b2f6b76c789.
+[Release notes](releases/0.1.0-beta.50.md) · [Verification](../experiments/releases/board-beta50-20270101/report.md).
+Rollback is public beta.49. Check automatic lookup binding on the next
+appropriate brief. The next design input is the creator's Board library.
+Review it against Blueprint and keep product themes separate.
+
+**Previous verified distribution — beta.49**, 117 files / fc7ae5af11a10209.
 [Release notes](releases/0.1.0-beta.49.md) · [Verification](../experiments/releases/board-beta49-20261230/report.md).
-Rollback is public beta.48. The next design input is the creator's Board
-library. Review it against Blueprint before applying shell changes. Keep
-product themes separate.
+Previous rollback target was beta.48.
 
 **Previous verified distribution — beta.48**, 111 files / 23568c100605bbeb.
 [Release notes](releases/0.1.0-beta.48.md) · [Verification](../experiments/releases/dashboard-beta48-20261228/report.md).

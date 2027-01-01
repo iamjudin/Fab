@@ -16,6 +16,14 @@ Backfill выполнен по текущему чату и проектным �
      предел evidence, ценность для будущего материала и следующий вопрос.
      Не записывать каждый tool call, полный чат или частные детали. -->
 
+## 2027-01-01 — Delivered connected Board review in beta.50
+
+Chrome passed 56 paths at each width after the replay stopped reselecting
+an existing value. The search test and four-role restore also passed from
+the installed package. The public tag matched both installations. Check
+automatic lookup binding on a future fresh brief.
+[Delivery checks](../experiments/releases/board-beta50-20270101/report.md).
+
 ## 2026-12-30 — Delivered Board and Blueprint in beta.49
 
 Stepwise review, role maps, live component families and scoped change
